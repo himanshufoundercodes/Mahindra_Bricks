@@ -204,7 +204,7 @@ class _ReportState extends State<Report> {
                           style: GoogleFonts.poppins(
                             fontSize: 10,
                             fontWeight: FontWeight.w500,
-                            color: const Color(0xFF273142),
+                            color:  Color(0xFF273142),
                           ),
                         ),
                       ),
@@ -219,17 +219,17 @@ class _ReportState extends State<Report> {
               ),
               SizedBox(height: Sizes.screenHeight * 0.012),
               if (reportsList.loading)
-                const Center(
+                 Center(
                   child: Circularprogressindicator(),
                 )
               else if (reportsList.errorMessage != null)
                 Center(
                   child: Padding(
-                    padding: const EdgeInsets.all(16.0),
+                    padding:  EdgeInsets.all(16.0),
                     child: Column(
                       children: [
                         Text(reportsList.errorMessage!),
-                        const SizedBox(height: 10),
+                         SizedBox(height: 10),
                         CustomButton(
                           text: 'Retry',
                           onPressed: _fetchFilteredReports,
@@ -241,7 +241,7 @@ class _ReportState extends State<Report> {
               else if (cardData.isEmpty)
                 Center(
                   child: Padding(
-                    padding: const EdgeInsets.all(20.0),
+                    padding:  EdgeInsets.all(20.0),
                     child: Text(
                       'No reports available',
                       style: GoogleFonts.poppins(
@@ -254,7 +254,7 @@ class _ReportState extends State<Report> {
               else
                 ListView.builder(
                   shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
+                  physics:  NeverScrollableScrollPhysics(),
                   itemCount: cardData.length,
                   itemBuilder: (context, index) {
                     final item = cardData[index];
@@ -276,7 +276,7 @@ class _ReportState extends State<Report> {
                       imagePath: imagePath,
                       backgroundColor:
                           backgroundColors[index % backgroundColors.length],
-                      iconBackgroundColor: const Color(0xFFFCEBE8),
+                      iconBackgroundColor:  Color(0xFFFCEBE8),
                       details: details,
                       onTap: () {},
                     );

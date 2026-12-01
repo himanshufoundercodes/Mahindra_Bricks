@@ -192,13 +192,13 @@ class _DailyAttendanceSummaryState extends State<DailyAttendanceSummary> {
                             collapsedShape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
                             ),
-                            tilePadding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 8,
+                            tilePadding:  EdgeInsets.symmetric(
+                              horizontal: Sizes.screenWidth * 0.035,
+                              vertical: Sizes.screenHeight * 0.01,
                             ),
-                            childrenPadding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 8,
+                            childrenPadding:  EdgeInsets.symmetric(
+                              horizontal: Sizes.screenWidth * 0.04,
+                              vertical: Sizes.screenHeight * 0.01,
                             ),
                             iconColor: AppColor.stockAmountColor,
                             collapsedIconColor: AppColor.gey,
@@ -220,7 +220,7 @@ class _DailyAttendanceSummaryState extends State<DailyAttendanceSummary> {
                                         )
                                       : null,
                                 ),
-                                const SizedBox(width: 12),
+                                SizedBox(width: Sizes.screenWidth * 0.03),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -233,7 +233,7 @@ class _DailyAttendanceSummaryState extends State<DailyAttendanceSummary> {
                                           color: AppColor.black,
                                         ),
                                       ),
-                                      const SizedBox(height: 3),
+                                      SizedBox(height: Sizes.screenHeight * 0.00375),
                                       Text(
                                         mobile,
                                         style: GoogleFonts.poppins(

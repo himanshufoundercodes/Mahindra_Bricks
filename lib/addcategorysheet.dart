@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mahindra_bricks/Constant/Constant_Color.dart';
 import 'package:mahindra_bricks/Constant/Sizes.dart';
 import 'package:mahindra_bricks/utils/utils.dart';
 import 'package:mahindra_bricks/viewmodel/addcategoryview_model.dart';
@@ -76,8 +77,8 @@ class _AddCategorySheetState extends State<AddCategorySheet> {
             children: [
               Center(
                 child: Container(
-                  height: 4,
-                  width: 44,
+                  height: Sizes.screenHeight * 0.005,
+                  width: Sizes.screenWidth * 0.11,
                   decoration: BoxDecoration(
                     color: Colors.grey.shade400,
                     borderRadius: BorderRadius.circular(10),
@@ -85,7 +86,7 @@ class _AddCategorySheetState extends State<AddCategorySheet> {
                 ),
               ),
 
-              SizedBox(height: 12),
+              SizedBox(height: Sizes.screenHeight * 0.015),
 
               Row(
                 children: [
@@ -95,16 +96,16 @@ class _AddCategorySheetState extends State<AddCategorySheet> {
                       children: [
                         Text(
                           "Add Category",
-                          style: TextStyle(
+                          style: GoogleFonts.poppins(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
                             color: Color(0xFF851008),
                           ),
                         ),
-                        SizedBox(height: 2),
+                        SizedBox(height: Sizes.screenHeight * 0.0025),
                         Text(
                           "Create a new brick or paver category",
-                          style: TextStyle(
+                          style: GoogleFonts.poppins(
                             fontSize: 13,
                             color: Color(0xFF687078),
                           ),
@@ -124,14 +125,14 @@ class _AddCategorySheetState extends State<AddCategorySheet> {
                       ),
                       child: Icon(
                         Icons.close,
-                        color: Color(0xFF851008),
+                        color: AppColor.red,
                       ),
                     ),
                   ),
                 ],
               ),
 
-              SizedBox(height: 16),
+              SizedBox(height: Sizes.screenHeight * 0.02),
 
               RichText(
                 text: TextSpan(
@@ -143,13 +144,13 @@ class _AddCategorySheetState extends State<AddCategorySheet> {
                     TextSpan(text: "Category Name "),
                     TextSpan(
                       text: "*",
-                      style: TextStyle(color: Colors.red),
+                      style: GoogleFonts.poppins(color: AppColor.red),
                     ),
                   ],
                 ),
               ),
 
-              SizedBox(height: 6),
+              SizedBox(height: Sizes.screenHeight * 0.0075),
 
               TextField(
                 controller: categoryController,
@@ -160,8 +161,8 @@ class _AddCategorySheetState extends State<AddCategorySheet> {
                     color: Color(0xFF858D94),
                   ),
                   contentPadding: EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 12,
+                    horizontal: Sizes.screenWidth * 0.03,
+                    vertical: Sizes.screenHeight * 0.015,
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(9),
@@ -178,20 +179,20 @@ class _AddCategorySheetState extends State<AddCategorySheet> {
                 ),
               ),
 
-              SizedBox(height: 12),
+              SizedBox(height: Sizes.screenHeight * 0.015),
               Text(
                 "Description",
-                style: TextStyle(fontSize: 14),
+                style: GoogleFonts.poppins(fontSize: 14),
               ),
 
-              SizedBox(height: 6),
+              SizedBox(height: Sizes.screenHeight * 0.0075),
 
               TextField(
                 controller: descriptionController,
                 maxLines: 2,
                 decoration: InputDecoration(
                   hintText: "Enter description (optional)",
-                  hintStyle: TextStyle(
+                  hintStyle: GoogleFonts.poppins(
                     fontSize: 13,
                     color: Color(0xFF858D94),
                   ),
@@ -211,7 +212,7 @@ class _AddCategorySheetState extends State<AddCategorySheet> {
                 ),
               ),
 
-              SizedBox(height: 14),
+              SizedBox(height: Sizes.screenHeight * 0.0175),
               CustomButton(
                 text: 'Save Category',
                 isLoading: context.watch<AddcategoryviewModel>().loading,

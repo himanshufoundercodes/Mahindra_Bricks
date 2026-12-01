@@ -55,7 +55,7 @@ class _ProductdetailsState extends State<Productdetails> {
                       ),
                     ),
 
-                    SizedBox(width: 8),
+                    SizedBox(width: Sizes.screenWidth * 0.02),
                     ElevatedButton(
                       onPressed: () {
                         // Add Product form open karna
@@ -65,8 +65,8 @@ class _ProductdetailsState extends State<Productdetails> {
                         foregroundColor: Colors.white,
                         elevation: 0,
                         padding: EdgeInsets.symmetric(
-                          horizontal: 9,
-                          vertical: 9,
+                          horizontal: Sizes.screenWidth * 0.0225,
+                          vertical: Sizes.screenHeight * 0.01125,
                         ),
                         minimumSize: Size.zero,
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -78,7 +78,7 @@ class _ProductdetailsState extends State<Productdetails> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(Icons.add, size: 15),
-                          SizedBox(width: 3),
+                          SizedBox(width: Sizes.screenWidth * 0.0075),
                           Text(
                             'Add Product',
                             style: GoogleFonts.poppins(

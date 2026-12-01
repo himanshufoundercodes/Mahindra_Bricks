@@ -118,7 +118,7 @@ class _Editvehicledetails extends State<Editvehicledetails> {
     }
 
     final vehicleRegex = RegExp(
-      r'^([A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}|[0-9]{2}BH[0-9]{4}[A-HJ-NP-Z]{1,2})$',
+      r'^([A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{1,4}|[0-9]{2}BH[0-9]{4}[A-HJ-NP-Z]{1,2})$',
     );
 
     if (!vehicleRegex.hasMatch(vehicleNumber)) {
@@ -729,26 +729,9 @@ class VehicleNumberFormatter extends TextInputFormatter {
         }
       }
     } else {
-      for (int i = 0; i < text.length; i++) {
-        String char = text[i];
-
-        if (i < 2) {
-          if (!RegExp(r'^[A-Z]$').hasMatch(char)) {
-            return oldValue;
-          }
-        } else if (i < 4) {
-          if (!RegExp(r'^[0-9]$').hasMatch(char)) {
-            return oldValue;
-          }
-        } else if (i < 6) {
-          if (!RegExp(r'^[A-Z]$').hasMatch(char)) {
-            return oldValue;
-          }
-        } else {
-          if (!RegExp(r'^[0-9]$').hasMatch(char)) {
-            return oldValue;
-          }
-        }
+      final partialRegex = RegExp(r'^[A-Z]{0,2}[0-9]{0,2}([A-Z]{1,2}[0-9]{0,4})?$');
+      if (!partialRegex.hasMatch(text)) {
+        return oldValue;
       }
     }
 

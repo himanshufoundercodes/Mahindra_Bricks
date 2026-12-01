@@ -271,7 +271,9 @@ class _AddclientState extends State<Addclient> {
                     ),
                     SizedBox(height: Sizes.screenHeight * 0.02),
                     Container(
-                      margin: EdgeInsets.symmetric(horizontal: 16),
+                      margin: EdgeInsets.symmetric(
+                        horizontal: Sizes.screenWidth * 0.04,
+                      ),
                       padding: EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: AppColor.white,

@@ -146,7 +146,10 @@ class _AddproductState extends State<Addproduct> {
             _buildHeader(),
             Card(
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.02,
+                  vertical: Sizes.screenHeight * 0.0125,
+                ),
                 decoration: BoxDecoration(
                   color: AppColor.white,
                   borderRadius: BorderRadius.circular(12),
@@ -271,7 +274,7 @@ class _AddproductState extends State<Addproduct> {
                                       icon: Icons.category,
                                     ),
                                   ),
-                                   SizedBox(width: 4),
+                                  SizedBox(width: Sizes.screenWidth * 0.01),
                                   Expanded(
                                     child: product(
                                       title: 'Colour',
@@ -281,7 +284,7 @@ class _AddproductState extends State<Addproduct> {
                                   ),
                                 ],
                               ),
-                               SizedBox(height: 8),
+                              SizedBox(height: Sizes.screenHeight * 0.01),
                               Row(
                                 children: [
                                   Expanded(
@@ -304,9 +307,11 @@ class _AddproductState extends State<Addproduct> {
             ),
             Column(
               children: [
-                SizedBox(height: 10),
+                SizedBox(height: Sizes.screenHeight * 0.0125),
                 GridView.count(
-                  padding: EdgeInsets.symmetric(horizontal: 5),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Sizes.screenWidth * 0.0125,
+                  ),
                   crossAxisCount: 2,
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
@@ -467,7 +472,7 @@ class _AddproductState extends State<Addproduct> {
               ),
             ),
 
-            SizedBox(width: 6),
+            SizedBox(width: Sizes.screenWidth * 0.015),
 
             CustomButton(
               padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
@@ -526,14 +531,14 @@ class _AddproductState extends State<Addproduct> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          padding: const EdgeInsets.all(3),
+          padding:  EdgeInsets.all(3),
           decoration: BoxDecoration(
             color: AppColor.imgbg,
             borderRadius: BorderRadius.circular(5),
           ),
           child: Icon(icon, size: 14, color: AppColor.stockTitleColor),
         ),
-        const SizedBox(width: 4),
+        SizedBox(width: Sizes.screenWidth * 0.01),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

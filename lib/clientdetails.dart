@@ -64,11 +64,13 @@ class _ClientdetailsState extends State<Clientdetails> {
             children: [
               _buildHeader(),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.025,
+                ),
                 child: Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 8,
+                    horizontal: Sizes.screenWidth * 0.015,
+                    vertical: Sizes.screenHeight * 0.010,
                   ),
                   decoration: BoxDecoration(
                     color: Color(0xFFFFFBF8),
@@ -89,7 +91,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                         child: Icon(
                           Icons.location_city,
                           size: 22,
-                          color: Color(0xFF81241B),
+                          color: AppColor.stockAmountColor,
                         ),
                       ),
                       SizedBox(width: 6),
@@ -137,7 +139,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                                 widget.data.clientCode.toString(),
                               style: GoogleFonts.poppins(
                                 fontSize: 11,
-                                color: Color(0xFF757575),
+                                color: AppColor.gey,
                               ),
                             ),
                             SizedBox(height: Sizes.screenHeight * 0.005),
@@ -149,33 +151,38 @@ class _ClientdetailsState extends State<Clientdetails> {
                                   color: AppColor.gey,
                                 ),
                                 SizedBox(width: Sizes.screenWidth * 0.01),
+
                                 Text(
-                                    widget.data.mobile.toString(),
-                                    style: GoogleFonts.poppins(
+                                  widget.data.mobile.toString(),
+                                  style: GoogleFonts.poppins(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w500,
                                     color: AppColor.black87,
                                   ),
                                 ),
-                                SizedBox(width: 10),
-                                Icon(
-                                  Icons.call,
-                                  size: 12,
-                                  color: AppColor.gey,
-                                ),
-                                SizedBox(width: 4),
-                                Expanded(
-                                  child: Text(
-                                    widget.data.alternateMobile.toString(),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColor.black87,
+                                if (widget.data.alternateMobile != null &&
+                                    widget.data.alternateMobile.toString().trim().isNotEmpty &&
+                                    widget.data.alternateMobile.toString().toLowerCase() != 'null') ...[
+                                  SizedBox(width: 10),
+                                  Icon(
+                                    Icons.call,
+                                    size: 12,
+                                    color: AppColor.gey,
+                                  ),
+                                  SizedBox(width: Sizes.screenWidth * 0.01),
+                                  Expanded(
+                                    child: Text(
+                                      widget.data.alternateMobile.toString(),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColor.black87,
+                                      ),
                                     ),
                                   ),
-                                ),
+                                ],
                               ],
                             ),
                           ],
@@ -196,7 +203,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                           },
                           icon: Icon(
                             Icons.call,
-                            color: Colors.white,
+                            color: AppColor.white,
                             size: 20,
                           ),
                         ),

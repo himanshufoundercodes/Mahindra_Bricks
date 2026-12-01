@@ -139,36 +139,92 @@ class CustomOrderCard extends StatelessWidget {
               //   ),
               // ),
 
-              Container(
-                  height: Sizes.screenWidth * 0.155,
-                  width: Sizes.screenWidth * 0.203,
-                  clipBehavior: Clip.antiAlias,
-                  padding: EdgeInsets.zero,
-                  decoration: BoxDecoration(
-                    color: AppColor.imgbg,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                child: image.startsWith('http')
-                    ? Image.network(
-                  image,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  height: double.infinity,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Image.asset(
-                      'assets/bricks.jpg',
+              // Container(
+              //     height: Sizes.screenWidth * 0.155,
+              //     width: Sizes.screenWidth * 0.203,
+              //     clipBehavior: Clip.antiAlias,
+              //     padding: EdgeInsets.zero,
+              //     decoration: BoxDecoration(
+              //       color: AppColor.imgbg,
+              //       borderRadius: BorderRadius.circular(8),
+              //     ),
+              //   child: image.startsWith('http')
+              //       ? Image.network(
+              //     image,
+              //     fit: BoxFit.cover,
+              //     width: double.infinity,
+              //     height: double.infinity,
+              //     errorBuilder: (context, error, stackTrace) {
+              //       return Image.asset(
+              //         'assets/bricks.jpg',
+              //         fit: BoxFit.cover,
+              //         width: double.infinity,
+              //         height: double.infinity,
+              //       );
+              //     },
+              //   )
+              //       : Image.asset(
+              //     image,
+              //     fit: BoxFit.cover,
+              //     width: double.infinity,
+              //     height: double.infinity,
+              //   ),
+              // ),
+              Stack(
+                children: [
+                  Container(
+                    height: Sizes.screenWidth * 0.155,
+                    width: Sizes.screenWidth * 0.203,
+                    clipBehavior: Clip.antiAlias,
+                    decoration: BoxDecoration(
+                      color: AppColor.imgbg,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: image.startsWith('http')
+                        ? Image.network(
+                      image,
                       fit: BoxFit.cover,
                       width: double.infinity,
                       height: double.infinity,
-                    );
-                  },
-                )
-                    : Image.asset(
-                  image,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  height: double.infinity,
-                ), 
+                      errorBuilder: (context, error, stackTrace) {
+                        return Image.asset(
+                          'assets/bricks.jpg',
+                          fit: BoxFit.cover,
+                        );
+                      },
+                    )
+                        : Image.asset(
+                      image,
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: double.infinity,
+                    ),
+                  ),
+
+                  if (orderData != null && orderData!.items.length > 1)
+                    Positioned(
+                      bottom: 3,
+                      right: 3,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 5,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColor.red,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          '+${orderData!.items.length - 1}',
+                          style: GoogleFonts.poppins(
+                            fontSize: 9,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ),
               SizedBox(width: Sizes.screenWidth * 0.022),
               Expanded(
@@ -176,11 +232,12 @@ class CustomOrderCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      productName,
+                     // productName,
+                      customer,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.poppins(
-                        fontSize: 12,
+                        fontSize: 15,
                         fontWeight: FontWeight.w600,
                         color: AppColor.black,
                       ),
@@ -192,13 +249,70 @@ class CustomOrderCard extends StatelessWidget {
                         color: AppColor.black,
                       ),
                     ),
+                    // Text(
+                    //   'Product: $productName',
+                    //   maxLines: 1,
+                    //   overflow: TextOverflow.ellipsis,
+                    //   style: GoogleFonts.poppins(
+                    //     fontSize: 10,
+                    //     color: AppColor.gey,
+                    //   ),
+                    // ),
+
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            'Product: $productName',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.poppins(
+                              fontSize: 10,
+                              color: AppColor.gey,
+                            ),
+                          ),
+                        ),
+
+                        if (orderData != null && orderData!.items.length > 1)
+                          Container(
+                            margin: EdgeInsets.only(left: 5),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 5,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColor.red,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              '+${orderData!.items.length - 1}',
+                              style: GoogleFonts.poppins(
+                                fontSize: 9,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    SizedBox(height: Sizes.screenHeight * 0.002),
                     Text(
-                      'Customer: $customer',
+                      'Paid Amount: ₹ ${orderData?.amount_paid ?? '0'}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.poppins(
                         fontSize: 10,
                         color: AppColor.gey,
+                      ),
+                    ),
+                    SizedBox(height: Sizes.screenHeight * 0.002),
+                    Text(
+                      'Remaining Balance: ₹ ${orderData?.remaining_balance ?? '0'}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.poppins(
+                        fontSize: 10,
+                        color: AppColor.red,
                       ),
                     ),
                   ],

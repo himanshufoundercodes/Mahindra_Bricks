@@ -530,6 +530,7 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
     final String clientLocationText = getClientLocation(order);
     final String deliveryLocationText = getDeliveryLocation(order);
 
+
     final String orderTimeStr = (order != null &&
             order.created_at.isNotEmpty &&
             order.created_at.toLowerCase() != 'null')
@@ -823,10 +824,20 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(
-                                Icons.location_on,
-                                color: AppColor.gey,
-                                size: 20,
+                              Column(
+                                children: [
+                                  Icon(
+                                    Icons.location_on,
+                                    color: AppColor.gey,
+                                    size: 20,
+                                  ),
+                                  SizedBox(height: Sizes.screenHeight * 0.023),
+                                  Icon(
+                                    Icons.call,
+                                    color: AppColor.gey,
+                                    size: 18,
+                                  ),
+                                ],
                               ),
                               SizedBox(width: Sizes.screenWidth * 0.021),
                               Expanded(
@@ -845,6 +856,15 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                                       style: GoogleFonts.poppins(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,
+                                        color: AppColor.black,
+                                      ),
+                                    ),
+                                    SizedBox(height: Sizes.screenHeight * 0.005),
+                                    Text(
+                                      "9415194220",
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w500,
                                         color: AppColor.black,
                                       ),
                                     ),
@@ -1874,7 +1894,9 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                           height: Sizes.screenHeight * 0.049,
                           fontWeight: FontWeight.w500,
 
-                          isLoading: Provider.of<UpdateOrderViewModel>(context).loading,
+                          isLoading: isOrderCompleted
+                              ? Provider.of<ReceivePaymentViewModel>(context).loading
+                              : Provider.of<UpdateOrderViewModel>(context).loading,
 
                           onPressed: () async {
                             if (order == null) return;
@@ -1928,6 +1950,35 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                         ),
                       ),
                       SizedBox(width: Sizes.screenWidth * 0.020),
+                      Container(
+                        height: Sizes.screenHeight * 0.049,
+                        child: CustomButton(
+                          text: 'View',
+                          height: Sizes.screenHeight * 0.049,
+                          width: Sizes.screenWidth * 0.18,
+                          fontWeight: FontWeight.w500,
+                          textColor: AppColor.black,
+                          backgroundColor: AppColor.white,
+                          onPressed: () async {
+                            final order = currentOrder ?? widget.orderData;
+                            if (order == null) {
+                              Utils.showErrorMessage(context, 'Order details not available');
+                              return;
+                            }
+                            final String invoiceUrl = order.invoice_url.trim();
+                            if (invoiceUrl.isEmpty) {
+                              Utils.showErrorMessage(context, 'Invoice URL not found');
+                              return;
+                            }
+                            try {
+                              await CustomLauncher.website(invoiceUrl);
+                            } catch (e) {
+                              if (!mounted) return;
+                              Utils.showErrorMessage(context, 'Could not open invoice: $e');
+                            }
+                          },
+                        ),
+                      ),
                     ],
                   ),
                   SizedBox(height: Sizes.screenHeight * 0.025),

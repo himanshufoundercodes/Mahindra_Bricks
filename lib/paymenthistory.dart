@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mahindra_bricks/Constant/Constant_Color.dart';
 import 'package:mahindra_bricks/Constant/Sizes.dart';
 import 'package:mahindra_bricks/Constant/constant_dateformatter.dart';
 import 'package:mahindra_bricks/viewmodel/paymenthistoryview_model.dart';
@@ -34,7 +35,7 @@ class _PaymenthistoryState extends State<Paymenthistory> {
 
     return Scaffold(
       body: RefreshIndicator(
-        color: const Color(0xFF782A17),
+        color:  Color(0xFF782A17),
         onRefresh: () async {
           await Provider.of<PaymentHistoryViewModel>(
             context,
@@ -42,10 +43,10 @@ class _PaymenthistoryState extends State<Paymenthistory> {
           ).labourPayoutHistoryApi(labourId: widget.labourId);
         },
         child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
+          physics:  AlwaysScrollableScrollPhysics(),
           child: Column(
             children: [
-              const SizedBox(height: 25),
+              SizedBox(height: Sizes.screenHeight * 0.03125),
               Container(
                 height: Sizes.screenHeight * 0.060,
                 alignment: Alignment.centerLeft,
@@ -53,7 +54,7 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  icon: const Icon(
+                  icon:  Icon(
                     Icons.arrow_back,
                     color: Color(0xFF782A17),
                     size: 24,
@@ -61,13 +62,15 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                 ),
               ),
               Container(
-                margin: const EdgeInsets.symmetric(horizontal: 10),
-                padding: const EdgeInsets.all(8),
+                margin: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.025,
+                ),
+                padding:  EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColor.white,
                   borderRadius: BorderRadius.circular(9),
                   border: Border.all(
-                    color: const Color(0xFFF0E8E3),
+                    color:  Color(0xFFF0E8E3),
                   ),
                 ),
                 child: Column(
@@ -81,7 +84,7 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                           style: GoogleFonts.poppins(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xFF782A17),
+                            color:  Color(0xFF782A17),
                           ),
                         ),
                         Text(
@@ -89,21 +92,20 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                           style: GoogleFonts.poppins(
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
-                            color: const Color(0xFF782A17),
+                            color:  Color(0xFF782A17),
                           ),
                         ),
                       ],
                     ),
 
-                    const SizedBox(height: 6),
-
+                    SizedBox(height: Sizes.screenHeight * 0.0075),
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 6,
+                      padding:  EdgeInsets.symmetric(
+                        horizontal: Sizes.screenWidth * 0.015,
+                        vertical: Sizes.screenHeight * 0.0075,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF5F5F5),
+                        color:  Color(0xFFF5F5F5),
                         borderRadius: BorderRadius.circular(5),
                       ),
                       child: Row(
@@ -114,7 +116,7 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                               'Date',
                               style: GoogleFonts.poppins(
                                 fontSize: 10,
-                                color: const Color(0xFF687386),
+                                color:  Color(0xFF687386),
                               ),
                             ),
                           ),
@@ -124,7 +126,7 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                               'Amount',
                               style: GoogleFonts.poppins(
                                 fontSize: 10,
-                                color: const Color(0xFF687386),
+                                color:  Color(0xFF687386),
                               ),
                             ),
                           ),
@@ -134,7 +136,7 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                               'Mode',
                               style: GoogleFonts.poppins(
                                 fontSize: 10,
-                                color: const Color(0xFF687386),
+                                color:  Color(0xFF687386),
                               ),
                             ),
                           ),
@@ -144,7 +146,7 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                               'Notes',
                               style: GoogleFonts.poppins(
                                 fontSize: 10,
-                                color: const Color(0xFF687386),
+                                color:  Color(0xFF687386),
                               ),
                             ),
                           ),
@@ -154,7 +156,7 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                               'Added By',
                               style: GoogleFonts.poppins(
                                 fontSize: 10,
-                                color: const Color(0xFF687386),
+                                color:  Color(0xFF687386),
                               ),
                             ),
                           ),
@@ -216,14 +218,14 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                           final bool isLast = index == historyList.length - 1;
 
                           return Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 6,
+                            padding:  EdgeInsets.symmetric(
+                              horizontal: Sizes.screenWidth * 0.015,
+                              vertical: Sizes.screenHeight * 0.0075,
                             ),
                             decoration: BoxDecoration(
                               border: isLast
                                   ? null
-                                  : const Border(
+                                  :  Border(
                                       bottom: BorderSide(
                                         color: Color(0xFFEAEAEA),
                                         width: 0.6,
@@ -238,7 +240,7 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                                     formattedDate,
                                     style: GoogleFonts.poppins(
                                       fontSize: 10,
-                                      color: const Color(0xFF45505E),
+                                      color:  Color(0xFF45505E),
                                     ),
                                   ),
                                 ),
@@ -248,7 +250,7 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                                     amountStr,
                                     style: GoogleFonts.poppins(
                                       fontSize: 10,
-                                      color: const Color(0xFF45505E),
+                                      color:  Color(0xFF45505E),
                                     ),
                                   ),
                                 ),
@@ -258,7 +260,7 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                                     modeStr,
                                     style: GoogleFonts.poppins(
                                       fontSize: 10,
-                                      color: const Color(0xFF45505E),
+                                      color:  Color(0xFF45505E),
                                     ),
                                   ),
                                 ),
@@ -268,7 +270,7 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                                     notesStr,
                                     style: GoogleFonts.poppins(
                                       fontSize: 10,
-                                      color: const Color(0xFF45505E),
+                                      color:  Color(0xFF45505E),
                                     ),
                                   ),
                                 ),
@@ -278,7 +280,7 @@ class _PaymenthistoryState extends State<Paymenthistory> {
                                     addedByStr,
                                     style: GoogleFonts.poppins(
                                       fontSize: 10,
-                                      color: const Color(0xFF45505E),
+                                      color:  Color(0xFF45505E),
                                     ),
                                   ),
                                 ),

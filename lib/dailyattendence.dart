@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mahindra_bricks/Constant/Constant_Color.dart';
 import 'package:mahindra_bricks/utils/utils.dart';
 import 'package:mahindra_bricks/viewmodel/dailyattendenceview_model.dart';
@@ -41,13 +43,30 @@ class _DailyattendenceState extends State<Dailyattendence> {
     });
   }
 
-  void _fetchAttendanceForDate(DateTime date) {
+  Future<void> _fetchAttendanceForDate(DateTime date) async {
     final formattedDate = DateFormat('yyyy-MM-dd').format(date);
     _attendanceStatus.clear();
-    Provider.of<DailyattendenceViewModel>(
+
+    final localAttendance = await AttendanceStorage.getAttendance(formattedDate);
+    if (localAttendance.isNotEmpty && mounted) {
+      setState(() {
+        _attendanceStatus.addAll(localAttendance);
+      });
+    }
+
+    if (!mounted) return;
+    await Provider.of<DailyattendenceViewModel>(
       context,
       listen: false,
     ).AttendenceApi(date: formattedDate);
+
+    if (!mounted) return;
+    final refreshedAttendance = await AttendanceStorage.getAttendance(formattedDate);
+    if (refreshedAttendance.isNotEmpty && mounted) {
+      setState(() {
+        _attendanceStatus.addAll(refreshedAttendance);
+      });
+    }
   }
 
   @override
@@ -166,7 +185,9 @@ class _DailyattendenceState extends State<Dailyattendence> {
 
     if (success) {
       Utils.showSuccessMessage(context, 'Attendance saved successfully');
-      _fetchAttendanceForDate(selectedDate);
+      final formattedDate = DateFormat('yyyy-MM-dd').format(selectedDate);
+      await AttendanceStorage.saveAttendance(formattedDate, _attendanceStatus);
+      await _fetchAttendanceForDate(selectedDate);
     } else {
       final errorMsg = Provider.of<SaveAttendanceViewmodel>(
         context,
@@ -260,7 +281,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
           ).AttendenceApi(date: formattedDate);
         },
         child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
+          physics:  AlwaysScrollableScrollPhysics(),
           child: Column(
             children: [
               _buildHeader(),
@@ -268,13 +289,17 @@ class _DailyattendenceState extends State<Dailyattendence> {
 
               Container(
                 height: Sizes.screenHeight * 0.062,
-                margin: const EdgeInsets.symmetric(horizontal: 10),
-                padding: const EdgeInsets.symmetric(horizontal: 6),
+                margin: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.025,
+                ),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.015,
+                ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF9F6),
+                  color:  Color(0xFFFFF9F6),
                   borderRadius: BorderRadius.circular(9),
                   border: Border.all(
-                    color: const Color(0xFFF0E8E3),
+                    color:  Color(0xFFF0E8E3),
                   ),
                 ),
                 child: Row(
@@ -283,17 +308,17 @@ class _DailyattendenceState extends State<Dailyattendence> {
                       height: Sizes.screenHeight * 0.040,
                       width: Sizes.screenWidth * 0.082,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFE9E2),
+                        color:  Color(0xFFFFE9E2),
                         borderRadius: BorderRadius.circular(7),
                       ),
-                      child: const Icon(
+                      child:  Icon(
                         Icons.calendar_month,
                         color: Color(0xFF9E2424),
                         size: 22,
                       ),
                     ),
 
-                    const SizedBox(width: 8),
+                    SizedBox(width: Sizes.screenWidth * 0.02),
 
                     InkWell(
                       borderRadius: BorderRadius.circular(20),
@@ -304,7 +329,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                         });
                         _fetchAttendanceForDate(selectedDate);
                       },
-                      child: const Padding(
+                      child:  Padding(
                         padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                         child: Icon(
                           Icons.chevron_left,
@@ -323,14 +348,14 @@ class _DailyattendenceState extends State<Dailyattendence> {
                             style: GoogleFonts.poppins(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
-                              color: const Color(0xFF273142),
+                              color:  Color(0xFF273142),
                             ),
                           ),
                           Text(
                             DateFormat('EEEE').format(selectedDate),
                             style: GoogleFonts.poppins(
                               fontSize: 9,
-                              color: const Color(0xFF777777),
+                              color:  Color(0xFF777777),
                             ),
                           ),
                         ],
@@ -342,7 +367,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                       onTap: () {
                         final now = DateTime.now();
                         final today = DateTime(now.year, now.month, now.day);
-                        final nextDate = selectedDate.add(const Duration(days: 1));
+                        final nextDate = selectedDate.add( Duration(days: 1));
                         final nextDateOnly =
                             DateTime(nextDate.year, nextDate.month, nextDate.day);
 
@@ -584,7 +609,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                     color: AppColor.stockUnitColor,
                                   ),
                                 ),
-                                const SizedBox(height: 1),
+                                SizedBox(height: Sizes.screenHeight * 0.0014),
                                 Text(
                                   'You can mark or update attendance for this date',
                                   style: GoogleFonts.poppins(
@@ -650,7 +675,9 @@ class _DailyattendenceState extends State<Dailyattendence> {
                   if (attendenceList.loading)
                     Center(
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 40),
+                        padding: EdgeInsets.symmetric(
+                          vertical: Sizes.screenHeight * 0.05,
+                        ),
                         child: Circularprogressindicator(),
                       ),
                     )
@@ -678,7 +705,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                           'No labour attendance records found.',
                           style: GoogleFonts.poppins(
                             fontSize: 12,
-                            color: const Color(0xFF777777),
+                            color:  Color(0xFF777777),
                           ),
                         ),
                       ),
@@ -687,7 +714,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                     ListView.builder(
                       itemCount: workers.length,
                       shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
+                      physics:  NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         final labour = workers[index];
                         final labourId = labour.labourId;
@@ -708,8 +735,8 @@ class _DailyattendenceState extends State<Dailyattendence> {
                           },
                           borderRadius: BorderRadius.circular(9),
                           child: Container(
-                            margin: const EdgeInsets.only(bottom: 8, left: 10, right: 10),
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                            margin:  EdgeInsets.only(bottom: 8, left: 10, right: 10),
+                            padding:  EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                             decoration: BoxDecoration(
                               color: AppColor.white,
                               borderRadius: BorderRadius.circular(9),
@@ -735,7 +762,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                             color: AppColor.black,
                                           ),
                                         ),
-                                        const SizedBox(height: 2),
+                                        SizedBox(height: Sizes.screenHeight * 0.002),
                                         Row(
                                           children: [
                                             Icon(
@@ -743,7 +770,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                               size: 10,
                                               color: AppColor.gey,
                                             ),
-                                            const SizedBox(width: 3),
+                                            SizedBox(width: Sizes.screenWidth * 0.008),
                                             Expanded(
                                               child: Text(
                                                 labour.mobile,
@@ -764,7 +791,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                     width: Sizes.screenWidth * 0.0025,
                                     color: AppColor.grey,
                                   ),
-                                  const SizedBox(width: 3),
+                                  SizedBox(width: Sizes.screenWidth * 0.008),
                                   Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
@@ -794,7 +821,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                         AppColor.lightgreen,
                                         AppColor.green,
                                         isSelected: currentStatus == 'Present',
-                                        onTap: () {
+                                        onTap: () async {
                                           setState(() {
                                             if (currentStatus == 'Present') {
                                               _attendanceStatus[labourId] = '';
@@ -802,15 +829,17 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                               _attendanceStatus[labourId] = 'Present';
                                             }
                                           });
+                                          final formattedDate = DateFormat('yyyy-MM-dd').format(selectedDate);
+                                          await AttendanceStorage.saveAttendance(formattedDate, _attendanceStatus);
                                         },
                                       ),
-                                      const SizedBox(width: 4),
+                                      SizedBox(width: Sizes.screenWidth * 0.01),
                                       _attendanceOption(
                                         'Half',
                                         AppColor.bghalf,
                                         AppColor.texthalf,
                                         isSelected: currentStatus == 'Half Day',
-                                        onTap: () {
+                                        onTap: () async {
                                           setState(() {
                                             if (currentStatus == 'Half Day') {
                                               _attendanceStatus[labourId] = '';
@@ -818,15 +847,17 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                               _attendanceStatus[labourId] = 'Half Day';
                                             }
                                           });
+                                          final formattedDate = DateFormat('yyyy-MM-dd').format(selectedDate);
+                                          await AttendanceStorage.saveAttendance(formattedDate, _attendanceStatus);
                                         },
                                       ),
-                                      const SizedBox(width: 4),
+                                      SizedBox(width: Sizes.screenWidth * 0.01),
                                       _attendanceOption(
                                         'Absent',
                                         AppColor.bgbacklight,
                                         AppColor.red,
                                         isSelected: currentStatus == 'Absent',
-                                        onTap: () {
+                                        onTap: () async {
                                           setState(() {
                                             if (currentStatus == 'Absent') {
                                               _attendanceStatus[labourId] = '';
@@ -834,6 +865,8 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                               _attendanceStatus[labourId] = 'Absent';
                                             }
                                           });
+                                          final formattedDate = DateFormat('yyyy-MM-dd').format(selectedDate);
+                                          await AttendanceStorage.saveAttendance(formattedDate, _attendanceStatus);
                                         },
                                       ),
                                     ],
@@ -849,7 +882,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                     'Overtime',
                                     style: GoogleFonts.poppins(
                                       fontSize: 9,
-                                      color: const Color(0xFF687386),
+                                      color:  Color(0xFF687386),
                                     ),
                                   ),
                                   SizedBox(width: Sizes.screenWidth * 0.015),
@@ -876,13 +909,13 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                         ),
                                         border: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(4),
-                                          borderSide: const BorderSide(
+                                          borderSide:  BorderSide(
                                             color: Color(0xFFDADADA),
                                           ),
                                         ),
                                         enabledBorder: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(4),
-                                          borderSide: const BorderSide(
+                                          borderSide:  BorderSide(
                                             color: Color(0xFFDADADA),
                                           ),
                                         ),
@@ -895,7 +928,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                     'hrs',
                                     style: GoogleFonts.poppins(
                                       fontSize: 9,
-                                      color: const Color(0xFF687386),
+                                      color:  Color(0xFF687386),
                                     ),
                                   ),
                                   SizedBox(width: Sizes.screenWidth * 0.02),
@@ -916,13 +949,13 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                         ),
                                         border: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(4),
-                                          borderSide: const BorderSide(
+                                          borderSide:  BorderSide(
                                             color: Color(0xFFDADADA),
                                           ),
                                         ),
                                         enabledBorder: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(4),
-                                          borderSide: const BorderSide(
+                                          borderSide:  BorderSide(
                                             color: Color(0xFFDADADA),
                                           ),
                                         ),
@@ -935,7 +968,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                     '₹ / hr',
                                     style: GoogleFonts.poppins(
                                       fontSize: 9,
-                                      color: const Color(0xFF687386),
+                                      color:  Color(0xFF687386),
                                     ),
                                   ),
                                 ],
@@ -949,9 +982,14 @@ class _DailyattendenceState extends State<Dailyattendence> {
                 ],
               ),
               Padding(
-                padding:  EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.025,
+                  vertical: Sizes.screenHeight * 0.015,
+                ),
                 child: CustomButton(
-                  padding:  EdgeInsets.symmetric(horizontal: 10),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Sizes.screenWidth * 0.025,
+                  ),
                   height: Sizes.screenHeight * 0.055,
                   width: Sizes.screenWidth * 0.95,
                   type: CustomButtonType.filled,
@@ -971,7 +1009,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                   iconSpacing: 2,
                 ),
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: Sizes.screenHeight * 0.0125),
             ],
           ),
         ),
@@ -992,7 +1030,9 @@ class _DailyattendenceState extends State<Dailyattendence> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: EdgeInsets.symmetric(
+                horizontal: Sizes.screenWidth * 0.03,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -1018,7 +1058,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                 ],
               ),
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: Sizes.screenWidth * 0.02),
           ],
         ),
       ),
@@ -1038,7 +1078,10 @@ class _DailyattendenceState extends State<Dailyattendence> {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 9),
+        padding: EdgeInsets.symmetric(
+          horizontal: Sizes.screenWidth * 0.01,
+          vertical: Sizes.screenHeight * 0.011,
+        ),
         decoration: BoxDecoration(
           color: bgColor,
           borderRadius: BorderRadius.circular(9),
@@ -1051,7 +1094,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(icon, size: 21, color: iconColor),
-          const SizedBox(width: 5),
+          SizedBox(width: Sizes.screenWidth * 0.0125),
           Flexible(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1071,7 +1114,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.poppins(
                     fontSize: 8,
-                    color: const Color(0xFF555555),
+                    color:  Color(0xFF555555),
                   ),
                 ),
               ],
@@ -1095,9 +1138,9 @@ Widget _attendanceOption(
     behavior: HitTestBehavior.opaque,
     onTap: onTap,
     child: Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 9,
-        vertical: 7,
+      padding:  EdgeInsets.symmetric(
+        horizontal: Sizes.screenWidth * 0.0225,
+        vertical: Sizes.screenHeight * 0.0085,
       ),
       decoration: BoxDecoration(
         color: bgColor,
@@ -1117,7 +1160,7 @@ Widget _attendanceOption(
             size: 13,
             color: textColor,
           ),
-          const SizedBox(width: 4),
+          SizedBox(width: Sizes.screenWidth * 0.01),
           Text(
             title,
             style: GoogleFonts.poppins(
@@ -1132,4 +1175,41 @@ Widget _attendanceOption(
       ),
     ),
   );
+}
+
+class AttendanceStorage {
+  static const String _prefix = 'attendance_status_';
+
+  static String _getKey(String dateStr) => '$_prefix$dateStr';
+
+  static Future<void> saveAttendance(String dateStr, Map<int, String> attendanceMap) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final Map<String, String> stringMap = attendanceMap.map((k, v) => MapEntry(k.toString(), v));
+      await prefs.setString(_getKey(dateStr), jsonEncode(stringMap));
+    } catch (e) {
+      debugPrint("Error saving attendance: $e");
+    }
+  }
+
+  static Future<Map<int, String>> getAttendance(String dateStr) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final String? jsonStr = prefs.getString(_getKey(dateStr));
+      if (jsonStr != null && jsonStr.isNotEmpty) {
+        final Map<String, dynamic> decoded = jsonDecode(jsonStr);
+        final Map<int, String> result = {};
+        decoded.forEach((key, value) {
+          final int? id = int.tryParse(key);
+          if (id != null) {
+            result[id] = value.toString();
+          }
+        });
+        return result;
+      }
+    } catch (e) {
+      debugPrint("Error getting attendance: $e");
+    }
+    return {};
+  }
 }

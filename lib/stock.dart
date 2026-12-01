@@ -113,7 +113,7 @@ class _StockState extends State<Stock> {
               ],
             ),
 
-            SizedBox(width: 8),
+            SizedBox(width: Sizes.screenWidth * 0.02),
           ],
         ),
       ),
@@ -200,7 +200,7 @@ class _StockState extends State<Stock> {
           ),
           Column(
             children: [
-              SizedBox(height: 15),
+              SizedBox(height: Sizes.screenHeight * 0.01875),
               if (stockList.loading)
                 Center(
                   child: Circularprogressindicator(),

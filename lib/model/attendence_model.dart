@@ -206,13 +206,21 @@ class AttendanceHistory {
   });
 
   factory AttendanceHistory.fromJson(Map<String, dynamic> json) {
+    int? otHours = (json['overtime_hours'] ??
+            json['overtime'] ??
+            json['ot'] ??
+            json['overtime_hrs'] ??
+            json['total_overtime_hours']) != null
+        ? num.tryParse((json['overtime_hours'] ?? json['overtime'] ?? json['ot'] ?? json['overtime_hrs'] ?? json['total_overtime_hours']).toString())?.toInt()
+        : null;
+
     return AttendanceHistory(
       id: (json['id'] as num?)?.toInt(),
       labourId: (json['labour_id'] as num?)?.toInt(),
-      attendanceDate: json['attendance_date'],
+      attendanceDate: json['attendance_date'] ?? json['date'],
       status: json['status'],
       dailyWage: (json['daily_wage'] as num?)?.toInt(),
-      overtimeHours: (json['overtime_hours'] as num?)?.toInt(),
+      overtimeHours: otHours ?? 0,
       overtimeRate: (json['overtime_rate'] as num?)?.toInt(),
       overtimeAmount: (json['overtime_amount'] as num?)?.toInt(),
       totalWage: (json['total_wage'] as num?)?.toInt(),

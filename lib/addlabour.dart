@@ -46,7 +46,7 @@ class _AddlabourState extends State<Addlabour> {
       return;
     }
 
-    if (mobileNumber.isEmpty || !_isValidIndianMobile(mobileNumber)) {
+    if (mobileNumber.isNotEmpty && !_isValidIndianMobile(mobileNumber)) {
       Utils.showErrorMessage(context, "Enter valid number");
       return;
     }
@@ -223,7 +223,7 @@ class _AddlabourState extends State<Addlabour> {
                         maxLength: 10,
                         controller: MobilenumberController,
                         keyboardType: TextInputType.number,
-                        hintText: 'Enter mobile number',
+                        hintText: 'Enter mobile number (optional)',
                         height: Sizes.screenHeight * 0.056,
                         hintTextHeight: Sizes.screenHeight * 0.015,
                         validator: (value) {
@@ -283,7 +283,10 @@ class _AddlabourState extends State<Addlabour> {
                 child: Row(
                   children: [
                     CustomButton(
-                      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: Sizes.screenWidth * 0.025,
+                        vertical: Sizes.screenHeight * 0.005,
+                      ),
                       height: Sizes.screenHeight * 0.060,
                       width: Sizes.screenWidth * 0.425,
                       type: CustomButtonType.outlined,
@@ -300,9 +303,12 @@ class _AddlabourState extends State<Addlabour> {
                       iconSize: 18,
                       iconSpacing: 2,
                     ),
-                    SizedBox(width: 12),
+                    SizedBox(width: Sizes.screenWidth * 0.03),
                     CustomButton(
-                      padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: Sizes.screenWidth * 0.01,
+                        vertical: Sizes.screenHeight * 0.005,
+                      ),
                       height: Sizes.screenHeight * 0.060,
                       width: Sizes.screenWidth * 0.425,
                       text: 'Save Labour',
@@ -366,26 +372,8 @@ class _AddlabourState extends State<Addlabour> {
               ),
             ),
 
-            SizedBox(width: 8),
+            SizedBox(width: Sizes.screenWidth * 0.02),
 
-            // CustomButton(
-            //   padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-            //   height: 35,
-            //   width: 100,
-            //   text: 'Add Client',
-            //   fontSize:  12,
-            //   fontWeight: .w500,
-            //   onPressed: () {
-            //     Navigator.push(
-            //       context,
-            //       MaterialPageRoute(builder: (context) => Addclient()),
-            //     );
-            //   },
-            //   iconOnLeft: true,
-            //   icon: Icons.add,
-            //   iconSize: 15,
-            //   iconSpacing: 2,
-            // ),
           ],
         ),
       ),

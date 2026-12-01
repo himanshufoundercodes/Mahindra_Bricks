@@ -307,7 +307,7 @@ class _NeworderState extends State<Neworder> {
 
     return Scaffold(
       backgroundColor: AppColor.bodybackgroundColor,
-      appBar: const ConstantAppBar(
+      appBar:  ConstantAppBar(
         title: 'Dashboard',
         showBranding: true,
         showBackButton: true,
@@ -341,7 +341,7 @@ class _NeworderState extends State<Neworder> {
                           ),
                           child: Icon(Icons.person, color: brown, size: 28),
                         ),
-                        const SizedBox(width: 10),
+                         SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             'Client Details',
@@ -1389,7 +1389,7 @@ class _NeworderState extends State<Neworder> {
                           decoration: BoxDecoration(
                             color: AppColor.white,
                             borderRadius: BorderRadius.circular(7),
-                            border: Border.all(color: const Color(0xFFDDE0E3)),
+                            border: Border.all(color:  Color(0xFFDDE0E3)),
                           ),
                           child: vehicleViewModel.loading
                               ? const Padding(
@@ -1634,22 +1634,22 @@ class _NeworderState extends State<Neworder> {
                                   hintText: '0.00',
                                   hintStyle: GoogleFonts.poppins(
                                     fontSize: 11,
-                                    color: const Color(0xFF858B94),
+                                    color:  Color(0xFF858B94),
                                   ),
-                                  prefixIcon: const Icon(
+                                  prefixIcon:  Icon(
                                     Icons.currency_rupee,
                                     size: 14,
                                     color: Color(0xFF59636F),
                                   ),
-                                  prefixIconConstraints: const BoxConstraints(
+                                  prefixIconConstraints:  BoxConstraints(
                                     minWidth: 24,
                                   ),
-                                  contentPadding: const EdgeInsets.symmetric(
+                                  contentPadding:  EdgeInsets.symmetric(
                                     horizontal: 5,
                                   ),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(6),
-                                    borderSide: const BorderSide(
+                                    borderSide:  BorderSide(
                                       color: Color(0xFFDDE0E3),
                                     ),
                                   ),
@@ -1687,7 +1687,7 @@ class _NeworderState extends State<Neworder> {
                               child: TextField(
                                 controller: OrderdiscountController,
                                 keyboardType:
-                                    const TextInputType.numberWithOptions(
+                                     TextInputType.numberWithOptions(
                                       decimal: true,
                                     ),
                                 textAlign: TextAlign.end,
@@ -1696,28 +1696,28 @@ class _NeworderState extends State<Neworder> {
                                   hintText: '0.00',
                                   hintStyle: GoogleFonts.poppins(
                                     fontSize: 11,
-                                    color: const Color(0xFF858B94),
+                                    color:  Color(0xFF858B94),
                                   ),
-                                  prefixIcon: const Icon(
+                                  prefixIcon:  Icon(
                                     Icons.currency_rupee,
                                     size: 14,
                                     color: Color(0xFF59636F),
                                   ),
-                                  prefixIconConstraints: const BoxConstraints(
+                                  prefixIconConstraints:  BoxConstraints(
                                     minWidth: 24,
                                   ),
-                                  contentPadding: const EdgeInsets.symmetric(
+                                  contentPadding:  EdgeInsets.symmetric(
                                     horizontal: 5,
                                   ),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(6),
-                                    borderSide: const BorderSide(
+                                    borderSide:  BorderSide(
                                       color: Color(0xFFDDE0E3),
                                     ),
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(6),
-                                    borderSide: const BorderSide(
+                                    borderSide:  BorderSide(
                                       color: Color(0xFFDDE0E3),
                                     ),
                                   ),
@@ -1727,9 +1727,9 @@ class _NeworderState extends State<Neworder> {
                           ],
                         ),
                       ),
-                      const SizedBox(height: 4),
+                       SizedBox(height: 4),
                       Container(
-                        padding: const EdgeInsets.symmetric(
+                        padding:  EdgeInsets.symmetric(
                           horizontal: 8,
                           vertical: 7,
                         ),

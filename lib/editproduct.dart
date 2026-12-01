@@ -75,6 +75,7 @@ class _EditproductState extends State<Editproduct> {
   final TextEditingController costPriceController = TextEditingController();
   final TextEditingController selllingPriceController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
+  final TextEditingController customColourController = TextEditingController();
   String selectedColour = 'Red';
   String productStatus = 'Active';
   int activeBottomButton = 3;
@@ -195,6 +196,23 @@ class _EditproductState extends State<Editproduct> {
   }
 
   @override
+  void dispose() {
+    nameController.dispose();
+    productCodeController.dispose();
+    productTypeController.dispose();
+    lengthController.dispose();
+    widthController.dispose();
+    hightController.dispose();
+    quantityController.dispose();
+    minimumStockController.dispose();
+    costPriceController.dispose();
+    selllingPriceController.dispose();
+    descriptionController.dispose();
+    customColourController.dispose();
+    super.dispose();
+  }
+
+  @override
   void initState() {
     super.initState();
 
@@ -230,11 +248,12 @@ class _EditproductState extends State<Editproduct> {
     if (widget.colour != null && widget.colour.toString().trim().isNotEmpty) {
       String c = widget.colour.toString().trim();
       if (c.isNotEmpty) {
-        c = '${c[0].toUpperCase()}${c.substring(1).toLowerCase()}';
-        if (['Red', 'Grey', 'Yellow', 'Other'].contains(c)) {
-          selectedColour = c;
+        String capitalized = '${c[0].toUpperCase()}${c.substring(1).toLowerCase()}';
+        if (['Red', 'Grey', 'Yellow'].contains(capitalized)) {
+          selectedColour = capitalized;
         } else {
-          selectedColour = 'Other';
+          selectedColour = c;
+          customColourController.text = c;
         }
       }
     }
@@ -762,6 +781,34 @@ class _EditproductState extends State<Editproduct> {
                       ],
                     ),
                   ),
+                  if (selectedColour == 'Other' || (!['Red', 'Grey', 'Yellow'].contains(selectedColour) && selectedColour.isNotEmpty)) ...[
+                    SizedBox(height: Sizes.screenHeight * 0.0125),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      child: TextField(
+                        controller: customColourController,
+                        onChanged: (val) {
+                          setState(() {
+                            selectedColour = val.trim().isEmpty ? 'Other' : val.trim();
+                          });
+                        },
+                        decoration: InputDecoration(
+                          hintText: 'Enter custom colour (e.g. Blue, Green)',
+                          hintStyle: GoogleFonts.poppins(fontSize: 12, color: Colors.grey),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: BorderSide(color: Color(0xFFE0DAD4)),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: BorderSide(color: Color(0xFFE0DAD4)),
+                          ),
+                        ),
+                        style: GoogleFonts.poppins(fontSize: 12, color: Colors.black87),
+                      ),
+                    ),
+                  ],
                 ],
               ),
 
@@ -1133,13 +1180,27 @@ class _EditproductState extends State<Editproduct> {
   }
 
   Widget colourBox(String colour) {
-    bool isSelected = selectedColour == colour;
+    bool isSelected = (colour == 'Other')
+        ? (selectedColour == 'Other' || (!['Red', 'Grey', 'Yellow'].contains(selectedColour) && selectedColour.isNotEmpty))
+        : (selectedColour == colour);
+
+    String displayLabel = colour;
+    if (colour == 'Other' && !['Red', 'Grey', 'Yellow', 'Other'].contains(selectedColour) && selectedColour.isNotEmpty) {
+      displayLabel = selectedColour;
+    }
 
     return Expanded(
       child: GestureDetector(
         onTap: () {
           setState(() {
-            selectedColour = colour;
+            if (colour == 'Other') {
+              selectedColour = customColourController.text.trim().isNotEmpty
+                  ? customColourController.text.trim()
+                  : 'Other';
+            } else {
+              selectedColour = colour;
+              customColourController.clear();
+            }
           });
         },
         child: Container(
@@ -1167,7 +1228,9 @@ class _EditproductState extends State<Editproduct> {
               SizedBox(width: 4),
               Flexible(
                 child: Text(
-                  colour,
+                  displayLabel,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.poppins(
                     fontSize: 11,
                     color: isSelected ? Color(0xFF702B1C) : Colors.black87,

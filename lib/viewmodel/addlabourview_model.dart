@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:mahindra_bricks/repo/login_repo.dart';
 import 'package:provider/provider.dart';
-import '../core/storage/login_sharedpreferences.dart';
 import '../model/addlabour_model.dart';
-import '../model/login_model.dart';
 import '../repo/addlabour_repo.dart';
 import 'labour_viewmodel.dart';
 
@@ -34,7 +31,7 @@ class AddlabourviewModel with ChangeNotifier {
 
       var data = {
         "name": name.trim(),
-        "mobile": mobile.trim(),
+        "mobile": mobile.trim().isEmpty ? "0000000000" : mobile.trim(),
         "daily_rate": daily_rate.trim(),
       };
 

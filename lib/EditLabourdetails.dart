@@ -55,7 +55,7 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
       Utils.showErrorMessage(context, "Please enter labour name");
       return;
     }
-    if (mobile.isEmpty || mobile.length < 10) {
+    if (mobile.isNotEmpty && mobile.length < 10) {
       Utils.showErrorMessage(context, "Please enter a valid 10-digit mobile number");
       return;
     }
@@ -72,7 +72,7 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
 
     Map<String, dynamic> body = {
       "name": name,
-      "mobile": mobile,
+      "mobile": mobile.isEmpty ? "0000000000" : mobile,
       "daily_rate": dailyRate,
       "status": "active",
     };
@@ -265,7 +265,7 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
                       SizedBox(
                         width: Sizes.screenWidth * 0.352,
                         child: Text(
-                          'Mobile Number',
+                          'Mobile Number(optional)',
                           style: GoogleFonts.poppins(
                             color: AppColor.gey,
                             fontSize: 12,

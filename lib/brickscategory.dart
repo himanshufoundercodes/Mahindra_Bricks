@@ -142,8 +142,12 @@ class _BrickscategoryState extends State<Brickscategory> {
 
                         return Container(
                           height: Sizes.screenHeight * 0.080,
-                          margin: EdgeInsets.only(bottom: 10),
-                          padding: EdgeInsets.symmetric(horizontal: 10),
+                          margin: EdgeInsets.only(
+                            bottom: Sizes.screenHeight * 0.0125,
+                          ),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: Sizes.screenWidth * 0.025,
+                          ),
                           decoration: BoxDecoration(
                             color: Color(0xFFFAF7F4),
                             borderRadius: BorderRadius.circular(12),
@@ -186,7 +190,7 @@ class _BrickscategoryState extends State<Brickscategory> {
                       },
                     ),
 
-                SizedBox(height: 10),
+                SizedBox(height: Sizes.screenHeight * 0.0125),
               ],
             ),
           ),
@@ -231,7 +235,7 @@ class _BrickscategoryState extends State<Brickscategory> {
               ],
             ),
 
-            SizedBox(width: 8),
+            SizedBox(width: Sizes.screenWidth * 0.02),
 
             CustomButton(
               padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),

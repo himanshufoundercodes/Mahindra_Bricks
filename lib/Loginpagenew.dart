@@ -20,43 +20,6 @@ class _LoginpagenewState extends State<Loginpagenew> {
   bool isPasswordVisible = false;
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-
-  // Future<void> handleLogin() async {
-  //   final success = await context.read<LoginViewModel>().loginApi(
-  //     emailController.text,
-  //     passwordController.text,
-  //   );
-  //
-  //   if (!context.mounted) return;
-  //
-  //   if (success) {
-  //     Utils.showSuccessMessage(
-  //       context,
-  //       "Login Successfully!",
-  //     );
-  //
-  //     await Future.delayed(Duration(milliseconds: 500));
-  //
-  //     if (!context.mounted) return;
-  //
-  //     Navigator.pushReplacement(
-  //       context,
-  //       MaterialPageRoute(
-  //         builder: (_) => CustomBottomNavBar(),
-  //       ),
-  //     );
-  //
-  //   } else {
-  //     final message =
-  //         context.read<LoginViewModel>().errorMessage ?? 'Login failed';
-  //     Utils.showErrorMessage(
-  //       context,
-  //       message,
-  //     );
-  //   }
-  // }
-
-
   Future<void> handleLogin() async {
     if (emailController.text.trim().isEmpty && passwordController.text.trim().isEmpty) {
       Utils.showErrorMessage(

@@ -99,9 +99,12 @@ class _AddvehicleState extends State<Addvehicle> {
                 SizedBox(height: Sizes.screenHeight * 0.018),
                 Container(
                   height: Sizes.screenHeight * 0.048,
-                  margin: EdgeInsets.symmetric(horizontal: 20),
-                  padding: EdgeInsets.symmetric(horizontal: 12),
-
+                  margin: EdgeInsets.symmetric(
+                    horizontal: Sizes.screenWidth * 0.05,
+                  ),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Sizes.screenWidth * 0.03,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColor.bglighttext,
                     borderRadius: BorderRadius.circular(10),
@@ -173,13 +176,17 @@ class _AddvehicleState extends State<Addvehicle> {
                     ListView.builder(
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
-                      padding: EdgeInsets.symmetric(horizontal: 20),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: Sizes.screenWidth * 0.05,
+                      ),
                       itemCount: vehicleProvider.vehicleList.length,
                       itemBuilder: (context, index) {
                         final item = vehicleProvider.vehicleList[index];
                         return Container(
-                          margin: EdgeInsets.only(bottom: 12),
-                          padding: EdgeInsets.all(10),
+                          margin: EdgeInsets.only(
+                            bottom: Sizes.screenHeight * 0.015,
+                          ),
+                          padding: EdgeInsets.all(Sizes.screenWidth * 0.025),
                           decoration: BoxDecoration(
                             color: AppColor.white,
                             borderRadius: BorderRadius.circular(12),
@@ -237,7 +244,7 @@ class _AddvehicleState extends State<Addvehicle> {
                                           color: Color(0xFF9B351F),
                                         ),
 
-                                        SizedBox(width: 5),
+                                        SizedBox(width: Sizes.screenWidth * 0.0125),
 
                                         Expanded(
                                           child: Text(
@@ -245,7 +252,7 @@ class _AddvehicleState extends State<Addvehicle> {
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
 
-                                            style: TextStyle(
+                                            style: GoogleFonts.poppins(
                                               fontSize: 11,
                                               color: Color(0xFF687078),
                                             ),
@@ -254,7 +261,7 @@ class _AddvehicleState extends State<Addvehicle> {
                                       ],
                                     ),
 
-                                    SizedBox(height: 3),
+                                    SizedBox(height: Sizes.screenHeight * 0.00375),
 
                                     Row(
                                       children: [
@@ -265,14 +272,14 @@ class _AddvehicleState extends State<Addvehicle> {
                                           color: Color(0xFF9B351F),
                                         ),
 
-                                        SizedBox(width: 5),
+                                        SizedBox(width: Sizes.screenWidth * 0.0125),
 
                                         Expanded(
                                           child: Text(
                                             item.driver_name?.toString() ?? '',
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
-                                            style: TextStyle(
+                                            style: GoogleFonts.poppins(
                                               fontSize: 11,
                                               color: Colors.black87,
                                             ),
@@ -280,7 +287,7 @@ class _AddvehicleState extends State<Addvehicle> {
                                         ),
                                       ],
                                     ),
-                                    SizedBox(height: 3),
+                                    SizedBox(height: Sizes.screenHeight * 0.00375),
 
                                     Row(
                                       children: [
@@ -291,7 +298,7 @@ class _AddvehicleState extends State<Addvehicle> {
                                           color: Color(0xFF9B351F),
                                         ),
 
-                                        SizedBox(width: 5),
+                                        SizedBox(width: Sizes.screenWidth * 0.0125),
 
                                         Expanded(
                                           child: Text(
@@ -307,7 +314,7 @@ class _AddvehicleState extends State<Addvehicle> {
                                       ],
                                     ),
 
-                                    SizedBox(height: 3),
+                                    SizedBox(height: Sizes.screenHeight * 0.00375),
 
 
                                     Row(
@@ -319,7 +326,7 @@ class _AddvehicleState extends State<Addvehicle> {
                                           color: Color(0xFF9B351F),
                                         ),
 
-                                        SizedBox(width: 5),
+                                        SizedBox(width: Sizes.screenWidth * 0.0125),
 
                                         Expanded(
                                           child: Text(
@@ -327,7 +334,7 @@ class _AddvehicleState extends State<Addvehicle> {
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
 
-                                            style: TextStyle(
+                                            style: GoogleFonts.poppins(
                                               fontSize: 11,
                                               color: Colors.black87,
                                             ),
@@ -339,9 +346,8 @@ class _AddvehicleState extends State<Addvehicle> {
                                 ),
                               ),
 
-                              SizedBox(width: 6),
+                              SizedBox(width: Sizes.screenWidth * 0.015),
 
-                              // Call and More Options
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
 
@@ -379,7 +385,7 @@ class _AddvehicleState extends State<Addvehicle> {
                                             ),
                                           ),
 
-                                          SizedBox(height: 3),
+                                          SizedBox(height: Sizes.screenHeight * 0.00375),
 
                                           Text(
                                             'Call',
@@ -392,52 +398,6 @@ class _AddvehicleState extends State<Addvehicle> {
                                       ),
                                     ),
                                   ),
-
-                                  // SizedBox(
-                                  //   width: Sizes.screenWidth * 0.040,
-                                  //   height: Sizes.screenHeight * 0.035,
-                                  //
-                                  //   child: PopupMenuButton<String>(
-                                  //     padding: EdgeInsets.zero,
-                                  //     iconSize: 22,
-                                  //
-                                  //     icon: Icon(
-                                  //       Icons.more_vert,
-                                  //       color: Color(0xFF7D838B),
-                                  //     ),
-                                  //
-                                  //     onSelected: (value) async {
-                                  //       if (value == 'edit') {
-                                  //         final navContext = context;
-                                  //         final updated = await Navigator.push(
-                                  //           navContext,
-                                  //           MaterialPageRoute(
-                                  //             builder: (context) => Editvehicledetails(vehicle: item),
-                                  //           ),
-                                  //         );
-                                  //         if (updated == true && navContext.mounted) {
-                                  //           Provider.of<VehicleViewmodel>(
-                                  //             navContext,
-                                  //             listen: false,
-                                  //           ).vehicleApi();
-                                  //         }
-                                  //       }
-                                  //     },
-                                  //
-                                  //     itemBuilder: (context) => [
-                                  //
-                                  //       PopupMenuItem(
-                                  //         value: 'edit',
-                                  //         child: Text('Edit'),
-                                  //       ),
-                                  //
-                                  //       PopupMenuItem(
-                                  //         value: 'delete',
-                                  //         child: Text('Delete'),
-                                  //       ),
-                                  //     ],
-                                  //   ),
-                                  // ),
 
                                   SizedBox(
                                     width: Sizes.screenWidth * 0.040,
@@ -472,7 +432,6 @@ class _AddvehicleState extends State<Addvehicle> {
                                           }
                                         }
 
-                                        // DELETE VEHICLE
                                         else if (value == 'delete') {
 
                                           showDialog(
@@ -525,9 +484,9 @@ class _AddvehicleState extends State<Addvehicle> {
                                                         }
                                                       }
                                                     },
-                                                    child: const Text(
+                                                    child:  Text(
                                                       'Delete',
-                                                      style: TextStyle(
+                                                      style: GoogleFonts.poppins(
                                                         color: Colors.red,
                                                       ),
                                                     ),
@@ -620,7 +579,7 @@ class _AddvehicleState extends State<Addvehicle> {
               ],
             ),
 
-            SizedBox(width: 8),
+            SizedBox(width: Sizes.screenWidth * 0.02),
 
             CustomButton(
               padding: EdgeInsets.symmetric(

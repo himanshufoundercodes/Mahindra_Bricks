@@ -8,6 +8,8 @@ import 'package:mahindra_bricks/viewmodel/categoryview_model.dart';
 import 'package:provider/provider.dart';
 import 'dart:io';
 import 'package:image_picker/image_picker.dart';
+import 'package:image/image.dart' as img;
+import 'package:path_provider/path_provider.dart';
 import 'Constant/Constant_Appbar.dart';
 import 'Constant/ConstnatTextfield.dart';
 import 'Constant/Constnat_Appbutton.dart';
@@ -31,6 +33,7 @@ class _AddProductPageState extends State<AddProductPage> {
   final TextEditingController costPriceController = TextEditingController();
   final TextEditingController selllingPriceController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
+  final TextEditingController customColourController = TextEditingController();
   String selectedColour = 'Red';
   String productStatus = 'Active';
   int activeBottomButton = 3;
@@ -38,11 +41,58 @@ class _AddProductPageState extends State<AddProductPage> {
   String? selectedCategory;
   File? selectedImage;
   final ImagePicker picker = ImagePicker();
+
+
+  Future<File?> _compressAndConvertToJpeg(File file) async {
+    try {
+      final bytes = await file.readAsBytes();
+
+      final img.Image? decodedImage = img.decodeImage(bytes);
+
+      if (decodedImage == null) return file;
+
+      // Image ki width maximum 1200 pixels
+      img.Image resizedImage = decodedImage;
+
+      if (decodedImage.width > 1200) {
+        resizedImage = img.copyResize(
+          decodedImage,
+          width: 1200,
+        );
+      }
+
+      // JPEG format mein compress
+      final compressedBytes = img.encodeJpg(
+        resizedImage,
+        quality: 75,
+      );
+
+      final tempDir = await getTemporaryDirectory();
+
+      final targetPath =
+          '${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg';
+
+      final compressedFile = File(targetPath);
+
+      await compressedFile.writeAsBytes(compressedBytes);
+      debugPrint("Original Size: ${(bytes.length / 1024).toStringAsFixed(2)} KB");
+      debugPrint("Compressed Size: ${(compressedBytes.length / 1024).toStringAsFixed(2)} KB");
+
+      return compressedFile;
+    } catch (e) {
+      debugPrint("Image compression error: $e");
+      return file;
+    }
+  }
+
+
   Future<void> pickImage(ImageSource source) async {
     final XFile? image = await picker.pickImage(source: source);
     if (image != null) {
+      File originalFile = File(image.path);
+      File? jpegFile = await _compressAndConvertToJpeg(originalFile);
       setState(() {
-        selectedImage = File(image.path);
+        selectedImage = jpegFile ?? originalFile;
       });
     }
   }
@@ -145,6 +195,23 @@ class _AddProductPageState extends State<AddProductPage> {
       productStatus: productStatus,
       context: context,
     );
+  }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    productCodeController.dispose();
+    productTypeController.dispose();
+    lengthController.dispose();
+    widthController.dispose();
+    hightController.dispose();
+    quantityController.dispose();
+    minimumStockController.dispose();
+    costPriceController.dispose();
+    selllingPriceController.dispose();
+    descriptionController.dispose();
+    customColourController.dispose();
+    super.dispose();
   }
 
   @override
@@ -641,6 +708,34 @@ class _AddProductPageState extends State<AddProductPage> {
                       ],
                     ),
                   ),
+                  if (selectedColour == 'Other' || (!['Red', 'Grey', 'Yellow'].contains(selectedColour) && selectedColour.isNotEmpty)) ...[
+                    SizedBox(height: 10),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      child: TextField(
+                        controller: customColourController,
+                        onChanged: (val) {
+                          setState(() {
+                            selectedColour = val.trim().isEmpty ? 'Other' : val.trim();
+                          });
+                        },
+                        decoration: InputDecoration(
+                          hintText: 'Enter custom colour (e.g. Blue, Green)',
+                          hintStyle: GoogleFonts.poppins(fontSize: 12, color: Colors.grey),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: BorderSide(color: Color(0xFFE0DAD4)),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: BorderSide(color: Color(0xFFE0DAD4)),
+                          ),
+                        ),
+                        style: GoogleFonts.poppins(fontSize: 12, color: Colors.black87),
+                      ),
+                    ),
+                  ],
                 ],
               ),
 
@@ -887,224 +982,6 @@ class _AddProductPageState extends State<AddProductPage> {
                   ),
                 ],
               ),
-
-              // Column(
-              //   children: [
-              //     Container(
-              //       padding: EdgeInsets.all(12),
-              //       decoration: BoxDecoration(
-              //         color: Color(0xFFFFFCF9),
-              //         borderRadius: BorderRadius.circular(12),
-              //       ),
-              //       child: Column(
-              //         crossAxisAlignment: CrossAxisAlignment.start,
-              //         children: [
-              //           Container(
-              //             width: double.infinity,
-              //             padding: EdgeInsets.symmetric(
-              //               horizontal: 12,
-              //               vertical: 8,
-              //             ),
-              //             decoration: BoxDecoration(
-              //               color: Color(0xFFFBECE5),
-              //               borderRadius: BorderRadius.circular(8),
-              //             ),
-              //             child: Row(
-              //               children: [
-              //                 Icon(
-              //                   Icons.description,
-              //                   size: 19,
-              //                   color: Color(0xFF702B1C),
-              //                 ),
-              //                 SizedBox(width: 10),
-              //                 RichText(
-              //                   text: TextSpan(
-              //                     children: [
-              //                       TextSpan(
-              //                         text: 'Additional Details ',
-              //                         style: GoogleFonts.poppins(
-              //                           fontSize: 14,
-              //                           fontWeight: FontWeight.w600,
-              //                           color: Color(0xFF702B1C),
-              //                         ),
-              //                       ),
-              //                       TextSpan(
-              //                         text: '(Optional)',
-              //                         style: GoogleFonts.poppins(
-              //                           fontSize: 12,
-              //                           color: Colors.grey.shade700,
-              //                         ),
-              //                       ),
-              //                     ],
-              //                   ),
-              //                 ),
-              //               ],
-              //             ),
-              //           ),
-              //
-              //           SizedBox(height: 10),
-              //           Text(
-              //             'Description / Notes',
-              //             style: GoogleFonts.poppins(
-              //               fontSize: 13,
-              //               color: Color(0xFF303030),
-              //             ),
-              //           ),
-              //           SizedBox(height: 10),
-              //           AppTextField(
-              //             controller: descriptionController,
-              //             keyboardType: TextInputType.text,
-              //             hintText: 'Standard red clay bricks suitable for construction.',
-              //             height: Sizes.screenHeight * 0.050,
-              //             hintTextHeight: Sizes.screenHeight * 0.005,
-              //           ),
-              //         ],
-              //       ),
-              //     ),
-              //     Container(
-              //       padding: EdgeInsets.all(8),
-              //       decoration: BoxDecoration(
-              //         color: Color(0xFFFFFCF9),
-              //         borderRadius: BorderRadius.circular(12),
-              //       ),
-              //       child: Row(
-              //         children: [
-              //           Expanded(
-              //             flex: 11,
-              //             child: Container(
-              //               height: Sizes.screenHeight * 0.045,
-              //               decoration: BoxDecoration(
-              //                 color: const Color(0xFFFBECE5),
-              //                 borderRadius: BorderRadius.circular(8),
-              //               ),
-              //               child: Row(
-              //                 mainAxisAlignment: MainAxisAlignment.center,
-              //                 children: [
-              //                   const Icon(
-              //                     Icons.toggle_on,
-              //                     size: 24,
-              //                     color: Color(0xFF702B1C),
-              //                   ),
-              //                    SizedBox(width: 5),
-              //                   Flexible(
-              //                     child: Text(
-              //                       'Product Status',
-              //                       maxLines: 1,
-              //                       style: GoogleFonts.poppins(
-              //                         fontSize: 12,
-              //                         fontWeight: FontWeight.w600,
-              //                         color:  Color(0xFF702B1C),
-              //                       ),
-              //                     ),
-              //                   ),
-              //                 ],
-              //               ),
-              //             ),
-              //           ),
-              //
-              //            SizedBox(width: 8),
-              //
-              //           Expanded(
-              //             flex: 10,
-              //             child: GestureDetector(
-              //               onTap: () {
-              //                 setState(() {
-              //                   productStatus = 'Active';
-              //                 });
-              //               },
-              //               child: Container(
-              //                 height: Sizes.screenHeight * 0.044,
-              //                 decoration: BoxDecoration(
-              //                   color: const Color(0xFFFFFCF9),
-              //                   borderRadius: BorderRadius.circular(8),
-              //                   border: Border.all(
-              //                     color: productStatus == 'Active'
-              //                         ? AppColor.stockTitleColor
-              //                         : const Color(0xFFE0DAD4),
-              //                     width: productStatus == 'Active' ? 1.4 : 1,
-              //                   ),
-              //                 ),
-              //                 child: Row(
-              //                   mainAxisAlignment: MainAxisAlignment.center,
-              //                   children: [
-              //                     Icon(
-              //                       productStatus == 'Active'
-              //                           ? Icons.radio_button_checked
-              //                           : Icons.radio_button_unchecked,
-              //                       size: 14,
-              //                       color: productStatus == 'Active'
-              //                           ? AppColor.stockTitleColor
-              //                           : Colors.grey,
-              //                     ),
-              //                     const SizedBox(width: 6),
-              //                     Text(
-              //                       'Active',
-              //                       style: GoogleFonts.poppins(
-              //                         fontSize: 11,
-              //                         fontWeight: .w600,
-              //                         color: const Color(0xFF702B1C),
-              //                       ),
-              //                     ),
-              //                   ],
-              //                 ),
-              //               ),
-              //             ),
-              //           ),
-              //
-              //           const SizedBox(width: 8),
-              //           Expanded(
-              //             flex: 10,
-              //             child: GestureDetector(
-              //               onTap: () {
-              //                 setState(() {
-              //                   productStatus = 'Inactive';
-              //                 });
-              //               },
-              //               child: Container(
-              //                 height: Sizes.screenHeight * 0.044,
-              //                 decoration: BoxDecoration(
-              //                   color: const Color(0xFFFFFCF9),
-              //                   borderRadius: BorderRadius.circular(8),
-              //                   border: Border.all(
-              //                     color: productStatus == 'Inactive'
-              //                         ? AppColor.stockTitleColor
-              //                         : const Color(0xFFE0DAD4),
-              //                     width: productStatus == 'Inactive' ? 1.4 : 1,
-              //                   ),
-              //                 ),
-              //                 child: Row(
-              //                   mainAxisAlignment: MainAxisAlignment.center,
-              //                   children: [
-              //                     Icon(
-              //                       productStatus == 'Inactive'
-              //                           ? Icons.radio_button_checked
-              //                           : Icons.radio_button_unchecked,
-              //                       size: 14,
-              //                       color: productStatus == 'Inactive'
-              //                           ? AppColor.stockTitleColor
-              //                           : Colors.grey,
-              //                     ),
-              //                     const SizedBox(width: 5),
-              //                     Text(
-              //                       'Inactive',
-              //                       style: GoogleFonts.poppins(
-              //                         fontSize: 11,
-              //                         fontWeight: .w600,
-              //                         color: productStatus == 'Inactive'
-              //                             ? const Color(0xFF702B1C)
-              //                             : Colors.black87,
-              //                       ),
-              //                     ),
-              //                   ],
-              //                 ),
-              //               ),
-              //             ),
-              //           ),
-              //         ],
-              //       ),
-              //     ),
-              //   ],
-              // ),
               SizedBox(height: 10),
             ],
           ),
@@ -1152,57 +1029,6 @@ class _AddProductPageState extends State<AddProductPage> {
                     },
                     iconOnLeft: false,
                   ),
-                  // child: ElevatedButton(
-                  //   onPressed: () {
-                  //     if (selectedCategory == null) {
-                  //       Utils.showErrorMessage(context, 'Please select a category');
-                  //       return;
-                  //     }
-                  //     final addProduct = Provider.of<AddNewProductViewModel>(context,listen: false);
-                  //     addProduct.addProductApi(
-                  //       productImage: selectedImage,
-                  //       productName: nameController.text,
-                  //       sku: productCodeController.text,
-                  //       category: selectedCategory!,
-                  //       productType: productTypeController.text,
-                  //       lengthMm: lengthController.text,
-                  //       widthMm: widthController.text,
-                  //       heightMm: hightController.text,
-                  //       colour: selectedColour,
-                  //       initialQuantity: quantityController.text,
-                  //       minStockAlert: minimumStockController.text,
-                  //       costPrice: costPriceController.text,
-                  //       sellingPrice: selllingPriceController.text,
-                  //       description: descriptionController.text,
-                  //       productStatus: productStatus,
-                  //       context: context,) ;
-                  //
-                  //   },
-                  //   style: ElevatedButton.styleFrom(
-                  //     backgroundColor: activeBottomButton == 3
-                  //         ? Color(0xFF702B1C)
-                  //         : Colors.white,
-                  //     elevation: 0,
-                  //     side: activeBottomButton == 3
-                  //         ? BorderSide.none
-                  //         : BorderSide(color: Color(0xFF702B1C)),
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(8),
-                  //     ),
-                  //   ),
-                  //   child: FittedBox(
-                  //     child: Text(
-                  //       'Save Product',
-                  //       style: GoogleFonts.poppins(
-                  //         color: activeBottomButton == 3
-                  //             ? Colors.white
-                  //             : Color(0xFF702B1C),
-                  //         fontWeight: FontWeight.w600,
-                  //         fontSize: 13,
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
                 ),
               ),
             ],
@@ -1250,29 +1076,6 @@ class _AddProductPageState extends State<AddProductPage> {
             ),
 
             SizedBox(width: 8),
-
-            // CustomButton(
-            //   padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-            //   height: 35,
-            //   width: 110,
-            //   text: 'Add Category',
-            //   fontSize:  12,
-            //   fontWeight: .w500,
-            //   onPressed: () {
-            //     showModalBottomSheet(
-            //       context: context,
-            //       isScrollControlled: true,
-            //       backgroundColor: Colors.transparent,
-            //       builder: (context) {
-            //         return  AddCategorySheet();
-            //       },
-            //     );
-            //   },
-            //   iconOnLeft: true,
-            //   icon: Icons.add,
-            //   iconSize: 15,
-            //   iconSpacing: 2,
-            // ),
           ],
         ),
       ),
@@ -1300,38 +1103,28 @@ class _AddProductPageState extends State<AddProductPage> {
     );
   }
 
-  // Widget inputField(String value) {
-  //   return SizedBox(
-  //     height: Sizes.screenWidth * 0.099,
-  //     child: TextFormField(
-  //       initialValue: value,
-  //       keyboardType: TextInputType.number,
-  //       style: GoogleFonts.poppins(fontSize: 13, color: Colors.black),
-  //       decoration: InputDecoration(
-  //         contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-  //         filled: true,
-  //         fillColor: Color(0xFFFFFCF9),
-  //         border: OutlineInputBorder(
-  //           borderRadius: BorderRadius.circular(8),
-  //           borderSide: BorderSide(color: Color(0xFFE0DAD4)),
-  //         ),
-  //         enabledBorder: OutlineInputBorder(
-  //           borderRadius: BorderRadius.circular(8),
-  //           borderSide: BorderSide(color: Color(0xFFE0DAD4)),
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
-
   Widget colourBox(String colour) {
-    bool isSelected = selectedColour == colour;
+    bool isSelected = (colour == 'Other')
+        ? (selectedColour == 'Other' || (!['Red', 'Grey', 'Yellow'].contains(selectedColour) && selectedColour.isNotEmpty))
+        : (selectedColour == colour);
+
+    String displayLabel = colour;
+    if (colour == 'Other' && !['Red', 'Grey', 'Yellow', 'Other'].contains(selectedColour) && selectedColour.isNotEmpty) {
+      displayLabel = selectedColour;
+    }
 
     return Expanded(
       child: GestureDetector(
         onTap: () {
           setState(() {
-            selectedColour = colour;
+            if (colour == 'Other') {
+              selectedColour = customColourController.text.trim().isNotEmpty
+                  ? customColourController.text.trim()
+                  : 'Other';
+            } else {
+              selectedColour = colour;
+              customColourController.clear();
+            }
           });
         },
         child: Container(
@@ -1359,7 +1152,9 @@ class _AddProductPageState extends State<AddProductPage> {
               SizedBox(width: 4),
               Flexible(
                 child: Text(
-                  colour,
+                  displayLabel,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.poppins(
                     fontSize: 11,
                     color: isSelected ? Color(0xFF702B1C) : Colors.black87,

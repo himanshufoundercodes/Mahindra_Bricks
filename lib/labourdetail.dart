@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mahindra_bricks/model/labour_model.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'AttendanceDetailsPage.dart';
 import 'Constant/Constant_Appbar.dart';
 import 'Constant/Constant_Color.dart';
 import 'Constant/Constant_attendence_card.dart';
@@ -24,6 +25,7 @@ class Labourdetail extends StatefulWidget {
 
 class _LabourdetailState extends State<Labourdetail> {
   late Data currentData;
+  Map<int, bool> labourStatus = {};
 
   @override
   void initState() {
@@ -45,8 +47,8 @@ class _LabourdetailState extends State<Labourdetail> {
         children: [
           _buildHeader(),
           Container(
-            margin: const EdgeInsets.all(10),
-            padding: const EdgeInsets.all(8),
+            margin:  EdgeInsets.all(10),
+            padding:  EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
@@ -60,7 +62,7 @@ class _LabourdetailState extends State<Labourdetail> {
                     vertical: Sizes.screenHeight * 0.009,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFF3F0),
+                    color:  Color(0xFFFFF3F0),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
@@ -155,23 +157,84 @@ class _LabourdetailState extends State<Labourdetail> {
                       bottom: BorderSide(color: AppColor.grey),
                     ),
                   ),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: Sizes.screenWidth * 0.352,
-                        child: Text(
-                          'Labour ID',
-                          style: GoogleFonts.poppins(
-                            color: AppColor.gey,
-                            fontSize: 12,
+                  child: ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    childrenPadding: EdgeInsets.zero,
+                    backgroundColor: Colors.transparent,
+                    collapsedBackgroundColor: Colors.transparent,
+                    shape: const RoundedRectangleBorder(
+                      side: BorderSide.none,
+                    ),
+                    collapsedShape: const RoundedRectangleBorder(
+                      side: BorderSide.none,
+                    ),
+                    title: Row(
+                      children: [
+                        SizedBox(
+                          width: Sizes.screenWidth * 0.352,
+                          child: Text(
+                            'Labour ID',
+                            style: GoogleFonts.poppins(
+                              color: AppColor.gey,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
-                      ),
-                      Text(
-                        currentData.labourCode.toString(),
-                        style: GoogleFonts.poppins(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
+                        Text(
+                          currentData.labourCode.toString(),
+                          style: GoogleFonts.poppins(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(
+                          right: Sizes.screenWidth * 0.005,
+                          bottom: Sizes.screenHeight * 0.008,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Column(
+                              children: [
+                                Transform.translate(
+                                  offset: Offset(11, -10),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Transform.scale(
+                                        scale: 0.60,
+                                        child: Switch(
+                                          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                          value: labourStatus[currentData.id] ?? true,
+                                          activeColor: AppColor.green,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              labourStatus[currentData.id!] = value;
+                                            });
+                                          },
+                                        ),
+                                      ),
+                                      SizedBox(height: 1),
+                                      Text(
+                                        (labourStatus[currentData.id] ?? true) ? 'Active' : 'Inactive',
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w600,
+                                          color: (labourStatus[currentData.id] ?? true)
+                                              ? AppColor.green
+                                              : Colors.red,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -183,7 +246,7 @@ class _LabourdetailState extends State<Labourdetail> {
                     horizontal: Sizes.screenWidth * 0.021,
                     vertical: Sizes.screenHeight * 0.009,
                   ),
-                  decoration: const BoxDecoration(
+                  decoration:  BoxDecoration(
                     border: Border(
                       bottom: BorderSide(color: Color(0xFFF0F0F0)),
                     ),
@@ -192,17 +255,17 @@ class _LabourdetailState extends State<Labourdetail> {
                     children: [
                       SizedBox(
                         width: Sizes.screenWidth * 0.352,
-                        child: const Text(
+                        child:  Text(
                           'Labour Name',
-                          style: TextStyle(
-                            color: Color(0xFF858B96),
+                          style: GoogleFonts.poppins(
+                            color: AppColor.gey,
                             fontSize: 12,
                           ),
                         ),
                       ),
                       Text(
                         currentData.name.toString(),
-                        style: const TextStyle(
+                        style:  GoogleFonts.poppins(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -302,7 +365,7 @@ class _LabourdetailState extends State<Labourdetail> {
               children: [
                 Container(
                   margin: EdgeInsets.only(bottom: Sizes.screenHeight * 0.012),
-                  padding: const EdgeInsets.all(8),
+                  padding:  EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: AppColor.white,
                     borderRadius: BorderRadius.circular(12),
@@ -312,8 +375,8 @@ class _LabourdetailState extends State<Labourdetail> {
                     children: [
                       Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: Sizes.screenWidth * 0.027,
-                          vertical: Sizes.screenHeight * 0.007,
+                          horizontal: Sizes.screenWidth * 0.029,
+                          vertical: Sizes.screenHeight * 0.008,
                         ),
                         decoration: BoxDecoration(
                           color: AppColor.lightred,
@@ -326,7 +389,7 @@ class _LabourdetailState extends State<Labourdetail> {
                               color: AppColor.stockUnitColor,
                               size: 22,
                             ),
-                            const SizedBox(width: 10),
+                            SizedBox(width: 10),
                             Expanded(
                               child: Text(
                                 'Attendance Summary',
@@ -334,6 +397,33 @@ class _LabourdetailState extends State<Labourdetail> {
                                   color: AppColor.stockAmountColor,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 14,
+                                ),
+                              ),
+                            ),
+
+                            TextButton(
+                              style: TextButton.styleFrom(
+                                padding: EdgeInsets.zero,
+                                minimumSize: Size(0, 0),
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              ),
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => AttendanceDetailsPage(
+                                      labourData: currentData,
+                                      labourId: currentData.id,
+                                    ),
+                                  ),
+                                );
+                              },
+                              child: Text(
+                                'View All',
+                                style: GoogleFonts.poppins(
+                                  color: AppColor.stockAmountColor,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),

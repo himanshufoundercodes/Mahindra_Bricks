@@ -6,11 +6,9 @@ import 'package:mahindra_bricks/utils/utils.dart';
 import 'package:mahindra_bricks/viewmodel/addproductionview_model.dart';
 import 'package:mahindra_bricks/viewmodel/stocklist_viewmodel.dart';
 import 'package:provider/provider.dart';
-
 import 'Constant/Constant_Appbar.dart';
 import 'Constant/Constant_Color.dart';
 import 'Constant/Constantcustomecalender.dart';
-import 'Constant/ConstnatTextfield.dart';
 import 'Constant/Constnat_Appbutton.dart';
 
 class AddProduction extends StatefulWidget {
@@ -282,7 +280,7 @@ class _AddProductionState extends State<AddProduction> {
                                 color: AppColor.stockUnitColor,
                               ),
                             ),
-                            SizedBox(height: 2),
+                            SizedBox(height: Sizes.screenHeight * 0.0025),
                             Text(
                               'Choose the brick or paver block',
                               style: GoogleFonts.poppins(
@@ -433,8 +431,8 @@ class _AddProductionState extends State<AddProduction> {
                                             },
                                             child: Padding(
                                               padding: EdgeInsets.symmetric(
-                                                horizontal: 12,
-                                                vertical: 12,
+                                                horizontal: Sizes.screenWidth * 0.03,
+                                                vertical: Sizes.screenHeight * 0.015,
                                               ),
                                               child: Row(
                                                 children: [
@@ -473,7 +471,6 @@ class _AddProductionState extends State<AddProduction> {
                           ),
                       ],
                     )
-
                   ],
                 ),
               ),
@@ -657,7 +654,7 @@ class _AddProductionState extends State<AddProduction> {
                                     ),
                             ),
                           ),
-                          SizedBox(width: 8),
+                          SizedBox(width: Sizes.screenWidth * 0.02),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -673,30 +670,30 @@ class _AddProductionState extends State<AddProduction> {
                                     color: AppColor.stockUnitColor,
                                   ),
                                 ),
-                                SizedBox(height: 3),
+                                SizedBox(height: Sizes.screenHeight * 0.00375),
                                 Text(
                                   'Code: ${selectedProduct?.sku ?? 'N/A'}',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(fontSize: 9),
+                                  style: GoogleFonts.poppins(fontSize: 9),
                                 ),
-                                SizedBox(height: 2),
+                                SizedBox(height: Sizes.screenHeight * 0.0025),
                                 Text(
                                   'Size: ${selectedProduct?.dimensions ?? 'N/A'}',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(fontSize: 10),
+                                  style: GoogleFonts.poppins(fontSize: 10),
                                 ),
                                 if (selectedProduct?.colour != null &&
                                     selectedProduct!.colour
                                         .toString()
                                         .isNotEmpty) ...[
-                                  SizedBox(height: 2),
+                                  SizedBox(height: Sizes.screenHeight * 0.0025),
                                   Text(
                                     'Colour: ${selectedProduct?.colour}',
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(fontSize: 11),
+                                    style: GoogleFonts.poppins(fontSize: 11),
                                   ),
                                 ],
                               ],
@@ -706,12 +703,14 @@ class _AddProductionState extends State<AddProduction> {
                       ),
                     ),
 
-                    SizedBox(width: 8),
+                    SizedBox(width: Sizes.screenWidth * 0.02),
 
-                    // Divider
-                    Container(height: 120, width: 1, color: Color(0xFFEBE3DD)),
+                    Container(
+                        height: Sizes.screenHeight * 0.15,
+                        width: Sizes.screenWidth * 0.0025,
+                        color: Color(0xFFEBE3DD)),
 
-                    SizedBox(width: 8),
+                    SizedBox(width: Sizes.screenWidth * 0.02),
 
                     // Stock Details
                     Expanded(
@@ -722,8 +721,8 @@ class _AddProductionState extends State<AddProduction> {
                           Row(
                             children: [
                               Container(
-                                height: 34,
-                                width: 34,
+                                height: Sizes.screenHeight * 0.0425,
+                                width: Sizes.screenWidth * 0.085,
                                 decoration: BoxDecoration(
                                   color: Color(0xFFFCE9E4),
                                   shape: BoxShape.circle,
@@ -734,7 +733,7 @@ class _AddProductionState extends State<AddProduction> {
                                   size: 18,
                                 ),
                               ),
-                              SizedBox(width: 5),
+                              SizedBox(width: Sizes.screenWidth * 0.0125),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -753,14 +752,14 @@ class _AddProductionState extends State<AddProduction> {
                                       ),
                                     ),
                                     Text('Pieces',
-                                        style: TextStyle(fontSize: 10)),
+                                        style: GoogleFonts.poppins(fontSize: 10)),
                                   ],
                                 ),
                               ),
                             ],
                           ),
 
-                          SizedBox(height: 6),
+                          SizedBox(height: Sizes.screenHeight * 0.0075),
 
                           Container(
                             padding: EdgeInsets.all(6),
@@ -771,8 +770,8 @@ class _AddProductionState extends State<AddProduction> {
                             child: Row(
                               children: [
                                 Container(
-                                  height: 32,
-                                  width: 32,
+                                  height: Sizes.screenHeight * 0.04,
+                                  width: Sizes.screenWidth * 0.08,
                                   decoration: BoxDecoration(
                                     color: Color(0xFFD6F0E0),
                                     shape: BoxShape.circle,
@@ -783,20 +782,20 @@ class _AddProductionState extends State<AddProduction> {
                                     size: 18,
                                   ),
                                 ),
-                                SizedBox(width: 5),
+                                SizedBox(width: Sizes.screenWidth * 0.0125),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         'After Production',
-                                        style: TextStyle(fontSize: 10),
+                                        style: GoogleFonts.poppins(fontSize: 10),
                                       ),
                                       Text(
                                         '${(int.tryParse(selectedProduct?.stockQuantity?.toString() ?? '0') ?? 0) + (int.tryParse(quanityController.text.trim()) ?? 0)}',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
+                                        style: GoogleFonts.poppins(
                                           fontSize: 15,
                                           fontWeight: FontWeight.bold,
                                           color: Color(0xFF0F7D41),
@@ -821,7 +820,7 @@ class _AddProductionState extends State<AddProduction> {
                   ],
                 ),
               ),
-              SizedBox(height: 10),
+              SizedBox(height: Sizes.screenHeight * 0.0125),
               Container(
                 padding: EdgeInsets.symmetric(
                   horizontal: Sizes.screenWidth * 0.04,

@@ -28,6 +28,7 @@ class Labourmanagement extends StatefulWidget {
 
 class _LabourmanagementState extends State<Labourmanagement> {
   final TextEditingController searchController = TextEditingController();
+  Map<int, bool> labourStatus = {};
 
   @override
   void initState() {
@@ -191,7 +192,7 @@ class _LabourmanagementState extends State<Labourmanagement> {
 
               Column(
                 children: [
-                  SizedBox(height: 15),
+                  SizedBox(height: Sizes.screenHeight * 0.01875),
 
                   if (labour.loading)
                     Center(
@@ -213,7 +214,9 @@ class _LabourmanagementState extends State<Labourmanagement> {
                   else if (labourData == null || labourData.isEmpty)
                     Center(
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 30),
+                        padding: EdgeInsets.symmetric(
+                          vertical: Sizes.screenHeight * 0.0375,
+                        ),
                         child: Text(
                           'No labour found',
                           style: GoogleFonts.poppins(
@@ -232,7 +235,9 @@ class _LabourmanagementState extends State<Labourmanagement> {
                     itemBuilder: (context, index) {
                       final labour = labourData[index];
                       return Padding(
-                        padding:  EdgeInsets.symmetric(horizontal: 10),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: Sizes.screenWidth * 0.025,
+                        ),
                         child: GestureDetector(
                           onTap: () {
                             Navigator.push(
@@ -332,9 +337,9 @@ class _LabourmanagementState extends State<Labourmanagement> {
                                         (int.tryParse(labour.totalPaid.toString()) ?? 0) > 0) ...[
                                       SizedBox(height: 2),
                                       Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                                        padding:  EdgeInsets.symmetric(horizontal: 4, vertical: 1),
                                         decoration: BoxDecoration(
-                                          color: const Color(0xFFFFEED6),
+                                          color:  Color(0xFFFFEED6),
                                           borderRadius: BorderRadius.circular(4),
                                         ),
                                         child: Text(
@@ -342,33 +347,57 @@ class _LabourmanagementState extends State<Labourmanagement> {
                                           style: GoogleFonts.poppins(
                                             fontSize: 8,
                                             fontWeight: FontWeight.w600,
-                                            color: const Color(0xFF8E4318),
+                                            color:  Color(0xFF8E4318),
                                           ),
                                         ),
                                       ),
                                     ],
                                   ],
                                 ),
-                                Container(
-                                  height: Sizes.screenHeight * 0.075,
-                                  width: Sizes.screenWidth * 0.075,
-                                  decoration: BoxDecoration(
-                                    color: AppColor.lightgreen,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: IconButton(
-                                    padding: EdgeInsets.zero,
-                                    onPressed: () {
-                                      if (labour.mobile != null) {
-                                        CustomLauncher.call(labour.mobile.toString());
-                                      }
-                                    },
-                                    icon: Icon(
-                                      Icons.call,
-                                      size: 16,
-                                      color: AppColor.green,
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Transform.translate(
+                                      offset: Offset(12, 0),
+                                      child: Container(
+                                        height: Sizes.screenHeight * 0.075,
+                                        width: Sizes.screenWidth * 0.072,
+                                        decoration: BoxDecoration(
+                                          color: AppColor.lightgreen,
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: IconButton(
+                                          padding: EdgeInsets.zero,
+                                          onPressed: () {
+                                            if (labour.mobile != null) {
+                                              CustomLauncher.call(labour.mobile.toString());
+                                            }
+                                          },
+                                          icon: Icon(
+                                            Icons.call,
+                                            size: 16,
+                                            color: AppColor.green,
+                                          ),
+                                        ),
+                                      ),
                                     ),
-                                  ),
+                                    Transform.translate(
+                                      offset: Offset(15, 0),
+                                      child: Transform.scale(
+                                        scale: 0.60,
+                                        child: Switch(
+                                          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                          value: labourStatus[labour.id] ?? false,
+                                          activeColor: AppColor.green,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              labourStatus[labour.id!] = value;
+                                            });
+                                          },
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
@@ -422,10 +451,13 @@ class _LabourmanagementState extends State<Labourmanagement> {
               ],
             ),
 
-            SizedBox(width: 8),
+            SizedBox(width: Sizes.screenWidth * 0.02),
 
             CustomButton(
-              padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+              padding: EdgeInsets.symmetric(
+                horizontal: Sizes.screenWidth * 0.01,
+                vertical: Sizes.screenHeight * 0.005,
+              ),
               height: Sizes.screenHeight * 0.043,
               width: Sizes.screenWidth * 0.293,
               text: 'Add Labour',
