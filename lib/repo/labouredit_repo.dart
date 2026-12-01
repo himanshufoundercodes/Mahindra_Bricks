@@ -19,17 +19,9 @@ class LabourEditRepo {
       return response;
     } catch (e) {
       if (kDebugMode) {
-        print('PUT Update Labour Failed, trying POST: $e');
+        print('PUT Update Labour Failed: $e');
       }
-      try {
-        dynamic response = await _apiServices.getPostApiResponse(
-          url,
-          data,
-        );
-        return response;
-      } catch (_) {
-        rethrow;
-      }
+      rethrow;
     }
   }
 }

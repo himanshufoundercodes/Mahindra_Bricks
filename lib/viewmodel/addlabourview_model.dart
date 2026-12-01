@@ -31,9 +31,11 @@ class AddlabourviewModel with ChangeNotifier {
 
       var data = {
         "name": name.trim(),
-        "mobile": mobile.trim().isEmpty ? "0000000000" : mobile.trim(),
+        "mobile": mobile.trim().isEmpty ? "N/A" : mobile.trim(),
         "daily_rate": daily_rate.trim(),
       };
+
+      debugPrint("AddLaourViewModel Request Data: $data");
 
       final response = await _AddlabourRepo.addlabourApi(data);
 
@@ -53,7 +55,7 @@ class AddlabourviewModel with ChangeNotifier {
     } catch (e) {
 
       _errorMessage = e.toString();
-      debugPrint("Login Error: $e");
+      debugPrint("Add Labour Error: $e");
       return false;
 
     } finally {

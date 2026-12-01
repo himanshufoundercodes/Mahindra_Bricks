@@ -22,6 +22,7 @@ import 'package:mahindra_bricks/viewmodel/labour_viewmodel.dart';
 import 'package:mahindra_bricks/viewmodel/labourview_model.dart';
 import 'package:mahindra_bricks/viewmodel/labourpayoutview_model.dart';
 import 'package:mahindra_bricks/viewmodel/loginview_model.dart';
+import 'viewmodel/rateview_model.dart';
 import 'package:mahindra_bricks/viewmodel/ordersListviewmodel.dart';
 import 'package:mahindra_bricks/viewmodel/paymenthistoryview_model.dart' show PaymentHistoryViewModel;
 import 'package:mahindra_bricks/viewmodel/productDetailsView_model.dart';
@@ -139,6 +140,9 @@ Future<void> main() async {
         ),
         ChangeNotifierProvider(
           create: (_) => LabourDetailViewModel(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => RateViewModel(),
         ),
       ],
       child: const MyApp(),

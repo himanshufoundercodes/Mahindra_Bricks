@@ -36,5 +36,6 @@ class ApiConstants {
   static const String updateVehicleUrl = '${baseUrl}updateVehicles';
   static const String deleteVehicleUrl = '${baseUrl}deleteVehicles';
   static const String labourAttendanceHistoryUrl = '${baseUrl}labour/attendance-history/';
+  static const String updateLabourRateUrl = '${baseUrl}labour/per-brick-rate';
 
 }

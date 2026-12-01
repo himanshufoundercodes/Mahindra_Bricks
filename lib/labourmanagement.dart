@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mahindra_bricks/Constant/Sizes.dart';
 import 'package:mahindra_bricks/viewmodel/labour_viewmodel.dart';
+import 'viewmodel/rateview_model.dart';
 import 'package:provider/provider.dart';
 import 'Constant/Constant_Appbar.dart';
 import 'Constant/Constant_Color.dart';
@@ -29,6 +30,7 @@ class Labourmanagement extends StatefulWidget {
 class _LabourmanagementState extends State<Labourmanagement> {
   final TextEditingController searchController = TextEditingController();
   Map<int, bool> labourStatus = {};
+  Map<int, String> labourBrickRate = {};
 
   @override
   void initState() {
@@ -44,6 +46,174 @@ class _LabourmanagementState extends State<Labourmanagement> {
   void dispose() {
     searchController.dispose();
     super.dispose();
+  }
+
+  Future<String?> _showRatePopup(dynamic labourId) async {
+    TextEditingController rateController = TextEditingController();
+
+    final result = await showDialog<String>(
+      context: context,
+      barrierDismissible: true,
+      builder: (context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: EdgeInsets.symmetric(horizontal: 35),
+          child: Container(
+            padding: EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Color(0xFFFFF9F3),
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: Color(0xFFD8C9BB)),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Color(0xFFF7E5DF),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.business,
+                        color: Color(0xFF9B3925),
+                        size: 24,
+                      ),
+                    ),
+                    SizedBox(width: Sizes.screenWidth * 0.025),
+                    Expanded(
+                      child: Text(
+                        "Rate Per Bricks",
+                        style: GoogleFonts.poppins(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF71301F),
+                        ),
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () => Navigator.pop(context),
+                      child: Icon(Icons.close, size: 21),
+                    ),
+                  ],
+                ),
+                SizedBox(height: Sizes.screenHeight * 0.015),
+                Divider(color: AppColor.grey),
+                SizedBox(height: Sizes.screenHeight * 0.01),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    "Enter Rate Per Bricks",
+                    style: GoogleFonts.poppins(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF853D2C),
+                    ),
+                  ),
+                ),
+                SizedBox(height: Sizes.screenHeight * 0.01),
+                Container(
+                  height: Sizes.screenHeight * 0.055,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(11),
+                    border: Border.all(
+                      color: Color(0xFFE6D5CC),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 38,
+                        decoration: BoxDecoration(
+                          color: Color(0xFFF8E8E3),
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(10),
+                            bottomLeft: Radius.circular(10),
+                          ),
+                        ),
+                        child: Icon(
+                          Icons.currency_rupee,
+                          color: Color(0xFF9B3925),
+                        ),
+                      ),
+                      SizedBox(width: 8),
+                      Expanded(
+                        child: TextField(
+                          controller: rateController,
+                          keyboardType: TextInputType.numberWithOptions(decimal: true),
+                          style: GoogleFonts.poppins(
+                            fontSize: 17,
+                            color: Colors.black87,
+                          ),
+                          decoration: InputDecoration(
+                            hintText: "Enter Rate",
+                            border: InputBorder.none,
+                            isDense: true,
+                            contentPadding: EdgeInsets.zero,
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(right: 10),
+                        child: Text(
+                          "/ Brick",
+                          style: GoogleFonts.poppins(
+                            fontSize: 12,
+                            color: Colors.black54,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: Sizes.screenHeight * 0.02),
+                SizedBox(
+                  width: double.infinity,
+                  height: 36,
+                  child: ElevatedButton(
+                    onPressed: () async {
+                      if (rateController.text.trim().isEmpty) return;
+                      final rateStr = rateController.text.trim();
+                      final rateNum = double.tryParse(rateStr) ?? 0.0;
+
+                      final rateVM = Provider.of<RateViewModel>(context, listen: false);
+                      await rateVM.labourRateApi(
+                        labourId: labourId,
+                        wageType: "contract",
+                        perBrickRate: rateNum,
+                      );
+
+                      if (!context.mounted) return;
+                      Navigator.pop(context, rateStr);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color(0xFF8D2E19),
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+                    ),
+                    child: Text(
+                      "Save Rate",
+                      style: GoogleFonts.poppins(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+
+    return result;
   }
 
   @override
@@ -315,7 +485,7 @@ class _LabourmanagementState extends State<Labourmanagement> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Daily Rate",
+                                      (labourStatus[labour.id] ?? false) ? "Theka" : "Daily Rate",
                                       style: GoogleFonts.poppins(
                                         fontSize: 10,
                                         color: AppColor.gey,
@@ -325,7 +495,9 @@ class _LabourmanagementState extends State<Labourmanagement> {
                                       height: Sizes.screenHeight * 0.002,
                                     ),
                                     Text(
-                                      "₹ ${labour.dailyRate?.toString() ?? "0"}",
+                                      (labourStatus[labour.id] ?? false)
+                                          ? (labourBrickRate[labour.id] != null ? "₹ ${labourBrickRate[labour.id]}" : "Theka")
+                                          : "₹ ${labour.dailyRate?.toString() ?? "0"}",
                                       style: GoogleFonts.poppins(
                                         fontSize: 12,
                                         height: 1.1,
@@ -389,10 +561,31 @@ class _LabourmanagementState extends State<Labourmanagement> {
                                           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                           value: labourStatus[labour.id] ?? false,
                                           activeColor: AppColor.green,
-                                          onChanged: (value) {
-                                            setState(() {
-                                              labourStatus[labour.id!] = value;
-                                            });
+                                          onChanged: (value) async {
+                                            if (value == true) {
+                                              final rate = await _showRatePopup(labour.id);
+                                              if (!mounted) return;
+                                              setState(() {
+                                                if (rate != null && rate.isNotEmpty) {
+                                                  labourStatus[labour.id!] = true;
+                                                  labourBrickRate[labour.id!] = rate;
+                                                } else {
+                                                  labourStatus[labour.id!] = false;
+                                                }
+                                              });
+                                            } else {
+                                              setState(() {
+                                                labourStatus[labour.id!] = false;
+                                              });
+
+                                              final rateVM = Provider.of<RateViewModel>(context, listen: false);
+                                              await rateVM.labourRateApi(
+                                                labourId: labour.id,
+                                                wageType: "daily",
+                                                dailyRate: double.tryParse(labour.dailyRate?.toString() ?? '0') ?? 0,
+                                                perBrickRate: 0,
+                                              );
+                                            }
                                           },
                                         ),
                                       ),

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mahindra_bricks/model/labour_model.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:provider/provider.dart';
+import 'viewmodel/labourview_model.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'AttendanceDetailsPage.dart';
 import 'Constant/Constant_Appbar.dart';
@@ -31,6 +34,19 @@ class _LabourdetailState extends State<Labourdetail> {
   void initState() {
     super.initState();
     currentData = widget.data;
+    _loadStoredStatus();
+  }
+
+  Future<void> _loadStoredStatus() async {
+    if (currentData.id != null) {
+      bool? stored = await LabourStatusStorage.getStatus(currentData.id!);
+      bool isActive = stored ?? (currentData.status?.toString().toLowerCase() == 'active');
+      if (mounted) {
+        setState(() {
+          labourStatus[currentData.id!] = isActive;
+        });
+      }
+    }
   }
 
   @override
@@ -80,7 +96,7 @@ class _LabourdetailState extends State<Labourdetail> {
                           size: 22,
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      SizedBox(width: Sizes.screenWidth * 0.025),
 
                       Expanded(
                         child: Text(
@@ -162,10 +178,10 @@ class _LabourdetailState extends State<Labourdetail> {
                     childrenPadding: EdgeInsets.zero,
                     backgroundColor: Colors.transparent,
                     collapsedBackgroundColor: Colors.transparent,
-                    shape: const RoundedRectangleBorder(
+                    shape:  RoundedRectangleBorder(
                       side: BorderSide.none,
                     ),
-                    collapsedShape: const RoundedRectangleBorder(
+                    collapsedShape:  RoundedRectangleBorder(
                       side: BorderSide.none,
                     ),
                     title: Row(
@@ -195,46 +211,110 @@ class _LabourdetailState extends State<Labourdetail> {
                           right: Sizes.screenWidth * 0.005,
                           bottom: Sizes.screenHeight * 0.008,
                         ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Column(
-                              children: [
-                                Transform.translate(
-                                  offset: Offset(11, -10),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Transform.scale(
-                                        scale: 0.60,
-                                        child: Switch(
-                                          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                          value: labourStatus[currentData.id] ?? true,
-                                          activeColor: AppColor.green,
-                                          onChanged: (value) {
-                                            setState(() {
-                                              labourStatus[currentData.id!] = value;
-                                            });
-                                          },
-                                        ),
-                                      ),
-                                      SizedBox(height: 1),
-                                      Text(
-                                        (labourStatus[currentData.id] ?? true) ? 'Active' : 'Inactive',
-                                        style: GoogleFonts.poppins(
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w600,
-                                          color: (labourStatus[currentData.id] ?? true)
-                                              ? AppColor.green
-                                              : Colors.red,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: Container(
+                            height: Sizes.screenHeight * 0.040,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: Sizes.screenWidth * 0.015,
                             ),
-                          ],
+                            decoration: BoxDecoration(
+                              color: (labourStatus[currentData.id] ?? true)
+                                  ? AppColor.lightgreen
+                                  : Color(0xFFFFE5E5),
+                              borderRadius: BorderRadius.circular(7),
+                              border: Border.all(
+                                color: (labourStatus[currentData.id] ?? true)
+                                    ? AppColor.green
+                                    : Colors.red.shade300,
+                              ),
+                            ),
+                            child: DropdownButtonHideUnderline(
+                              child: DropdownButton<bool>(
+                                value: labourStatus[currentData.id] ?? true,
+                                isDense: true,
+                                dropdownColor: Colors.white,
+                                borderRadius: BorderRadius.circular(10),
+                                icon: Icon(
+                                  Icons.keyboard_arrow_down,
+                                  size: 17,
+                                  color: (labourStatus[currentData.id] ?? true)
+                                      ? AppColor.green
+                                      : Colors.red,
+                                ),
+                                style: GoogleFonts.poppins(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w600,
+                                  color: (labourStatus[currentData.id] ?? true)
+                                      ? AppColor.green
+                                      : Colors.red,
+                                ),
+                                items: [
+                                  DropdownMenuItem<bool>(
+                                    value: true,
+                                    child: Text(
+                                      "Active",
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColor.green,
+                                      ),
+                                    ),
+                                  ),
+                                  DropdownMenuItem<bool>(
+                                    value: false,
+                                    child: Text(
+                                      "Inactive",
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.red,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                                onChanged: (value) async {
+                                  if (value == null) return;
+
+                                  setState(() {
+                                    labourStatus[currentData.id!] = value;
+                                    currentData.status =
+                                    value ? "active" : "inactive";
+                                  });
+
+                                  await LabourStatusStorage.saveStatus(
+                                    currentData.id!,
+                                    value,
+                                  );
+
+                                  if (!mounted) return;
+
+                                  final labourVM = Provider.of<LabourViewModel>(
+                                    context,
+                                    listen: false,
+                                  );
+
+                                  String mob = currentData.mobile?.toString().trim() ?? '';
+                                  if (mob.isEmpty || mob.toLowerCase() == 'null') {
+                                    mob = "N/A";
+                                  }
+
+                                  Map<String, dynamic> body = {
+                                    "name": currentData.name ?? '',
+                                    "mobile": mob,
+                                    "daily_rate":
+                                    currentData.dailyRate?.toString() ?? '0',
+                                    "status": value ? "active" : "inactive",
+                                  };
+
+                                  await labourVM.updateLabourApi(
+                                    currentData.id.toString(),
+                                    body,
+                                  );
+                                },
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -682,5 +762,30 @@ class _LabourdetailState extends State<Labourdetail> {
         ),
       ),
     );
+  }
+}
+
+class LabourStatusStorage {
+  static const String _prefix = 'labour_status_val_';
+
+  static Future<void> saveStatus(int labourId, bool isActive) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('$_prefix$labourId', isActive);
+    } catch (e) {
+      debugPrint("Error saving labour status: $e");
+    }
+  }
+
+  static Future<bool?> getStatus(int labourId) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.containsKey('$_prefix$labourId')) {
+        return prefs.getBool('$_prefix$labourId');
+      }
+    } catch (e) {
+      debugPrint("Error getting labour status: $e");
+    }
+    return null;
   }
 }

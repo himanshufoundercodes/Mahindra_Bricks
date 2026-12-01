@@ -157,7 +157,7 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
                           size: 22,
                         ),
                       ),
-                      const SizedBox(width: 10),
+                       SizedBox(width: 10),
                       Expanded(
                         child: Text(
                           'Labour Information',
@@ -214,7 +214,7 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
                     horizontal: Sizes.screenWidth * 0.021,
                     vertical: Sizes.screenHeight * 0.009,
                   ),
-                  decoration: const BoxDecoration(
+                  decoration:  BoxDecoration(
                     border: Border(
                       bottom: BorderSide(color: Color(0xFFF0F0F0)),
                     ),
@@ -223,7 +223,7 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
                     children: [
                       SizedBox(
                         width: Sizes.screenWidth * 0.352,
-                        child: const Text(
+                        child:  Text(
                           'Labour Name',
                           style: TextStyle(
                             color: Color(0xFF858B96),
@@ -234,11 +234,11 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
                       Expanded(
                         child: TextField(
                           controller: nameController,
-                          style: const TextStyle(
+                          style:  GoogleFonts.poppins(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
-                          decoration: const InputDecoration(
+                          decoration:  InputDecoration(
                             isDense: true,
                             border: InputBorder.none,
                             contentPadding: EdgeInsets.zero,
@@ -280,7 +280,7 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
-                          decoration: const InputDecoration(
+                          decoration:  InputDecoration(
                             isDense: true,
                             border: InputBorder.none,
                             contentPadding: EdgeInsets.zero,
