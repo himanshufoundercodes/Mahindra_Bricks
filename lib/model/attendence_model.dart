@@ -188,6 +188,7 @@ class AttendanceHistory {
   int? overtimeRate;
   int? overtimeAmount;
   int? totalWage;
+  dynamic bricksCount;
   String? createdAt;
   String? updatedAt;
 
@@ -201,6 +202,7 @@ class AttendanceHistory {
     this.overtimeRate,
     this.overtimeAmount,
     this.totalWage,
+    this.bricksCount,
     this.createdAt,
     this.updatedAt,
   });
@@ -224,6 +226,7 @@ class AttendanceHistory {
       overtimeRate: (json['overtime_rate'] as num?)?.toInt(),
       overtimeAmount: (json['overtime_amount'] as num?)?.toInt(),
       totalWage: (json['total_wage'] as num?)?.toInt(),
+      bricksCount: json['bricks_count'] ?? json['bricksCount'] ?? json['amount'],
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
     );

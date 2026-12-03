@@ -82,6 +82,7 @@ class Data {
   dynamic totalOvertimeHours;
   dynamic attendanceSummary;
   dynamic overtimeSummary;
+  dynamic wageType;
 
   Data(
       {this.id,
@@ -100,7 +101,8 @@ class Data {
         this.approvedOvertimeAmount,
         this.totalOvertimeHours,
         this.attendanceSummary,
-        this.overtimeSummary});
+        this.overtimeSummary,
+        this.wageType});
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -124,6 +126,7 @@ class Data {
     overtimeSummary = json['overtime_summary'] != null
         ? new OvertimeSummary.fromJson(json['overtime_summary'])
         : null;
+    wageType = json['wage_type'] ?? json['wageType'] ?? json['type'];
   }
 
   Map<String, dynamic> toJson() {
@@ -149,6 +152,7 @@ class Data {
     if (this.overtimeSummary != null) {
       data['overtime_summary'] = this.overtimeSummary!.toJson();
     }
+    data['wage_type'] = this.wageType;
     return data;
   }
 }
@@ -219,7 +223,7 @@ class OvertimeSummary {
   OvertimeSummary.fromJson(Map<String, dynamic> json) {
     totalOvertimeHours = _toInt(json['total_overtime_hours']);
     approvedOvertime = _toInt(json['approved_overtime']);
-    approvedOvertimeAmount = _toInt(json['approved_overtime_amount']);
+    approvedOvertimeAmount = _toInt(json['approved_approved_overtime_amount'] ?? json['approved_overtime_amount']);
   }
 
   Map<String, dynamic> toJson() {

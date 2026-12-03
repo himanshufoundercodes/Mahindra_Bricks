@@ -40,6 +40,8 @@ class Workers {
   final dynamic dailyWage;
   final dynamic totalWage;
   final dynamic notes;
+  final dynamic wageType;
+  final dynamic perBrickRate;
 
   const Workers({
     required this.labourId,
@@ -55,6 +57,8 @@ class Workers {
     required this.dailyWage,
     required this.totalWage,
     required this.notes,
+    required this.wageType,
+    required this.perBrickRate,
   });
 
   factory Workers.fromJson(Map<String, dynamic> json) => Workers(
@@ -73,6 +77,8 @@ class Workers {
     dailyWage: json['daily_wage'],
     totalWage: json['total_wage'],
     notes: json['notes'],
+    wageType: json['wage_type'] ?? json['wageType'] ?? json['type'],
+    perBrickRate: json['per_brick_rate'] ?? json['perBrickRate'] ?? json['rate'],
   );
 
   Map<String, dynamic> toJson() => {
@@ -89,6 +95,8 @@ class Workers {
     'daily_wage': dailyWage,
     'total_wage': totalWage,
     'notes': notes,
+    'wage_type': wageType,
+    'per_brick_rate': perBrickRate,
   };
 }
 

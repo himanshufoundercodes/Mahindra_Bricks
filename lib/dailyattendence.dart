@@ -30,17 +30,51 @@ class _DailyattendenceState extends State<Dailyattendence> {
   final TextEditingController searchController = TextEditingController();
   final Map<int, String> _attendanceStatus = {};
   final Map<int, TextEditingController> _overtimeControllers = {};
+  final Map<int, TextEditingController> _bricksControllers = {};
+  Map<int, bool> labourToggleStatus = {};
+  Map<int, String> labourBrickRate = {};
   String selectedStatusFilter = 'All';
+
+  bool _isLabourContract(Workers labour) {
+    int labourId = labour.labourId;
+    String sId = labourId.toString();
+    String code = labour.labourCode.trim().toLowerCase();
+    String name = labour.name.trim().toLowerCase();
+
+    for (var entry in labourToggleStatus.entries) {
+      String k = entry.key.toString();
+      if ((k == sId || (code.isNotEmpty && k == code) || (name.isNotEmpty && k == name)) && entry.value == true) {
+        return true;
+      }
+      if ((k == sId || (code.isNotEmpty && k == code) || (name.isNotEmpty && k == name)) && entry.value == false) {
+        return false;
+      }
+    }
+
+    return labour.wageType?.toString().toLowerCase() == 'contract';
+  }
 
   @override
   void initState() {
     super.initState();
+    _loadLabourToggles();
     searchController.addListener(() {
       setState(() {});
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _fetchAttendanceForDate(selectedDate);
     });
+  }
+
+  Future<void> _loadLabourToggles() async {
+    final statusMap = await LabourToggleStorage.getStatusMap();
+    final rateMap = await LabourToggleStorage.getRateMap();
+    if (mounted) {
+      setState(() {
+        labourToggleStatus = statusMap;
+        labourBrickRate = rateMap;
+      });
+    }
   }
 
   Future<void> _fetchAttendanceForDate(DateTime date) async {
@@ -114,8 +148,17 @@ class _DailyattendenceState extends State<Dailyattendence> {
   bool _isAllAttendanceMarked(List<Workers> workers) {
     if (workers.isEmpty) return false;
     for (var labour in workers) {
-      if (_getLabourStatus(labour).isEmpty) {
-        return false;
+      final labourId = labour.labourId;
+      final isContract = _isLabourContract(labour);
+      if (isContract) {
+        final val = _bricksControllers[labourId]?.text.trim() ?? _attendanceStatus[labourId] ?? '';
+        if (val.isEmpty || (double.tryParse(val) ?? 0) <= 0) {
+          return false;
+        }
+      } else {
+        if (_getLabourStatus(labour).isEmpty) {
+          return false;
+        }
       }
     }
     return true;
@@ -145,25 +188,37 @@ class _DailyattendenceState extends State<Dailyattendence> {
 
     for (var labour in allWorkers) {
       final labourId = labour.labourId;
-      final status = _getLabourStatus(labour);
+      final isContract = _isLabourContract(labour);
 
-      if (status.isEmpty) {
-        continue;
+      if (isContract) {
+        final amountText = _bricksControllers[labourId]?.text.trim() ?? _attendanceStatus[labourId] ?? '0';
+        num amount = num.tryParse(amountText) ?? 0;
+        if (amount > 0 || amountText.isNotEmpty) {
+          attendanceList.add({
+            "labour_id": labourId,
+            "amount": amount,
+            "bricks_count": amount,
+            "status": "Present",
+          });
+        }
+      } else {
+        final status = _getLabourStatus(labour);
+        if (status.isEmpty) continue;
+
+        final overtimeHours =
+            _overtimeControllers[labourId]?.text ?? '0';
+
+        attendanceList.add({
+          "labour_id": labourId,
+          "status": status.toLowerCase() == 'present'
+              ? 'present'
+              : status.toLowerCase() == 'absent'
+              ? 'absent'
+              : 'Half Day',
+          "overtime_hours": int.tryParse(overtimeHours) ?? 0,
+          "rate_per_hour": labour.dailyRate,
+        });
       }
-
-      final overtimeHours =
-          _overtimeControllers[labourId]?.text ?? '0';
-
-      attendanceList.add({
-        "labour_id": labourId,
-        "status": status.toLowerCase() == 'present'
-            ? 'present'
-            : status.toLowerCase() == 'absent'
-            ? 'absent'
-            : 'Half Day',
-        "overtime_hours": int.tryParse(overtimeHours) ?? 0,
-        "rate_per_hour": labour.dailyRate,
-      });
     }
 
     if (attendanceList.isEmpty) {
@@ -263,7 +318,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
 
     return Scaffold(
       backgroundColor: AppColor.bodybackgroundColor,
-      appBar: const ConstantAppBar(
+      appBar:  ConstantAppBar(
         title: 'Dashboard',
         showBranding: true,
         showBackButton: true,
@@ -719,19 +774,20 @@ class _DailyattendenceState extends State<Dailyattendence> {
                         final labour = workers[index];
                         final labourId = labour.labourId;
                         final currentStatus = _getLabourStatus(labour);
+                        final isContract = (labour.wageType?.toString().toLowerCase() == 'contract') || (labourToggleStatus[labourId] ?? false);
 
                         return InkWell(
                           onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => DailyAttendanceSummary(
-                                  labour: labour,
-                                  selectedDate: selectedDate,
-                                  attendanceStatus: currentStatus,
-                                ),
-                              ),
-                            );
+                            // Navigator.push(
+                            //   context,
+                            //   MaterialPageRoute(
+                            //     builder: (context) => DailyAttendanceSummary(
+                            //       labour: labour,
+                            //       selectedDate: selectedDate,
+                            //       attendanceStatus: currentStatus,
+                            //     ),
+                            //   ),
+                            // );
                           },
                           borderRadius: BorderRadius.circular(9),
                           child: Container(
@@ -796,14 +852,22 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Daily Rate',
+                                        isContract ? 'Contract' : 'Daily Rate',
                                         style: GoogleFonts.poppins(
                                           fontSize: 8,
                                           color: AppColor.gey,
                                         ),
                                       ),
                                       Text(
-                                        '₹ ${labour.dailyRate ?? 0}',
+                                        isContract
+                                            ? (labourBrickRate[labourId] != null && labourBrickRate[labourId]!.isNotEmpty
+                                                ? '₹ ${labourBrickRate[labourId]}'
+                                                : (labour.perBrickRate != null && labour.perBrickRate.toString().isNotEmpty && labour.perBrickRate.toString() != '0'
+                                                    ? '₹ ${labour.perBrickRate}'
+                                                    : (labour.dailyRate != null && labour.dailyRate.toString().isNotEmpty && labour.dailyRate.toString() != '0'
+                                                        ? '₹ ${labour.dailyRate}'
+                                                        : 'Contract')))
+                                            : '₹ ${labour.dailyRate ?? 0}',
                                         style: GoogleFonts.poppins(
                                           fontSize: 11,
                                           fontWeight: FontWeight.w700,
@@ -813,166 +877,214 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                     ],
                                   ),
                                   SizedBox(width: Sizes.screenWidth * 0.015),
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      _attendanceOption(
-                                        'Present',
-                                        AppColor.lightgreen,
-                                        AppColor.green,
-                                        isSelected: currentStatus == 'Present',
-                                        onTap: () async {
-                                          setState(() {
-                                            if (currentStatus == 'Present') {
-                                              _attendanceStatus[labourId] = '';
-                                            } else {
-                                              _attendanceStatus[labourId] = 'Present';
-                                            }
-                                          });
-                                          final formattedDate = DateFormat('yyyy-MM-dd').format(selectedDate);
-                                          await AttendanceStorage.saveAttendance(formattedDate, _attendanceStatus);
-                                        },
-                                      ),
-                                      SizedBox(width: Sizes.screenWidth * 0.01),
-                                      _attendanceOption(
-                                        'Half',
-                                        AppColor.bghalf,
-                                        AppColor.texthalf,
-                                        isSelected: currentStatus == 'Half Day',
-                                        onTap: () async {
-                                          setState(() {
-                                            if (currentStatus == 'Half Day') {
-                                              _attendanceStatus[labourId] = '';
-                                            } else {
-                                              _attendanceStatus[labourId] = 'Half Day';
-                                            }
-                                          });
-                                          final formattedDate = DateFormat('yyyy-MM-dd').format(selectedDate);
-                                          await AttendanceStorage.saveAttendance(formattedDate, _attendanceStatus);
-                                        },
-                                      ),
-                                      SizedBox(width: Sizes.screenWidth * 0.01),
-                                      _attendanceOption(
-                                        'Absent',
-                                        AppColor.bgbacklight,
-                                        AppColor.red,
-                                        isSelected: currentStatus == 'Absent',
-                                        onTap: () async {
-                                          setState(() {
-                                            if (currentStatus == 'Absent') {
-                                              _attendanceStatus[labourId] = '';
-                                            } else {
-                                              _attendanceStatus[labourId] = 'Absent';
-                                            }
-                                          });
-                                          final formattedDate = DateFormat('yyyy-MM-dd').format(selectedDate);
-                                          await AttendanceStorage.saveAttendance(formattedDate, _attendanceStatus);
-                                        },
-                                      ),
-                                    ],
-                                  ),
+                                  isContract
+                                      ? SizedBox(
+                                          width: Sizes.screenWidth * 0.55,
+                                          height: Sizes.screenHeight * 0.045,
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: Colors.white,
+                                              borderRadius: BorderRadius.circular(8),
+                                              border: Border.all(color: Colors.grey.shade300),
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                Expanded(
+                                                  child: TextField(
+                                                    controller: _bricksControllers.putIfAbsent(
+                                                      labourId,
+                                                      () => TextEditingController(
+                                                        text: _attendanceStatus[labourId] ?? '',
+                                                      ),
+                                                    ),
+                                                    keyboardType: TextInputType.numberWithOptions(decimal: true),
+                                                    style: GoogleFonts.poppins(
+                                                      fontSize: 13,
+                                                      fontWeight: FontWeight.w500,
+                                                      color: AppColor.black,
+                                                    ),
+                                                    decoration: InputDecoration(
+                                                      hintText: 'Today Production',
+                                                      hintStyle: GoogleFonts.poppins(
+                                                        fontSize: 11,
+                                                        color: AppColor.gey,
+                                                      ),
+                                                      border: InputBorder.none,
+                                                      isDense: true,
+                                                      contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                                                    ),
+                                                    onChanged: (val) {
+                                                      _attendanceStatus[labourId] = val;
+                                                      setState(() {});
+                                                    },
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        )
+                                      : Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            _attendanceOption(
+                                              'Present',
+                                              AppColor.lightgreen,
+                                              AppColor.green,
+                                              isSelected: currentStatus == 'Present',
+                                              onTap: () async {
+                                                setState(() {
+                                                  if (currentStatus == 'Present') {
+                                                    _attendanceStatus[labourId] = '';
+                                                  } else {
+                                                    _attendanceStatus[labourId] = 'Present';
+                                                  }
+                                                });
+                                                final formattedDate = DateFormat('yyyy-MM-dd').format(selectedDate);
+                                                await AttendanceStorage.saveAttendance(formattedDate, _attendanceStatus);
+                                              },
+                                            ),
+                                            SizedBox(width: Sizes.screenWidth * 0.01),
+                                            _attendanceOption(
+                                              'Half',
+                                              AppColor.bghalf,
+                                              AppColor.texthalf,
+                                              isSelected: currentStatus == 'Half Day',
+                                              onTap: () async {
+                                                setState(() {
+                                                  if (currentStatus == 'Half Day') {
+                                                    _attendanceStatus[labourId] = '';
+                                                  } else {
+                                                    _attendanceStatus[labourId] = 'Half Day';
+                                                  }
+                                                });
+                                                final formattedDate = DateFormat('yyyy-MM-dd').format(selectedDate);
+                                                await AttendanceStorage.saveAttendance(formattedDate, _attendanceStatus);
+                                              },
+                                            ),
+                                            SizedBox(width: Sizes.screenWidth * 0.01),
+                                            _attendanceOption(
+                                              'Absent',
+                                              AppColor.bgbacklight,
+                                              AppColor.red,
+                                              isSelected: currentStatus == 'Absent',
+                                              onTap: () async {
+                                                setState(() {
+                                                  if (currentStatus == 'Absent') {
+                                                    _attendanceStatus[labourId] = '';
+                                                  } else {
+                                                    _attendanceStatus[labourId] = 'Absent';
+                                                  }
+                                                });
+                                                final formattedDate = DateFormat('yyyy-MM-dd').format(selectedDate);
+                                                await AttendanceStorage.saveAttendance(formattedDate, _attendanceStatus);
+                                              },
+                                            ),
+                                          ],
+                                        ),
                                 ],
                               ),
 
-                              SizedBox(height: Sizes.screenHeight * 0.0075),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    'Overtime',
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 9,
-                                      color:  Color(0xFF687386),
-                                    ),
-                                  ),
-                                  SizedBox(width: Sizes.screenWidth * 0.015),
-                                  SizedBox(
-                                    width: Sizes.screenWidth * 0.14,
-                                    height: Sizes.screenHeight * 0.027,
-                                    child: TextField(
-                                      controller: _overtimeControllers.putIfAbsent(
-                                        labourId,
-                                        () => TextEditingController(
-                                          text: labour.overtimeHours?.toString() ?? '0',
-                                        ),
+                              if (!isContract) ...[
+                                SizedBox(height: Sizes.screenHeight * 0.0075),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      'Overtime',
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 9,
+                                        color:  Color(0xFF687386),
                                       ),
-                                      keyboardType: TextInputType.number,
-                                      inputFormatters: [
-                                        LengthLimitingTextInputFormatter(4),
-                                      ],
-                                      decoration: InputDecoration(
-                                        hintText: labour.overtimeHours?.toString() ?? '0',
-                                        hintStyle: GoogleFonts.poppins(fontSize: 10),
-                                        contentPadding: EdgeInsets.symmetric(
-                                          horizontal: Sizes.screenWidth * 0.015,
-                                          vertical: 0,
-                                        ),
-                                        border: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(4),
-                                          borderSide:  BorderSide(
-                                            color: Color(0xFFDADADA),
+                                    ),
+                                    SizedBox(width: Sizes.screenWidth * 0.015),
+                                    SizedBox(
+                                      width: Sizes.screenWidth * 0.14,
+                                      height: Sizes.screenHeight * 0.027,
+                                      child: TextField(
+                                        controller: _overtimeControllers.putIfAbsent(
+                                          labourId,
+                                          () => TextEditingController(
+                                            text: labour.overtimeHours?.toString() ?? '0',
                                           ),
                                         ),
-                                        enabledBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(4),
-                                          borderSide:  BorderSide(
-                                            color: Color(0xFFDADADA),
+                                        keyboardType: TextInputType.number,
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(4),
+                                        ],
+                                        decoration: InputDecoration(
+                                          hintText: labour.overtimeHours?.toString() ?? '0',
+                                          hintStyle: GoogleFonts.poppins(fontSize: 10),
+                                          contentPadding: EdgeInsets.symmetric(
+                                            horizontal: Sizes.screenWidth * 0.015,
+                                            vertical: 0,
+                                          ),
+                                          border: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(4),
+                                            borderSide:  BorderSide(
+                                              color: Color(0xFFDADADA),
+                                            ),
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(4),
+                                            borderSide:  BorderSide(
+                                              color: Color(0xFFDADADA),
+                                            ),
                                           ),
                                         ),
+                                        style: GoogleFonts.poppins(fontSize: 10),
                                       ),
-                                      style: GoogleFonts.poppins(fontSize: 10),
                                     ),
-                                  ),
-                                  SizedBox(width: Sizes.screenWidth * 0.01),
-                                  Text(
-                                    'hrs',
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 9,
-                                      color:  Color(0xFF687386),
-                                    ),
-                                  ),
-                                  SizedBox(width: Sizes.screenWidth * 0.02),
-                                  SizedBox(
-                                    width: Sizes.screenWidth * 0.14,
-                                    height: Sizes.screenHeight * 0.027,
-                                    child: TextField(
-                                      keyboardType: TextInputType.number,
-                                      inputFormatters: [
-                                        LengthLimitingTextInputFormatter(4),
-                                      ],
-                                      decoration: InputDecoration(
-                                        hintText: labour.overtimeRate?.toString() ?? '0',
-                                        hintStyle: GoogleFonts.poppins(fontSize: 10),
-                                        contentPadding: EdgeInsets.symmetric(
-                                          horizontal: Sizes.screenWidth * 0.015,
-                                          vertical: 0,
-                                        ),
-                                        border: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(4),
-                                          borderSide:  BorderSide(
-                                            color: Color(0xFFDADADA),
-                                          ),
-                                        ),
-                                        enabledBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(4),
-                                          borderSide:  BorderSide(
-                                            color: Color(0xFFDADADA),
-                                          ),
-                                        ),
+                                    SizedBox(width: Sizes.screenWidth * 0.01),
+                                    Text(
+                                      'hrs',
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 9,
+                                        color:  Color(0xFF687386),
                                       ),
-                                      style: GoogleFonts.poppins(fontSize: 10),
                                     ),
-                                  ),
-                                  SizedBox(width: Sizes.screenWidth * 0.01),
-                                  Text(
-                                    '₹ / hr',
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 9,
-                                      color:  Color(0xFF687386),
+                                    SizedBox(width: Sizes.screenWidth * 0.02),
+                                    SizedBox(
+                                      width: Sizes.screenWidth * 0.14,
+                                      height: Sizes.screenHeight * 0.027,
+                                      child: TextField(
+                                        keyboardType: TextInputType.number,
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(4),
+                                        ],
+                                        decoration: InputDecoration(
+                                          hintText: labour.overtimeRate?.toString() ?? '0',
+                                          hintStyle: GoogleFonts.poppins(fontSize: 10),
+                                          contentPadding: EdgeInsets.symmetric(
+                                            horizontal: Sizes.screenWidth * 0.015,
+                                            vertical: 0,
+                                          ),
+                                          border: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(4),
+                                            borderSide:  BorderSide(
+                                              color: Color(0xFFDADADA),
+                                            ),
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(4),
+                                            borderSide:  BorderSide(
+                                              color: Color(0xFFDADADA),
+                                            ),
+                                          ),
+                                        ),
+                                        style: GoogleFonts.poppins(fontSize: 10),
+                                      ),
                                     ),
-                                  ),
-                                ],
-                              ),
+                                    SizedBox(width: Sizes.screenWidth * 0.01),
+                                    Text(
+                                      '₹ / hr',
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 9,
+                                        color:  Color(0xFF687386),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ],
                           ),
                         ),
@@ -1209,6 +1321,49 @@ class AttendanceStorage {
       }
     } catch (e) {
       debugPrint("Error getting attendance: $e");
+    }
+    return {};
+  }
+}
+
+class LabourToggleStorage {
+  static const String _statusKey = 'labour_toggle_status_map';
+  static const String _rateKey = 'labour_toggle_rate_map';
+
+  static Future<Map<int, bool>> getStatusMap() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      String? jsonStr = prefs.getString(_statusKey);
+      if (jsonStr != null && jsonStr.isNotEmpty) {
+        Map<String, dynamic> decoded = jsonDecode(jsonStr);
+        Map<int, bool> result = {};
+        decoded.forEach((k, v) {
+          int? id = int.tryParse(k);
+          if (id != null) result[id] = v == true;
+        });
+        return result;
+      }
+    } catch (e) {
+      debugPrint("Error getting labour status map: $e");
+    }
+    return {};
+  }
+
+  static Future<Map<int, String>> getRateMap() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      String? jsonStr = prefs.getString(_rateKey);
+      if (jsonStr != null && jsonStr.isNotEmpty) {
+        Map<String, dynamic> decoded = jsonDecode(jsonStr);
+        Map<int, String> result = {};
+        decoded.forEach((k, v) {
+          int? id = int.tryParse(k);
+          if (id != null) result[id] = v.toString();
+        });
+        return result;
+      }
+    } catch (e) {
+      debugPrint("Error getting labour rate map: $e");
     }
     return {};
   }

@@ -44,7 +44,7 @@ class _StockState extends State<Stock> {
     final stockList = Provider.of<StocklistViewmodel>(context);
     return Scaffold(
       backgroundColor: AppColor.bodybackgroundColor,
-      appBar: const ConstantAppBar(
+      appBar:  ConstantAppBar(
         title: 'Dashboard',
         showBranding: true,
         showDrawer: true,
@@ -65,7 +65,7 @@ class _StockState extends State<Stock> {
           ).stockListApi();
         },
         child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
+          physics:  AlwaysScrollableScrollPhysics(),
           child: Column(
             children: [
               _buildHeader(),
@@ -287,14 +287,6 @@ class _StockState extends State<Stock> {
                             ),
                           );
                         },
-                        // onTap: () {
-                        //   Navigator.push(
-                        //     context,
-                        //     MaterialPageRoute(
-                        //       builder: (context) => Viewproductdetails(),
-                        //     ),
-                        //   );
-                        // },
                       ),
                     );
                   },

@@ -12,6 +12,8 @@ import 'circularprogressindicator.dart';
 import 'drawer.dart';
 import 'labourdetail.dart';
 import 'url_launcher.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:convert';
 
 class Labourmanagement extends StatefulWidget {
   final Function(int)? onMenuTap;
@@ -29,18 +31,70 @@ class Labourmanagement extends StatefulWidget {
 
 class _LabourmanagementState extends State<Labourmanagement> {
   final TextEditingController searchController = TextEditingController();
-  Map<int, bool> labourStatus = {};
-  Map<int, String> labourBrickRate = {};
+  Map<dynamic, bool> labourStatus = {};
+  Map<dynamic, String> labourBrickRate = {};
 
   @override
   void initState() {
     super.initState();
+    _loadStoredToggleState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<LabourListViewModel>(
         context,
         listen: false,
       ).LabourApi();
     });
+  }
+
+  Future<void> _loadStoredToggleState() async {
+    final statusMap = await LabourToggleStorage.getStatusMap();
+    final rateMap = await LabourToggleStorage.getRateMap();
+    if (mounted) {
+      setState(() {
+        labourStatus = statusMap;
+        labourBrickRate = rateMap;
+      });
+    }
+  }
+
+  Future<void> _saveToggleStateForLabour(dynamic labourId, String? labourCode, String? labourName, bool status, String? rate) async {
+    final statusMap = await LabourToggleStorage.getStatusMap();
+    final rateMap = await LabourToggleStorage.getRateMap();
+
+    if (labourId != null) {
+      statusMap[labourId] = status;
+      if (rate != null) rateMap[labourId] = rate;
+    }
+    if (labourCode != null && labourCode.trim().isNotEmpty) {
+      statusMap[labourCode.trim().toLowerCase()] = status;
+      if (rate != null) rateMap[labourCode.trim().toLowerCase()] = rate;
+    }
+    if (labourName != null && labourName.trim().isNotEmpty) {
+      statusMap[labourName.trim().toLowerCase()] = status;
+      if (rate != null) rateMap[labourName.trim().toLowerCase()] = rate;
+    }
+
+    await LabourToggleStorage.saveStatusMap(statusMap);
+    await LabourToggleStorage.saveRateMap(rateMap);
+  }
+
+  bool _isLabourActive(dynamic labour) {
+    if (labour.id != null && labourStatus.containsKey(labour.id)) {
+      return labourStatus[labour.id]!;
+    }
+    String sId = labour.id?.toString() ?? '';
+    if (sId.isNotEmpty && labourStatus.containsKey(sId)) {
+      return labourStatus[sId]!;
+    }
+    String code = labour.labourCode?.toString().trim().toLowerCase() ?? '';
+    if (code.isNotEmpty && labourStatus.containsKey(code)) {
+      return labourStatus[code]!;
+    }
+    String name = labour.name?.toString().trim().toLowerCase() ?? '';
+    if (name.isNotEmpty && labourStatus.containsKey(name)) {
+      return labourStatus[name]!;
+    }
+    return labour.wageType?.toString().toLowerCase() == 'contract';
   }
   @override
   void dispose() {
@@ -126,7 +180,7 @@ class _LabourmanagementState extends State<Labourmanagement> {
                   child: Row(
                     children: [
                       Container(
-                        width: 38,
+                        width: Sizes.screenWidth * 0.095,
                         decoration: BoxDecoration(
                           color: Color(0xFFF8E8E3),
                           borderRadius: BorderRadius.only(
@@ -139,7 +193,7 @@ class _LabourmanagementState extends State<Labourmanagement> {
                           color: Color(0xFF9B3925),
                         ),
                       ),
-                      SizedBox(width: 8),
+                      SizedBox(width: Sizes.screenWidth * 0.02),
                       Expanded(
                         child: TextField(
                           controller: rateController,
@@ -157,7 +211,9 @@ class _LabourmanagementState extends State<Labourmanagement> {
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.only(right: 10),
+                        padding: EdgeInsets.only(
+                          right: Sizes.screenWidth * 0.025,
+                        ),
                         child: Text(
                           "/ Brick",
                           style: GoogleFonts.poppins(
@@ -172,7 +228,7 @@ class _LabourmanagementState extends State<Labourmanagement> {
                 SizedBox(height: Sizes.screenHeight * 0.02),
                 SizedBox(
                   width: double.infinity,
-                  height: 36,
+                  height: Sizes.screenHeight * 0.045,
                   child: ElevatedButton(
                     onPressed: () async {
                       if (rateController.text.trim().isEmpty) return;
@@ -485,7 +541,7 @@ class _LabourmanagementState extends State<Labourmanagement> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      (labourStatus[labour.id] ?? false) ? "Theka" : "Daily Rate",
+                                      (labourStatus[labour.id] ?? false) ? "Contract" : "Daily Rate",
                                       style: GoogleFonts.poppins(
                                         fontSize: 10,
                                         color: AppColor.gey,
@@ -496,7 +552,7 @@ class _LabourmanagementState extends State<Labourmanagement> {
                                     ),
                                     Text(
                                       (labourStatus[labour.id] ?? false)
-                                          ? (labourBrickRate[labour.id] != null ? "₹ ${labourBrickRate[labour.id]}" : "Theka")
+                                          ? (labourBrickRate[labour.id] != null ? "₹ ${labourBrickRate[labour.id]}" : "Contract")
                                           : "₹ ${labour.dailyRate?.toString() ?? "0"}",
                                       style: GoogleFonts.poppins(
                                         fontSize: 12,
@@ -559,7 +615,7 @@ class _LabourmanagementState extends State<Labourmanagement> {
                                         scale: 0.60,
                                         child: Switch(
                                           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                          value: labourStatus[labour.id] ?? false,
+                                          value: _isLabourActive(labour),
                                           activeColor: AppColor.green,
                                           onChanged: (value) async {
                                             if (value == true) {
@@ -573,10 +629,24 @@ class _LabourmanagementState extends State<Labourmanagement> {
                                                   labourStatus[labour.id!] = false;
                                                 }
                                               });
+                                              await _saveToggleStateForLabour(
+                                                labour.id,
+                                                labour.labourCode,
+                                                labour.name,
+                                                labourStatus[labour.id!] ?? false,
+                                                labourBrickRate[labour.id!],
+                                              );
                                             } else {
                                               setState(() {
                                                 labourStatus[labour.id!] = false;
                                               });
+                                              await _saveToggleStateForLabour(
+                                                labour.id,
+                                                labour.labourCode,
+                                                labour.name,
+                                                false,
+                                                null,
+                                              );
 
                                               final rateVM = Provider.of<RateViewModel>(context, listen: false);
                                               await rateVM.labourRateApi(
@@ -672,5 +742,76 @@ class _LabourmanagementState extends State<Labourmanagement> {
         ),
       ),
     );
+  }
+}
+
+class LabourToggleStorage {
+  static const String _statusKey = 'labour_toggle_status_map';
+  static const String _rateKey = 'labour_toggle_rate_map';
+
+  static Future<void> saveStatusMap(Map<dynamic, bool> statusMap) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      Map<String, bool> stringMap = {};
+      statusMap.forEach((k, v) {
+        if (k != null) stringMap[k.toString()] = v;
+      });
+      await prefs.setString(_statusKey, jsonEncode(stringMap));
+    } catch (e) {
+      debugPrint("Error saving labour status map: $e");
+    }
+  }
+
+  static Future<Map<dynamic, bool>> getStatusMap() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      String? jsonStr = prefs.getString(_statusKey);
+      if (jsonStr != null && jsonStr.isNotEmpty) {
+        Map<String, dynamic> decoded = jsonDecode(jsonStr);
+        Map<dynamic, bool> result = {};
+        decoded.forEach((k, v) {
+          result[k] = v == true;
+          int? id = int.tryParse(k);
+          if (id != null) result[id] = v == true;
+        });
+        return result;
+      }
+    } catch (e) {
+      debugPrint("Error getting labour status map: $e");
+    }
+    return {};
+  }
+
+  static Future<void> saveRateMap(Map<dynamic, String> rateMap) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      Map<String, String> stringMap = {};
+      rateMap.forEach((k, v) {
+        if (k != null) stringMap[k.toString()] = v;
+      });
+      await prefs.setString(_rateKey, jsonEncode(stringMap));
+    } catch (e) {
+      debugPrint("Error saving labour rate map: $e");
+    }
+  }
+
+  static Future<Map<dynamic, String>> getRateMap() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      String? jsonStr = prefs.getString(_rateKey);
+      if (jsonStr != null && jsonStr.isNotEmpty) {
+        Map<String, dynamic> decoded = jsonDecode(jsonStr);
+        Map<dynamic, String> result = {};
+        decoded.forEach((k, v) {
+          result[k] = v.toString();
+          int? id = int.tryParse(k);
+          if (id != null) result[id] = v.toString();
+        });
+        return result;
+      }
+    } catch (e) {
+      debugPrint("Error getting labour rate map: $e");
+    }
+    return {};
   }
 }

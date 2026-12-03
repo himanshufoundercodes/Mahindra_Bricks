@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-
 import 'Constant/Constant_Appbar.dart';
 import 'Constant/Constant_Color.dart';
 import 'Constant/Constant_attendence_card.dart';
@@ -12,7 +11,7 @@ import 'viewmodel/attendenceView_model.dart';
 
 class AttendanceDetailsPage extends StatefulWidget {
   final dynamic labourData;
-  final int? labourId;
+  final dynamic labourId;
 
   const AttendanceDetailsPage({
     super.key,
@@ -141,6 +140,7 @@ class _AttendanceDetailsPageState extends State<AttendanceDetailsPage> {
         combinedMap[normDate] = {
           "date": normDate,
           "status": e.status ?? 'Present',
+          "bricksCount": e.bricksCount,
           "overtime": (e.overtimeHours != null && e.overtimeHours! > 0) ? '${e.overtimeHours} Hrs' : '00',
         };
       }
@@ -149,7 +149,17 @@ class _AttendanceDetailsPageState extends State<AttendanceDetailsPage> {
     for (var loc in _localAttendanceList) {
       String rawDate = loc["date"].toString().trim();
       String normDate = rawDate.length >= 10 ? rawDate.substring(0, 10) : rawDate;
-      combinedMap[normDate] = loc;
+      String st = loc["status"]?.toString() ?? '';
+      if (double.tryParse(st) != null) {
+        combinedMap[normDate] = {
+          "date": normDate,
+          "status": "Present",
+          "bricksCount": st,
+          "overtime": "00",
+        };
+      } else {
+        combinedMap[normDate] = loc;
+      }
     }
 
     final attendanceList = combinedMap.values.toList();
@@ -604,8 +614,16 @@ class _AttendanceDetailsPageState extends State<AttendanceDetailsPage> {
                                 itemBuilder: (context, index) {
                                   final item = attendanceList[index];
                                   final status = item["status"] ?? 'Present';
+                                  final bricksCount = item["bricksCount"];
                                   final date = item["date"] ?? '';
                                   final overtime = item["overtime"]?.toString() ?? '0';
+
+                                  String displayStatus = status;
+                                  if (bricksCount != null && bricksCount.toString().isNotEmpty && bricksCount.toString() != '0') {
+                                    displayStatus = "$bricksCount bricks";
+                                  } else if (double.tryParse(status) != null) {
+                                    displayStatus = "$status bricks";
+                                  }
 
                                   final double overtimeValue =
                                       double.tryParse(overtime.replaceAll(' Hrs', '').trim()) ?? 0;
@@ -685,7 +703,7 @@ class _AttendanceDetailsPageState extends State<AttendanceDetailsPage> {
                                                   ),
                                                   SizedBox(width: 5),
                                                   Text(
-                                                    status,
+                                                    displayStatus,
                                                     style: TextStyle(
                                                       fontSize: 12,
                                                       color: statusColor,

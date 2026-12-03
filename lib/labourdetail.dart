@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mahindra_bricks/model/labour_model.dart';
+import 'package:mahindra_bricks/paymentsummary.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:provider/provider.dart';
 import 'viewmodel/labourview_model.dart';
@@ -662,6 +663,33 @@ class _LabourdetailState extends State<Labourdetail> {
                                 color: AppColor.stockTitleColor,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 13,
+                              ),
+                            ),
+                            Spacer(),
+                            TextButton(
+                              style: TextButton.styleFrom(
+                                padding: EdgeInsets.zero,
+                                minimumSize: Size(0, 0),
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              ),
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => PaymentsummaryDetailsPage(
+                                      labourData: currentData,
+                                      labourId: currentData.id,
+                                    ),
+                                  ),
+                                );
+                              },
+                              child: Text(
+                                'View All',
+                                style: GoogleFonts.poppins(
+                                  color: AppColor.stockAmountColor,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ],
