@@ -158,7 +158,7 @@ class _AddProductionState extends State<AddProduction> {
                               style: GoogleFonts.poppins(
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF7D2015),
+                                color: AppColor.stockUnitColor,
                               ),
                             ),
                             SizedBox(height: Sizes.screenHeight * 0.0025),
@@ -380,7 +380,7 @@ class _AddProductionState extends State<AddProduction> {
                                 ),
 
                                 Padding(
-                                  padding: EdgeInsets.only(right: 8),
+                                  padding: EdgeInsets.only(right: Sizes.screenWidth * 0.02),
                                   child: Icon(
                                     isDropdownOpen
                                         ? Icons.keyboard_arrow_up
@@ -764,7 +764,7 @@ class _AddProductionState extends State<AddProduction> {
                           Container(
                             padding: EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              color: Color(0xFFEAF5EE),
+                              color: AppColor.lightgreen,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Row(
@@ -773,12 +773,12 @@ class _AddProductionState extends State<AddProduction> {
                                   height: Sizes.screenHeight * 0.04,
                                   width: Sizes.screenWidth * 0.08,
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFD6F0E0),
+                                    color: AppColor.iconbggreen,
                                     shape: BoxShape.circle,
                                   ),
                                   child: Icon(
                                     Icons.settings,
-                                    color: Color(0xFF0F7D41),
+                                    color: AppColor.green,
                                     size: 18,
                                   ),
                                 ),
@@ -798,7 +798,7 @@ class _AddProductionState extends State<AddProduction> {
                                         style: GoogleFonts.poppins(
                                           fontSize: 15,
                                           fontWeight: FontWeight.bold,
-                                          color: Color(0xFF0F7D41),
+                                          color:AppColor.gey,
                                         ),
                                       ),
                                       Text(
@@ -830,8 +830,8 @@ class _AddProductionState extends State<AddProduction> {
                   children: [
                     CustomButton(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
+                        horizontal: Sizes.screenWidth * 0.025,
+                        vertical: Sizes.screenHeight * 0.005,
                       ),
                       height: Sizes.screenHeight * 0.060,
                       width: Sizes.screenWidth * 0.425,
@@ -849,9 +849,12 @@ class _AddProductionState extends State<AddProduction> {
                       iconSize: 18,
                       iconSpacing: 2,
                     ),
-                    SizedBox(width: 12),
+                    SizedBox(width: Sizes.screenWidth * 0.03),
                     CustomButton(
-                      padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: Sizes.screenWidth * 0.01,
+                        vertical: Sizes.screenHeight * 0.005,
+                      ),
                       height: Sizes.screenHeight * 0.060,
                       width: Sizes.screenWidth * 0.425,
                       text: 'Save Production',

@@ -302,7 +302,7 @@ class _ClientsState extends State<Clients> {
               SizedBox(height: Sizes.screenHeight * 0.006),
               Column(
                 children: [
-                  SizedBox(height: 15),
+                  SizedBox(height: Sizes.screenHeight * 0.018),
                   if (clientData.loading)
                     Center(child: Circularprogressindicator())
                   else if (clientData.errorMessage != null)
@@ -310,7 +310,6 @@ class _ClientsState extends State<Clients> {
                       child: Column(
                         children: [
                           Text(clientData.errorMessage!),
-
                           CustomButton(
                             text: 'Retry',
                             onPressed: clientData.clintApi,

@@ -1941,9 +1941,11 @@ class _NeworderState extends State<Neworder> {
                 ),
               ),
 
-              const SizedBox(height: 15),
+              SizedBox(height: Sizes.screenHeight * 0.018),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.025,
+                ),
                 child: SaveCancelButtons(
                   saveText: 'Save Order',
                   onCancel: () {
@@ -1954,7 +1956,7 @@ class _NeworderState extends State<Neworder> {
                   },
                 ),
               ),
-              const SizedBox(height: 15),
+              SizedBox(height: Sizes.screenHeight * 0.018),
             ],
           ),
         ),

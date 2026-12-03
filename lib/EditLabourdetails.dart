@@ -124,10 +124,10 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
         children: [
           _buildHeader(),
           Container(
-            margin: const EdgeInsets.all(10),
-            padding: const EdgeInsets.all(8),
+            margin:  EdgeInsets.all(10),
+            padding:  EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColor.white,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColor.grey),
             ),
@@ -139,7 +139,7 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
                     vertical: Sizes.screenHeight * 0.009,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFF3F0),
+                    color:  AppColor.bgbacklight,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
@@ -216,7 +216,9 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
                   ),
                   decoration:  BoxDecoration(
                     border: Border(
-                      bottom: BorderSide(color: Color(0xFFF0F0F0)),
+                      bottom: BorderSide(color:
+                     AppColor.grey
+                      ),
                     ),
                   ),
                   child: Row(
@@ -225,8 +227,8 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
                         width: Sizes.screenWidth * 0.352,
                         child:  Text(
                           'Labour Name',
-                          style: TextStyle(
-                            color: Color(0xFF858B96),
+                          style: GoogleFonts.poppins(
+                            color: AppColor.gey,
                             fontSize: 12,
                           ),
                         ),
@@ -317,7 +319,7 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
-                          decoration: const InputDecoration(
+                          decoration:  InputDecoration(
                             isDense: true,
                             border: InputBorder.none,
                             contentPadding: EdgeInsets.zero,

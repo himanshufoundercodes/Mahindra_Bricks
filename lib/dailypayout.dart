@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:mahindra_bricks/Constant/Constant_Color.dart';
 import 'package:mahindra_bricks/viewmodel/labourpayoutview_model.dart';
 import 'package:provider/provider.dart';
+import 'Constant/Constant_Appbar.dart';
 import 'Constant/Constantcustomecalender.dart';
 import 'Constant/Constantheader.dart';
 import 'Constant/Constantlabourcard.dart';
@@ -64,6 +65,12 @@ class _DailypayoutState extends State<Dailypayout> {
 
     return Scaffold(
       backgroundColor: AppColor.bodybackgroundColor,
+      appBar:  ConstantAppBar(
+        title: 'Dashboard',
+        showBranding: true,
+        showBackButton: true,
+        logoAsset: 'assets/logo.jpg',
+      ),
       body: SafeArea(
         child: RefreshIndicator(
           color: AppColor.stockAmountColor,
@@ -81,44 +88,18 @@ class _DailypayoutState extends State<Dailypayout> {
           child: ListView(
             children: [
               SizedBox(height: 10),
-
-              CustomHeader(),
-
-              SizedBox(height: 8),
-
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 13),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.033,
+                ),
                 child: Row(
                   children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Labour payout',
-                            style: GoogleFonts.poppins(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF782A17),
-                            ),
-                          ),
-                          Text(
-                            'Calculate and make payment to Labour',
-                            overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.poppins(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xFF66615D),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    _buildHeader(),
                   ],
                 ),
               ),
 
-              SizedBox(height: 10),
+              SizedBox(height: Sizes.screenHeight * 0.012),
               Container(
                 height: Sizes.screenHeight * 0.062,
                 margin: EdgeInsets.symmetric(horizontal: 10),
@@ -127,7 +108,7 @@ class _DailypayoutState extends State<Dailypayout> {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
-                    color: Color(0xFFF0E8E3),
+                    color: AppColor.grey,
                   ),
                 ),
                 child: Row(
@@ -136,16 +117,16 @@ class _DailypayoutState extends State<Dailypayout> {
                       height: Sizes.screenHeight * 0.040,
                       width: Sizes.screenWidth * 0.082,
                       decoration: BoxDecoration(
-                        color: Color(0xFFFFF0ED),
+                        color: AppColor.bgbacklight,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Icon(
                         Icons.calendar_month,
-                        color: Color(0xFF9E2424),
+                        color: AppColor.stockUnitColor,
                         size: 25,
                       ),
                     ),
-                    SizedBox(width: 10),
+                    SizedBox(width: Sizes.screenWidth * 0.025),
                     Expanded(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -156,14 +137,14 @@ class _DailypayoutState extends State<Dailypayout> {
                             style: GoogleFonts.poppins(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF273142),
+                              color: AppColor.black,
                             ),
                           ),
                           Text(
                             '${selectedEndDate!.difference(selectedStartDate!).inDays + 1} Days',
                             style: GoogleFonts.poppins(
                               fontSize: 11,
-                              color: Color(0xFF777777),
+                              color: AppColor.gey,
                             ),
                           ),
                         ],
@@ -207,7 +188,7 @@ class _DailypayoutState extends State<Dailypayout> {
                         padding: EdgeInsets.all(5),
                         child: Icon(
                           Icons.keyboard_arrow_down,
-                          color: Color(0xFF9E2424),
+                          color: AppColor.stockUnitColor,
                           size: 23,
                         ),
                       ),
@@ -215,23 +196,25 @@ class _DailypayoutState extends State<Dailypayout> {
                   ],
                 ),
               ),
-              SizedBox(height: 10),
+              SizedBox(height: Sizes.screenHeight * 0.012),
 
               Padding(
-                padding:  EdgeInsets.symmetric(horizontal: 10),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.025,
+                ),
                 child: Row(
                   children: [
                     Expanded(
                       child: Container(
                         padding:  EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 5,
+                          horizontal: Sizes.screenWidth * 0.025,
+                          vertical: Sizes.screenHeight * 0.006,
                         ),
                         decoration: BoxDecoration(
-                          color:  Color(0xFFFFEEE8),
+                          color:  AppColor.bgbacklight,
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
-                            color:  Color(0xFFF6DDD4),
+                            color: AppColor.bgback,
                           ),
                         ),
                         child: Row(
@@ -240,12 +223,12 @@ class _DailypayoutState extends State<Dailypayout> {
                               height: Sizes.screenWidth * 0.105,
                               width: Sizes.screenWidth * 0.105,
                               decoration:  BoxDecoration(
-                                color: Color(0xFFFFE1D6),
+                                color: AppColor.bgback,
                                 shape: BoxShape.circle,
                               ),
                               child:  Icon(
                                 Icons.account_balance_wallet,
-                                color: Color(0xFF9F1717),
+                                color: AppColor.stockUnitColor,
                                 size: 20,
                               ),
                             ),
@@ -277,7 +260,7 @@ class _DailypayoutState extends State<Dailypayout> {
                                     "${summary?.totalLabour ?? 0} Labourers",
                                     style: GoogleFonts.poppins(
                                       fontSize: 11,
-                                      color: Color(0xFF53616B),
+                                      color:AppColor.gey,
                                     ),
                                   ),
                                 ],
@@ -288,18 +271,18 @@ class _DailypayoutState extends State<Dailypayout> {
                       ),
                     ),
 
-                    SizedBox(width: 10),
+                    SizedBox(width: Sizes.screenWidth * 0.025),
                     Expanded(
                       child: Container(
                         padding:  EdgeInsets.symmetric(
-                          horizontal: 7,
-                          vertical: 5,
+                          horizontal: Sizes.screenWidth * 0.018,
+                          vertical: Sizes.screenHeight * 0.006,
                         ),
                         decoration: BoxDecoration(
-                          color:  Color(0xFFFFEEE8),
+                          color:  AppColor.bgbacklight,
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
-                            color:  Color(0xFFF6DDD4),
+                            color:  AppColor.bgback,
                           ),
                         ),
                         child: Row(
@@ -308,16 +291,16 @@ class _DailypayoutState extends State<Dailypayout> {
                               height: Sizes.screenWidth * 0.105,
                               width: Sizes.screenWidth * 0.105,
                               decoration:  BoxDecoration(
-                                color: Color(0xFFFFE1D6),
+                                color: AppColor.bgback,
                                 shape: BoxShape.circle,
                               ),
                               child:  Icon(
                                 Icons.currency_exchange,
-                                color: Color(0xFFD97706),
+                                color: AppColor.yellow,
                                 size: 20,
                               ),
                             ),
-                            SizedBox(width: 8),
+                            SizedBox(width: Sizes.screenWidth * 0.02),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -333,7 +316,7 @@ class _DailypayoutState extends State<Dailypayout> {
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
-                                  SizedBox(height: 3),
+                                  SizedBox(height: Sizes.screenHeight * 0.004),
                                   Text(
                                     "₹ ${summary?.totalPaid ?? 0}",
                                     style: GoogleFonts.poppins(
@@ -346,7 +329,7 @@ class _DailypayoutState extends State<Dailypayout> {
                                     "${summary?.totalLabour ?? 0} Labourers",
                                     style: GoogleFonts.poppins(
                                       fontSize: 11,
-                                      color: Color(0xFF53616B),
+                                      color: AppColor.gey,
                                     ),
                                   ),
                                 ],
@@ -359,19 +342,21 @@ class _DailypayoutState extends State<Dailypayout> {
                   ],
                 ),
               ),
-              SizedBox(height: 10),
+              SizedBox(height: Sizes.screenHeight * 0.012),
               Padding(
-                padding:  EdgeInsets.symmetric(horizontal: 10),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.025,
+                ),
                 child: Row(
                   children: [
                     Expanded(
                       child: Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
+                          horizontal: Sizes.screenWidth * 0.025,
+                          vertical: Sizes.screenHeight * 0.01,
                         ),
                         decoration: BoxDecoration(
-                          color: Color(0xFFF5FBF7),
+                          color: AppColor.lightgreen,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Row(
@@ -385,11 +370,11 @@ class _DailypayoutState extends State<Dailypayout> {
                               ),
                               child: Icon(
                                 Icons.verified_user,
-                                color: Color(0xFF15965B),
+                                color: AppColor.green,
                                 size: 22,
                               ),
                             ),
-                            SizedBox(width: 8),
+                            SizedBox(width: Sizes.screenWidth * 0.02),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -397,16 +382,16 @@ class _DailypayoutState extends State<Dailypayout> {
                                   "Present",
                                   style: GoogleFonts.poppins(
                                     fontSize: 11,
-                                    color: Color(0xFF626675),
+                                    color: AppColor.gey,
                                   ),
                                 ),
-                                SizedBox(height: 3),
+                                SizedBox(height: Sizes.screenHeight * 0.004),
                                 Text(
                                   "${summary?.present ?? 0} days",
                                   style: GoogleFonts.poppins(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w500,
-                                    color: Color(0xFF202331),
+                                    color: AppColor.black,
                                   ),
                                 ),
                               ],
@@ -415,12 +400,12 @@ class _DailypayoutState extends State<Dailypayout> {
                         ),
                       ),
                     ),
-                    SizedBox(width: 8),
+                    SizedBox(width: Sizes.screenWidth * 0.02),
                     Expanded(
                       child: Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
+                          horizontal: Sizes.screenWidth * 0.025,
+                          vertical: Sizes.screenHeight * 0.01,
                         ),
                         decoration: BoxDecoration(
                           color: Color(0xFFFFF9F2),
@@ -441,7 +426,7 @@ class _DailypayoutState extends State<Dailypayout> {
                                 size: 20,
                               ),
                             ),
-                            SizedBox(width: 8),
+                            SizedBox(width: Sizes.screenWidth * 0.02),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -449,16 +434,16 @@ class _DailypayoutState extends State<Dailypayout> {
                                   "Half Day",
                                   style: GoogleFonts.poppins(
                                     fontSize: 11,
-                                    color: Color(0xFF626675),
+                                    color: AppColor.gey,
                                   ),
                                 ),
-                                SizedBox(height: 3),
+                                SizedBox(height: Sizes.screenHeight * 0.004),
                                 Text(
                                   "${summary?.halfDay ?? 0} days",
                                   style: GoogleFonts.poppins(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w500,
-                                    color: Color(0xFF202331),
+                                    color: AppColor.black,
                                   ),
                                 ),
                               ],
@@ -468,13 +453,13 @@ class _DailypayoutState extends State<Dailypayout> {
                       ),
                     ),
 
-                    SizedBox(width: 8),
+                    SizedBox(width: Sizes.screenWidth * 0.02),
 
                     Expanded(
                       child: Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
+                          horizontal: Sizes.screenWidth * 0.025,
+                          vertical: Sizes.screenHeight * 0.01,
                         ),
                         decoration: BoxDecoration(
                           color: Color(0xFFFBF7FF),
@@ -495,7 +480,7 @@ class _DailypayoutState extends State<Dailypayout> {
                                 size: 20,
                               ),
                             ),
-                            SizedBox(width: 8),
+                            SizedBox(width: Sizes.screenWidth * 0.02),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -503,16 +488,16 @@ class _DailypayoutState extends State<Dailypayout> {
                                   "Overtime",
                                   style: GoogleFonts.poppins(
                                     fontSize: 11,
-                                    color: Color(0xFF626675),
+                                    color: AppColor.gey,
                                   ),
                                 ),
-                                SizedBox(height: 3),
+                                SizedBox(height: Sizes.screenHeight * 0.004),
                                 Text(
                                   "${summary?.overtimeHours ?? 0} hrs",
                                   style: GoogleFonts.poppins(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w500,
-                                    color: Color(0xFF202331),
+                                    color: AppColor.black,
                                   ),
                                 ),
                               ],
@@ -524,18 +509,22 @@ class _DailypayoutState extends State<Dailypayout> {
                   ],
                 ),
               ),
-              SizedBox(height: 8),
+              SizedBox(height: Sizes.screenHeight * 0.01),
 
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.025,
+                ),
                 child: Container(
                   height: Sizes.screenHeight * 0.052,
-                  padding: EdgeInsets.symmetric(horizontal: 10),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Sizes.screenWidth * 0.025,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: Color(0xFFE0E0E0),
+                      color: AppColor.grey,
                     ),
                   ),
                   child: Row(
@@ -543,9 +532,9 @@ class _DailypayoutState extends State<Dailypayout> {
                       Icon(
                         Icons.search,
                         size: 22,
-                        color: Color(0xFF172033),
+                        color: AppColor.gey,
                       ),
-                      SizedBox(width: 10),
+                      SizedBox(width: Sizes.screenWidth * 0.025),
                       Expanded(
                         child: TextField(
                           controller: searchController,
@@ -559,7 +548,7 @@ class _DailypayoutState extends State<Dailypayout> {
                             'Search labour name or mobile number...',
                             hintStyle: GoogleFonts.poppins(
                               fontSize: 11,
-                              color: Color(0xFF777777),
+                              color: AppColor.gey,
                             ),
                             border: InputBorder.none,
                             isDense: true,
@@ -575,13 +564,15 @@ class _DailypayoutState extends State<Dailypayout> {
                   ),
                 ),
               ),
-              SizedBox(height: 5),
+              SizedBox(height: Sizes.screenHeight * 0.006),
               Padding(
-                padding:  EdgeInsets.symmetric(horizontal: 5),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.0125,
+                ),
                 child: Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 8,
+                    horizontal: Sizes.screenWidth * 0.035,
+                    vertical: Sizes.screenHeight * 0.01,
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -596,8 +587,10 @@ class _DailypayoutState extends State<Dailypayout> {
                       ),
 
                       Container(
-                        height: 30,
-                        padding: EdgeInsets.symmetric(horizontal: 10),
+                        height: Sizes.screenHeight * 0.037,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: Sizes.screenWidth * 0.025,
+                        ),
                         decoration: BoxDecoration(
                           color: Color(0xFFFFFBF8),
                           borderRadius: BorderRadius.circular(7),
@@ -612,7 +605,7 @@ class _DailypayoutState extends State<Dailypayout> {
                             icon: Icon(
                               Icons.keyboard_arrow_down,
                               size: 20,
-                              color: Color(0xFF343434),
+                              color: AppColor.gey,
                             ),
                             style: GoogleFonts.poppins(
                               fontSize: 10,
@@ -636,23 +629,27 @@ class _DailypayoutState extends State<Dailypayout> {
                   ),
                 ),
               ),
-              SizedBox(height: 4),
+              SizedBox(height: Sizes.screenHeight * 0.005),
 
               if (payoutVm.loading)
                 Padding(
-                  padding: EdgeInsets.symmetric(vertical: 40),
+                  padding: EdgeInsets.symmetric(
+                    vertical: Sizes.screenHeight * 0.05,
+                  ),
                   child: Center(
                     child: Circularprogressindicator(),
                   ),
                 )
               else if (payoutVm.errorMessage != null)
                 Padding(
-                  padding: EdgeInsets.symmetric(vertical: 40),
+                  padding: EdgeInsets.symmetric(
+                    vertical: Sizes.screenHeight * 0.05,
+                  ),
                   child: Center(
                     child: Column(
                       children: [
                         Text(payoutVm.errorMessage!),
-                        SizedBox(height: 10),
+                        SizedBox(height: Sizes.screenHeight * 0.012),
                         CustomButton(
                           text: 'Retry',
                           onPressed: payoutVm.LabourpayoutApi,
@@ -702,9 +699,51 @@ class _DailypayoutState extends State<Dailypayout> {
                     );
                   },
                 ),
-              SizedBox(height: 20),
+              SizedBox(height: Sizes.screenHeight * 0.025),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: Sizes.screenHeight * 0.010,
+        vertical: Sizes.screenHeight * 0.010,
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: Sizes.screenWidth * 0.010),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Labour payout',
+                  style: GoogleFonts.poppins(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: AppColor.stockAmountColor,
+                  ),
+                ),
+                Text(
+                  'Calculate and make payment to Labour',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.poppins(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.gey,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

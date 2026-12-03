@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mahindra_bricks/Constant/Constant_Color.dart';
+
+import 'Sizes.dart';
 
 class CustomReportCard extends StatelessWidget {
   final String title;
@@ -27,12 +30,17 @@ class CustomReportCard extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        padding: const EdgeInsets.all(9),
+        margin: EdgeInsets.symmetric(
+          horizontal: Sizes.screenWidth * 0.03,
+          vertical: Sizes.screenHeight * 0.005,
+        ),
+        padding:  EdgeInsets.all(9),
         decoration: BoxDecoration(
           color: backgroundColor,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: backgroundColor),
+          border: Border.all(
+              color: AppColor.grey,
+          ),
         ),
         child: Column(
           children: [
@@ -40,9 +48,9 @@ class CustomReportCard extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  height: 48,
-                  width: 48,
-                  padding: const EdgeInsets.all(5),
+                  height: Sizes.screenHeight * 0.059,
+                  width: Sizes.screenWidth * 0.12,
+                  padding:  EdgeInsets.all(5),
                   decoration: BoxDecoration(
                     color: iconBackgroundColor,
                     borderRadius: BorderRadius.circular(9),
@@ -52,12 +60,12 @@ class CustomReportCard extends StatelessWidget {
                           imagePath,
                           fit: BoxFit.contain,
                           errorBuilder: (context, error, stackTrace) =>
-                              const Icon(Icons.description, color: Color(0xFFAD2018)),
+                               Icon(Icons.description, color: Color(0xFFAD2018)),
                         )
                       : Image.asset(imagePath, fit: BoxFit.contain),
                 ),
 
-                const SizedBox(width: 10),
+                SizedBox(width: Sizes.screenWidth * 0.025),
 
                 Expanded(
                   child: Column(
@@ -68,7 +76,7 @@ class CustomReportCard extends StatelessWidget {
                         style: GoogleFonts.poppins(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFFAD2018),
+                          color:  AppColor.stockUnitColor,
                         ),
                       ),
                       Text(
@@ -77,26 +85,29 @@ class CustomReportCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.poppins(
                           fontSize: 10,
-                          color: const Color(0xFF788394),
+                          color:  AppColor.gey,
                         ),
                       ),
                     ],
                   ),
                 ),
 
-                const Icon(
+                 Icon(
                   Icons.chevron_right,
-                  color: Color(0xFFB22222),
+                  color: AppColor.stockUnitColor,
                   size: 25,
                 ),
               ],
             ),
 
-            const SizedBox(height: 8),
+            SizedBox(height: Sizes.screenHeight * 0.01),
 
             // Details
             Container(
-              padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 2),
+              padding: EdgeInsets.symmetric(
+                vertical: Sizes.screenHeight * 0.009,
+                horizontal: Sizes.screenWidth * 0.005,
+              ),
               decoration: BoxDecoration(
                 color: Colors.white.withOpacity(0.65),
                 borderRadius: BorderRadius.circular(8),
@@ -118,10 +129,10 @@ class CustomReportCard extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                                 style: GoogleFonts.poppins(
                                   fontSize: 9,
-                                  color: const Color(0xFF586475),
+                                  color:  AppColor.gey,
                                 ),
                               ),
-                              const SizedBox(height: 1),
+                              SizedBox(height: Sizes.screenHeight * 0.0012),
                               Text(
                                 item["value"] ?? "",
                                 textAlign: TextAlign.center,
@@ -144,9 +155,9 @@ class CustomReportCard extends StatelessWidget {
 
                         if (index != details.length - 1)
                           Container(
-                            height: 29,
-                            width: 1,
-                            color: const Color(0xFFE7DFDC),
+                            height: Sizes.screenHeight * 0.035,
+                            width: Sizes.screenWidth * 0.0025,
+                            color:  Color(0xFFE7DFDC),
                           ),
                       ],
                     ),

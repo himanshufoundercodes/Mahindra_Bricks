@@ -76,7 +76,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                     color: Color(0xFFFFFBF8),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: Color(0xFFF1E5DF),
+                      color: AppColor.grey,
                     ),
                   ),
                   child: Row(
@@ -94,7 +94,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                           color: AppColor.stockAmountColor,
                         ),
                       ),
-                      SizedBox(width: 6),
+                      SizedBox(width: Sizes.screenWidth * 0.015),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,20 +107,20 @@ class _ClientdetailsState extends State<Clientdetails> {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: GoogleFonts.poppins(
-                                      fontSize: 9.5,
+                                      fontSize: 10,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFF0F1E36),
+                                      color: AppColor.black,
                                     ),
                                   ),
                                 ),
-                                SizedBox(width: 6),
+                                SizedBox(width: Sizes.screenWidth * 0.015),
                                 Container(
                                   padding: EdgeInsets.symmetric(
                                     horizontal: Sizes.screenWidth * 0.015,
                                     vertical: Sizes.screenHeight * 0.00375,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFE0F5E5),
+                                    color: AppColor.lightgreen,
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Text(
@@ -128,7 +128,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                                     style: GoogleFonts.poppins(
                                       fontSize: 9.5,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFF26753B),
+                                      color: AppColor.green,
                                     ),
                                   ),
                                 ),
@@ -163,7 +163,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                                 if (widget.data.alternateMobile != null &&
                                     widget.data.alternateMobile.toString().trim().isNotEmpty &&
                                     widget.data.alternateMobile.toString().toLowerCase() != 'null') ...[
-                                  SizedBox(width: 10),
+                                  SizedBox(width: Sizes.screenWidth * 0.025),
                                   Icon(
                                     Icons.call,
                                     size: 12,
@@ -236,40 +236,40 @@ class _ClientdetailsState extends State<Clientdetails> {
                             height: Sizes.screenHeight * 0.049,
                             width: Sizes.screenWidth * 0.10,
                             decoration: BoxDecoration(
-                              color: Color(0xFFF9E6DF),
+                              color: AppColor.bgbacklight,
                               borderRadius: BorderRadius.circular(9),
                             ),
                             child: Icon(
                               Icons.bar_chart,
                               size: 27,
-                              color: Color(0xFF8B2418),
+                              color: AppColor.stockUnitColor,
                             ),
                           ),
 
-                          SizedBox(width: 12),
+                          SizedBox(width: Sizes.screenWidth * 0.03),
 
                           Text(
                             'Business Summary',
                             style: GoogleFonts.poppins(
                               fontSize: 19,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF8B2418),
+                              color: AppColor.stockUnitColor,
                             ),
                           ),
                         ],
                       ),
 
-                      SizedBox(height: 4),
+                      SizedBox(height: Sizes.screenHeight * 0.005),
 
                       Divider(
-                        height: 1,
-                        color: Color(0xFFE9E1DC),
+                        height: Sizes.screenHeight * 0.0012,
+                        color: AppColor.grey,
                       ),
 
                       Padding(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 7,
+                          horizontal: Sizes.screenWidth * 0.02,
+                          vertical: Sizes.screenHeight * 0.009,
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -278,7 +278,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                               'Total Orders',
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
-                                color: Color(0xFF59636F),
+                                color: AppColor.gey,
                               ),
                             ),
                             Text(
@@ -286,20 +286,23 @@ class _ClientdetailsState extends State<Clientdetails> {
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF172A40),
+                                color: AppColor.black,
                               ),
                             ),
                           ],
                         ),
                       ),
 
-                      Divider(height: 1, color: Color(0xFFE9E1DC)),
+                      Divider(
+                          height: Sizes.screenHeight * 0.0012,
+                          color: AppColor.grey
+                      ),
 
                       // Total Purchase Quantity
                       Padding(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 7,
+                          horizontal: Sizes.screenWidth * 0.02,
+                          vertical: Sizes.screenHeight * 0.009,
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -308,7 +311,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                               'Total Purchase Quantity',
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
-                                color: Color(0xFF59636F),
+                                color: AppColor.gey,
                               ),
                             ),
                             Text(
@@ -316,20 +319,22 @@ class _ClientdetailsState extends State<Clientdetails> {
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF172A40),
+                                color: AppColor.black,
                               ),
                             ),
                           ],
                         ),
                       ),
 
-                      Divider(height: 1, color: Color(0xFFE9E1DC)),
+                      Divider(
+                          height: Sizes.screenHeight * 0.0012,
+                          color: AppColor.grey
+                      ),
 
-                      // Total Order Amount
                       Padding(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 7,
+                          horizontal: Sizes.screenWidth * 0.02,
+                          vertical: Sizes.screenHeight * 0.009,
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -338,7 +343,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                               'Total Order Amount',
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
-                                color: Color(0xFF59636F),
+                                color: AppColor.gey,
                               ),
                             ),
                             Text(
@@ -346,17 +351,20 @@ class _ClientdetailsState extends State<Clientdetails> {
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF172A40),
+                                color: AppColor.black,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      Divider(height: 1, color: Color(0xFFE9E1DC)),
+                      Divider(
+                          height: Sizes.screenHeight * 0.0012,
+                          color: AppColor.grey
+                      ),
                       Padding(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 7,
+                          horizontal: Sizes.screenWidth * 0.02,
+                          vertical: Sizes.screenHeight * 0.009,
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -365,7 +373,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                               'Total Paid Amount',
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
-                                color: Color(0xFF59636F),
+                                color: AppColor.gey,
                               ),
                             ),
                             Text(
@@ -373,21 +381,21 @@ class _ClientdetailsState extends State<Clientdetails> {
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF172A40),
+                                color: AppColor.black,
                               ),
                             ),
                           ],
                         ),
                       ),
 
-                      SizedBox(height: 2),
+                      SizedBox(height: Sizes.screenHeight * 0.0025),
                       Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 10,
+                          horizontal: Sizes.screenWidth * 0.03,
+                          vertical: Sizes.screenHeight * 0.012,
                         ),
                         decoration: BoxDecoration(
-                          color: Color(0xFFFFEEEE),
+                          color: AppColor.bgbacklight,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
@@ -398,7 +406,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFFAA201B),
+                                color: AppColor.red,
                               ),
                             ),
                             Text(
@@ -406,7 +414,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                               style: GoogleFonts.poppins(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFFE53935),
+                                color: AppColor.red,
                               ),
                             ),
                           ],
@@ -418,9 +426,11 @@ class _ClientdetailsState extends State<Clientdetails> {
                 ),
               ),
 
-              SizedBox(height: 10),
+              SizedBox(height: Sizes.screenHeight * 0.012),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.025,
+                ),
                 child: OrderHistoryTable(
                   orders: widget.data.orderHistory != null && widget.data.orderHistory!.isNotEmpty
                       ? widget.data.orderHistory!.map((order) {
@@ -448,7 +458,7 @@ class _ClientdetailsState extends State<Clientdetails> {
                 ),
               ),
 
-              SizedBox(height: 15),
+              SizedBox(height: Sizes.screenHeight * 0.018),
 
             ],
           ),
@@ -493,7 +503,7 @@ class _ClientdetailsState extends State<Clientdetails> {
               ],
             ),
 
-            SizedBox(width: 8),
+            SizedBox(width: Sizes.screenWidth * 0.02),
 
             // CustomButton(
             //   padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),

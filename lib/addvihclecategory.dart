@@ -7,6 +7,8 @@ import 'package:mahindra_bricks/utils/utils.dart';
 import 'package:mahindra_bricks/viewmodel/addvehicleview_model.dart';
 import 'package:provider/provider.dart';
 
+import 'Constant/Constant_Appbar.dart';
+import 'Constant/Constant_Color.dart';
 import 'Constant/Constantheader.dart';
 import 'Constant/ConstnatTextfield.dart';
 import 'Constant/Constnat_Appbutton.dart';
@@ -168,101 +170,66 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
     final addvehicleviewModel =
     Provider.of<AddvehicleviewModel>(context);
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColor.bodybackgroundColor,
+      appBar:  ConstantAppBar(
+        title: 'Dashboard',
+        showBranding: true,
+        showBackButton: true,
+        logoAsset: 'assets/logo.jpg',
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
             children: [
-
-              SizedBox(height: 15),
-
-              CustomHeader(),
-
-              SizedBox(height: 10),
-
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Add Vehicle',
-                            maxLines: 1,
-                            style: GoogleFonts.poppins(
-                              fontSize: 18,
-                              color: primaryColor,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: -0.7,
-                            ),
-                          ),
-                          Text(
-                            'Add your own factory vehicle for material transport',
-                            maxLines: 2,
-                            style: TextStyle(
-                              color: Color(0xFF687078),
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              SizedBox(height: 18),
-
+               SizedBox(height: Sizes.screenHeight * 0.012),
+               _buildHeader(),
               Container(
                 margin: EdgeInsets.symmetric(horizontal: 20),
                 padding: EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Color(0xFFFFFCFA),
+                  color: AppColor.white,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: Color(0xFFF3EAE4),
+                    color: AppColor.grey,
                   ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
                     Row(
                       children: [
                         Container(
                           height: Sizes.screenHeight * 0.038,
                           width: Sizes.screenWidth * 0.090,
                           decoration: BoxDecoration(
-                            color: Color(0xFFFBE7DF),
+                            color: AppColor.bgbacklight,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(
                             Icons.local_shipping,
-                            color: primaryColor,
+                            color: AppColor.stockUnitColor,
                             size: 23,
                           ),
                         ),
 
-                        SizedBox(width: 10),
+                        SizedBox(width: Sizes.screenWidth * 0.025),
 
                         Text(
                           'Vehicle Information',
                           style: GoogleFonts.poppins(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
-                            color: primaryColor,
+                            color: AppColor.stockUnitColor,
                           ),
                         ),
                       ],
                     ),
 
-                    SizedBox(height: 12),
+                    SizedBox(height: Sizes.screenHeight * 0.015),
 
                     _buildLabel('Vehicle Name'),
 
-                    SizedBox(height: 5),
+                    SizedBox(height: Sizes.screenHeight * 0.006),
 
                     AppTextField(
                       controller: vehicleNameController,
@@ -273,11 +240,11 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                       hintFontSize: 14,
                     ),
 
-                    SizedBox(height: 12),
+                    SizedBox(height: Sizes.screenHeight * 0.015),
 
                     _buildLabel('Vehicle Number'),
 
-                    SizedBox(height: 5),
+                    SizedBox(height: Sizes.screenHeight * 0.006),
 
                     AppTextField(
                       controller: vehicleNumberController,
@@ -291,11 +258,11 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                       hintFontSize: 14,
                     ),
 
-                    SizedBox(height: 12),
+                    SizedBox(height: Sizes.screenHeight * 0.015),
 
                     _buildLabel('Vehicle Type'),
 
-                    SizedBox(height: 8),
+                    SizedBox(height: Sizes.screenHeight * 0.01),
 
                     Row(
                       children: List.generate(
@@ -312,15 +279,15 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                                 });
                               },
                               child: Container(
-                                height: 78,
+                                height: Sizes.screenHeight * 0.096,
                                 margin: EdgeInsets.only(
                                   right: index == vehicles.length - 1
                                       ? 0
                                       : 6,
                                 ),
                                 padding: EdgeInsets.symmetric(
-                                  horizontal: 3,
-                                  vertical: 4,
+                                  horizontal: Sizes.screenWidth * 0.0075,
+                                  vertical: Sizes.screenHeight * 0.005,
                                 ),
                                 decoration: BoxDecoration(
                                   color: isSelected
@@ -356,8 +323,7 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                                       color: Color(0xFF74351F),
                                     ),
 
-                                    SizedBox(height: 3),
-
+                                    SizedBox(height: Sizes.screenHeight * 0.004),
                                     Text(
                                       vehicles[index]['name'] as String,
                                       maxLines: 1,
@@ -380,9 +346,11 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                 ),
               ),
 
-              SizedBox(height: 10),
+              SizedBox(height: Sizes.screenHeight * 0.012),
               Container(
-                margin: EdgeInsets.symmetric(horizontal: 20),
+                margin: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.05,
+                ),
                 padding: EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: Color(0xFFFFFCFA),
@@ -396,33 +364,33 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                     Row(
                       children: [
                         Container(
-                          height: 35,
-                          width: 35,
+                          height: Sizes.screenHeight * 0.043,
+                          width: Sizes.screenWidth * 0.0875,
                           decoration: BoxDecoration(
-                            color: Color(0xFFFBE7DF),
+                            color: AppColor.bgbacklight,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(
                             Icons.person,
-                            color: primaryColor,
+                            color: AppColor.stockUnitColor,
                             size: 23,
                           ),
                         ),
 
-                        SizedBox(width: 10),
+                        SizedBox(width: Sizes.screenWidth * 0.025),
 
                         Text(
                           'Driver Details',
                           style: GoogleFonts.poppins(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
-                            color: primaryColor,
+                            color: AppColor.stockUnitColor,
                           ),
                         ),
                       ],
                     ),
 
-                    SizedBox(height: 10),
+                    SizedBox(height: Sizes.screenHeight * 0.012),
 
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -437,11 +405,11 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                                 style: GoogleFonts.poppins(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
-                                  color: Color(0xFF252525),
+                                  color: AppColor.black,
                                 ),
                               ),
 
-                              SizedBox(height: 5),
+                              SizedBox(height: Sizes.screenHeight * 0.006),
                               AppTextField(
                                 controller: driverNameController,
                                 keyboardType: TextInputType.text,
@@ -455,7 +423,7 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                           ),
                         ),
 
-                        SizedBox(width: 12),
+                        SizedBox(width: Sizes.screenWidth * 0.03),
 
                         Expanded(
                           child: Column(
@@ -468,11 +436,11 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                                 style: GoogleFonts.poppins(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
-                                  color: Color(0xFF252525),
+                                  color: AppColor.black,
                                 ),
                               ),
 
-                              SizedBox(height: 5),
+                              SizedBox(height: Sizes.screenHeight * 0.006),
 
                               AppTextField(
                                 controller: driverMobileNumberController,
@@ -497,14 +465,16 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                 ),
               ),
 
-              SizedBox(height: 10),
+              SizedBox(height: Sizes.screenHeight * 0.012),
               Container(
-                margin: EdgeInsets.symmetric(horizontal: 20),
+                margin: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.05,
+                ),
                 padding: EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Color(0xFFFFFCFA),
+                  color: AppColor.white,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Color(0xFFF3EAE4)),
+                  border: Border.all(color:AppColor.grey),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -513,44 +483,44 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                     Row(
                       children: [
                         Container(
-                          height: 35,
-                          width: 35,
+                          height: Sizes.screenHeight * 0.043,
+                          width: Sizes.screenWidth * 0.0875,
                           decoration: BoxDecoration(
-                            color: Color(0xFFFBE7DF),
+                            color: AppColor.bgbacklight,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(
                             Icons.inventory_2,
-                            color: primaryColor,
+                            color: AppColor.stockUnitColor,
                             size: 23,
                           ),
                         ),
 
-                        SizedBox(width: 10),
+                        SizedBox(width: Sizes.screenWidth * 0.025),
 
                         Text(
                           'Vehicle Capacity',
                           style: GoogleFonts.poppins(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
-                            color: primaryColor,
+                            color: AppColor.stockUnitColor,
                           ),
                         ),
                       ],
                     ),
 
-                    SizedBox(height: 10),
+                    SizedBox(height: Sizes.screenHeight * 0.012),
 
                     Text(
                       'Capacity (Pieces)',
                       style: GoogleFonts.poppins(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFF252525),
+                        color: AppColor.black,
                       ),
                     ),
 
-                    SizedBox(height: 5),
+                    SizedBox(height: Sizes.screenHeight * 0.006),
 
                     AppTextField(
                       controller: capacityPiecesController,
@@ -567,14 +537,16 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                 ),
               ),
 
-              SizedBox(height: 10),
+              SizedBox(height: Sizes.screenHeight * 0.012),
               Container(
-                margin: EdgeInsets.symmetric(horizontal: 20),
+                margin: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.05,
+                ),
                 padding: EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Color(0xFFFFFCFA),
+                  color: AppColor.bgbacklight,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Color(0xFFF3EAE4)),
+                  border: Border.all(color: AppColor.bgback),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -586,12 +558,12 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                           height: Sizes.screenHeight * 0.043,
                           width: Sizes.screenWidth * 0.0875,
                           decoration: BoxDecoration(
-                            color: Color(0xFFFBE7DF),
+                            color: AppColor.bgback,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(
                             Icons.description,
-                            color: primaryColor,
+                            color: AppColor.stockUnitColor,
                             size: 23,
                           ),
                         ),
@@ -603,24 +575,24 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                           style: GoogleFonts.poppins(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
-                            color: primaryColor,
+                            color: AppColor.stockUnitColor,
                           ),
                         ),
                       ],
                     ),
 
-                    SizedBox(height: 10),
+                    SizedBox(height: Sizes.screenHeight * 0.012),
 
                     Text(
                       'Notes(Optional)',
                       style: GoogleFonts.poppins(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFF252525),
+                        color: AppColor.black,
                       ),
                     ),
 
-                    SizedBox(height: 5),
+                    SizedBox(height: Sizes.screenHeight * 0.006),
 
                     AppTextField(
                       controller: notesController,
@@ -634,10 +606,12 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                 ),
               ),
 
-              SizedBox(height: 15),
+              SizedBox(height: Sizes.screenHeight * 0.018),
 
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 18),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.045,
+                ),
                 child: Row(
                   children: [
                     Expanded(
@@ -652,7 +626,7 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                       ),
                     ),
 
-                    SizedBox(width: 14),
+                    SizedBox(width: Sizes.screenWidth * 0.035),
 
                     Expanded(
                       child: CustomButton(
@@ -668,13 +642,55 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
                 ),
               ),
 
-              SizedBox(height: 20),
+              SizedBox(height: Sizes.screenHeight * 0.025),
             ],
           ),
         ),
       ),
     );
   }
+  Widget _buildHeader() {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: Sizes.screenHeight * 0.010,
+        vertical: Sizes.screenHeight * 0.010,
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: Sizes.screenWidth * 0.010),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Add Vehicle',
+                  style: GoogleFonts.poppins(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: AppColor.stockAmountColor,
+                  ),
+                ),
+                Text(
+                  'Add your own factory vehicle for material transport',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.poppins(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.gey,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
 
   Widget _buildLabel(String text) {
     return RichText(
@@ -690,7 +706,7 @@ class _AddvihclecategoryState extends State<Addvihclecategory> {
           ),
           TextSpan(
             text: '*',
-            style: TextStyle(
+            style: GoogleFonts.poppins(
               fontSize: 12,
               color: Colors.red,
               fontWeight: FontWeight.bold,

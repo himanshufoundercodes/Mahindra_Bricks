@@ -1442,13 +1442,17 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                                 return Column(
                                   children: [
                                     Padding(
-                                      padding:  EdgeInsets.symmetric(vertical: 8),
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: Sizes.screenHeight * 0.01,
+                                      ),
                                       child: Row(
                                         children: [
                                           SizedBox(
                                             width: width * 0.25,
                                             child: Padding(
-                                              padding:  EdgeInsets.only(left: 5),
+                                              padding: EdgeInsets.only(
+                                                left: Sizes.screenWidth * 0.0125,
+                                              ),
                                               child: Text(
                                                 displayDate,
                                                 maxLines: 1,

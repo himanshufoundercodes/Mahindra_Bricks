@@ -6,6 +6,7 @@ import 'package:mahindra_bricks/utils/utils.dart';
 import 'package:mahindra_bricks/viewmodel/addcategoryview_model.dart';
 import 'package:provider/provider.dart';
 
+import 'Constant/ConstnatTextfield.dart';
 import 'Constant/Constnat_Appbutton.dart';
 
 class AddCategorySheet extends StatefulWidget {
@@ -99,7 +100,7 @@ class _AddCategorySheetState extends State<AddCategorySheet> {
                           style: GoogleFonts.poppins(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF851008),
+                            color: AppColor.stockUnitColor,
                           ),
                         ),
                         SizedBox(height: Sizes.screenHeight * 0.0025),
@@ -107,7 +108,7 @@ class _AddCategorySheetState extends State<AddCategorySheet> {
                           "Create a new brick or paver category",
                           style: GoogleFonts.poppins(
                             fontSize: 13,
-                            color: Color(0xFF687078),
+                            color: AppColor.gey,
                           ),
                         ),
                       ],
@@ -120,7 +121,7 @@ class _AddCategorySheetState extends State<AddCategorySheet> {
                       height: Sizes.screenHeight * 0.075,
                       width: Sizes.screenWidth * 0.080,
                       decoration: BoxDecoration(
-                        color: Color(0xFFF8E9E5),
+                        color: AppColor.bgbacklight,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
@@ -151,32 +152,12 @@ class _AddCategorySheetState extends State<AddCategorySheet> {
               ),
 
               SizedBox(height: Sizes.screenHeight * 0.0075),
-
-              TextField(
+               AppTextField(
                 controller: categoryController,
-                decoration: InputDecoration(
-                  hintText: "Enter category name",
-                  hintStyle: GoogleFonts.poppins(
-                    fontSize: 13,
-                    color: Color(0xFF858D94),
-                  ),
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: Sizes.screenWidth * 0.03,
-                    vertical: Sizes.screenHeight * 0.015,
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(9),
-                    borderSide: BorderSide(
-                      color: Color(0xFFD5D8DC),
-                    ),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(9),
-                    borderSide: BorderSide(
-                      color: Color(0xFFD5D8DC),
-                    ),
-                  ),
-                ),
+                keyboardType: TextInputType.text,
+                hintText: 'Enter category name',
+                height: Sizes.screenHeight * 0.055,
+                hintTextHeight: Sizes.screenHeight * 0.005,
               ),
 
               SizedBox(height: Sizes.screenHeight * 0.015),
@@ -187,31 +168,14 @@ class _AddCategorySheetState extends State<AddCategorySheet> {
 
               SizedBox(height: Sizes.screenHeight * 0.0075),
 
-              TextField(
+              AppTextField(
                 controller: descriptionController,
-                maxLines: 2,
-                decoration: InputDecoration(
-                  hintText: "Enter description (optional)",
-                  hintStyle: GoogleFonts.poppins(
-                    fontSize: 13,
-                    color: Color(0xFF858D94),
-                  ),
-                  contentPadding: EdgeInsets.all(12),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(9),
-                    borderSide: BorderSide(
-                      color: Color(0xFFD5D8DC),
-                    ),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(9),
-                    borderSide: BorderSide(
-                      color: Color(0xFFD5D8DC),
-                    ),
-                  ),
-                ),
+                keyboardType: TextInputType.text,
+                maxLines: 3,
+                hintText: 'Enter description (optional)',
+                height: Sizes.screenHeight * 0.055,
+                hintTextHeight: Sizes.screenHeight * 0.005,
               ),
-
               SizedBox(height: Sizes.screenHeight * 0.0175),
               CustomButton(
                 text: 'Save Category',

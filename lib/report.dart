@@ -132,7 +132,7 @@ class _ReportState extends State<Report> {
 
     return Scaffold(
       backgroundColor: AppColor.bodybackgroundColor,
-      appBar: const ConstantAppBar(
+      appBar:  ConstantAppBar(
         title: 'Dashboard',
         showBranding: true,
         showDrawer: true,
@@ -204,7 +204,7 @@ class _ReportState extends State<Report> {
                           style: GoogleFonts.poppins(
                             fontSize: 10,
                             fontWeight: FontWeight.w500,
-                            color:  Color(0xFF273142),
+                            color:  AppColor.black87,
                           ),
                         ),
                       ),
@@ -276,7 +276,7 @@ class _ReportState extends State<Report> {
                       imagePath: imagePath,
                       backgroundColor:
                           backgroundColors[index % backgroundColors.length],
-                      iconBackgroundColor:  Color(0xFFFCEBE8),
+                      iconBackgroundColor:  AppColor.bgbacklight,
                       details: details,
                       onTap: () {},
                     );

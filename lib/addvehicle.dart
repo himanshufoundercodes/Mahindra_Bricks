@@ -269,7 +269,7 @@ class _AddvehicleState extends State<Addvehicle> {
                                         Icon(
                                           Icons.person,
                                           size: 13,
-                                          color: Color(0xFF9B351F),
+                                          color: AppColor.stockUnitColor,
                                         ),
 
                                         SizedBox(width: Sizes.screenWidth * 0.0125),
@@ -323,7 +323,7 @@ class _AddvehicleState extends State<Addvehicle> {
                                         Icon(
                                           Icons.inventory_2,
                                           size: 12,
-                                          color: Color(0xFF9B351F),
+                                          color: AppColor.stockUnitColor,
                                         ),
 
                                         SizedBox(width: Sizes.screenWidth * 0.0125),
@@ -354,7 +354,10 @@ class _AddvehicleState extends State<Addvehicle> {
                                 children: [
 
                                   Padding(
-                                    padding: EdgeInsets.only(top: 8, right: 2),
+                                    padding: EdgeInsets.only(
+                                      top: Sizes.screenHeight * 0.01,
+                                      right: Sizes.screenWidth * 0.005,
+                                    ),
 
                                     child: GestureDetector(
                                       onTap: () {
@@ -497,19 +500,15 @@ class _AddvehicleState extends State<Addvehicle> {
                                           );
                                         }
                                       },
-
                                       itemBuilder: (context) => [
-
                                         PopupMenuItem(
                                           value: 'edit',
                                           child: Text('Edit'),
                                         ),
-
                                         PopupMenuItem(
                                           value: 'delete',
                                           child: Text('Delete'),
                                         ),
-
                                       ],
                                     ),
                                   ),
@@ -521,7 +520,7 @@ class _AddvehicleState extends State<Addvehicle> {
                       },
                     ),
 
-                SizedBox(height: 10),
+                SizedBox(height: Sizes.screenHeight * 0.012),
               ],
             ),
           ),

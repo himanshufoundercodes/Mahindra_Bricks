@@ -351,10 +351,10 @@ class _DailyattendenceState extends State<Dailyattendence> {
                   horizontal: Sizes.screenWidth * 0.015,
                 ),
                 decoration: BoxDecoration(
-                  color:  Color(0xFFFFF9F6),
+                  color:  AppColor.bgbacklight,
                   borderRadius: BorderRadius.circular(9),
                   border: Border.all(
-                    color:  Color(0xFFF0E8E3),
+                    color:  AppColor.bgback,
                   ),
                 ),
                 child: Row(
@@ -363,12 +363,12 @@ class _DailyattendenceState extends State<Dailyattendence> {
                       height: Sizes.screenHeight * 0.040,
                       width: Sizes.screenWidth * 0.082,
                       decoration: BoxDecoration(
-                        color:  Color(0xFFFFE9E2),
+                        color:  AppColor.bgback,
                         borderRadius: BorderRadius.circular(7),
                       ),
                       child:  Icon(
                         Icons.calendar_month,
-                        color: Color(0xFF9E2424),
+                        color: AppColor.stockUnitColor,
                         size: 22,
                       ),
                     ),
@@ -380,7 +380,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                       onTap: () {
                         setState(() {
                           selectedDate =
-                              selectedDate.subtract(const Duration(days: 1));
+                              selectedDate.subtract( Duration(days: 1));
                         });
                         _fetchAttendanceForDate(selectedDate);
                       },
@@ -388,7 +388,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                         padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                         child: Icon(
                           Icons.chevron_left,
-                          color: Color(0xFF9E2424),
+                          color: AppColor.stockTitleColor,
                           size: 22,
                         ),
                       ),
@@ -403,14 +403,14 @@ class _DailyattendenceState extends State<Dailyattendence> {
                             style: GoogleFonts.poppins(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
-                              color:  Color(0xFF273142),
+                              color:  AppColor.black,
                             ),
                           ),
                           Text(
                             DateFormat('EEEE').format(selectedDate),
                             style: GoogleFonts.poppins(
                               fontSize: 9,
-                              color:  Color(0xFF777777),
+                              color:  AppColor.gey,
                             ),
                           ),
                         ],
@@ -440,7 +440,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                         padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                         child: Icon(
                           Icons.chevron_right,
-                          color: Color(0xFF9E2424),
+                          color: AppColor.stockTitleColor,
                           size: 22,
                         ),
                       ),
@@ -760,7 +760,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                           'No labour attendance records found.',
                           style: GoogleFonts.poppins(
                             fontSize: 12,
-                            color:  Color(0xFF777777),
+                            color:  AppColor.gey,
                           ),
                         ),
                       ),
@@ -885,7 +885,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                             decoration: BoxDecoration(
                                               color: Colors.white,
                                               borderRadius: BorderRadius.circular(8),
-                                              border: Border.all(color: Colors.grey.shade300),
+                                              border: Border.all(color: AppColor.gey),
                                             ),
                                             child: Row(
                                               children: [
@@ -993,7 +993,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                       'Overtime',
                                       style: GoogleFonts.poppins(
                                         fontSize: 9,
-                                        color:  Color(0xFF687386),
+                                        color:  AppColor.gey
                                       ),
                                     ),
                                     SizedBox(width: Sizes.screenWidth * 0.015),
@@ -1021,13 +1021,13 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                           border: OutlineInputBorder(
                                             borderRadius: BorderRadius.circular(4),
                                             borderSide:  BorderSide(
-                                              color: Color(0xFFDADADA),
+                                              color: AppColor.grey,
                                             ),
                                           ),
                                           enabledBorder: OutlineInputBorder(
                                             borderRadius: BorderRadius.circular(4),
                                             borderSide:  BorderSide(
-                                              color: Color(0xFFDADADA),
+                                              color: AppColor.grey,
                                             ),
                                           ),
                                         ),
@@ -1039,7 +1039,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                       'hrs',
                                       style: GoogleFonts.poppins(
                                         fontSize: 9,
-                                        color:  Color(0xFF687386),
+                                        color:  AppColor.gey,
                                       ),
                                     ),
                                     SizedBox(width: Sizes.screenWidth * 0.02),
@@ -1061,13 +1061,13 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                           border: OutlineInputBorder(
                                             borderRadius: BorderRadius.circular(4),
                                             borderSide:  BorderSide(
-                                              color: Color(0xFFDADADA),
+                                              color: AppColor.grey,
                                             ),
                                           ),
                                           enabledBorder: OutlineInputBorder(
                                             borderRadius: BorderRadius.circular(4),
                                             borderSide:  BorderSide(
-                                              color: Color(0xFFDADADA),
+                                              color: AppColor.grey,
                                             ),
                                           ),
                                         ),
@@ -1079,7 +1079,7 @@ class _DailyattendenceState extends State<Dailyattendence> {
                                       '₹ / hr',
                                       style: GoogleFonts.poppins(
                                         fontSize: 9,
-                                        color:  Color(0xFF687386),
+                                        color:  AppColor.gey,
                                       ),
                                     ),
                                   ],

@@ -127,12 +127,12 @@ class _LabourmanagementState extends State<Labourmanagement> {
                     Container(
                       padding: EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: Color(0xFFF7E5DF),
+                        color: AppColor.bgback,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         Icons.business,
-                        color: Color(0xFF9B3925),
+                        color: AppColor.stockUnitColor,
                         size: 24,
                       ),
                     ),
@@ -143,7 +143,7 @@ class _LabourmanagementState extends State<Labourmanagement> {
                         style: GoogleFonts.poppins(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF71301F),
+                          color: AppColor.stockUnitColor,
                         ),
                       ),
                     ),
@@ -163,7 +163,7 @@ class _LabourmanagementState extends State<Labourmanagement> {
                     style: GoogleFonts.poppins(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF853D2C),
+                      color: AppColor.stockUnitColor,
                     ),
                   ),
                 ),
@@ -181,16 +181,9 @@ class _LabourmanagementState extends State<Labourmanagement> {
                     children: [
                       Container(
                         width: Sizes.screenWidth * 0.095,
-                        decoration: BoxDecoration(
-                          color: Color(0xFFF8E8E3),
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(10),
-                            bottomLeft: Radius.circular(10),
-                          ),
-                        ),
                         child: Icon(
                           Icons.currency_rupee,
-                          color: Color(0xFF9B3925),
+                          color: AppColor.stockTitleColor,
                         ),
                       ),
                       SizedBox(width: Sizes.screenWidth * 0.02),
@@ -218,7 +211,7 @@ class _LabourmanagementState extends State<Labourmanagement> {
                           "/ Brick",
                           style: GoogleFonts.poppins(
                             fontSize: 12,
-                            color: Colors.black54,
+                            color: AppColor.black54,
                           ),
                         ),
                       ),
