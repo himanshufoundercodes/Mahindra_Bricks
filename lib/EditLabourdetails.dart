@@ -95,7 +95,7 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
           dailyRate: dailyRate,
         );
 
-        await Future.delayed(const Duration(milliseconds: 300));
+        await Future.delayed( Duration(milliseconds: 300));
         if (mounted) {
           Navigator.pop(context, labourVM.updatedData ?? updated);
         }
@@ -157,7 +157,7 @@ class _EditLabourDetailsState extends State<EditLabourDetails> {
                           size: 22,
                         ),
                       ),
-                       SizedBox(width: 10),
+                      SizedBox(width: Sizes.screenWidth * 0.025),
                       Expanded(
                         child: Text(
                           'Labour Information',

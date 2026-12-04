@@ -1,11 +1,11 @@
-
 import 'package:flutter/material.dart';
 import 'package:mahindra_bricks/repo/neworder_repo.dart';
+import 'package:provider/provider.dart';
+
+import 'ordersListviewmodel.dart';
 
 class AddOrderViewModel with ChangeNotifier {
-
-  final AddOrderRepo _addOrderRepo =
-  AddOrderRepo();
+  final AddOrderRepo _addOrderRepo = AddOrderRepo();
 
   bool _loading = false;
   bool get loading => _loading;
@@ -14,25 +14,27 @@ class AddOrderViewModel with ChangeNotifier {
   String? get errorMessage => _errorMessage;
 
   Future<bool> orderApi(
-      String clientId,
-      String deliveryDate,
-      String deliveryAddress,
-      String vehicleNumber,
-      String paymentOption,
-      String transportCharge,
-      String labourCharge,
-      String discount,
-      String advanceAmount,
-      List<Map<String, dynamic>> items,
-      ) async {
-
+    String clientId,
+    String deliveryDate,
+    String deliveryAddress,
+    String vehicleNumber,
+    String paymentOption,
+    String transportCharge,
+    String labourCharge,
+    String discount,
+    String advanceAmount,
+    BuildContext context,
+    List<Map<String, dynamic>> items, {
+    String? orderId,
+  }) async {
     _loading = true;
     _errorMessage = null;
     notifyListeners();
 
     try {
-
       var data = {
+        if (orderId != null && orderId.isNotEmpty) "order_id": orderId,
+        if (orderId != null && orderId.isNotEmpty) "id": orderId,
         "client_id": clientId,
         "delivery_date": deliveryDate,
         "delivery_address": deliveryAddress,
@@ -48,25 +50,24 @@ class AddOrderViewModel with ChangeNotifier {
 
       debugPrint("Order Data: $data");
 
-      final response = await _addOrderRepo.orderApi(data);
+      final response = await _addOrderRepo.orderApi(data, orderId: orderId);
 
       debugPrint("Order Saved Successfully");
       debugPrint("Response: $response");
+      Provider.of<OrdersListViewModel>(
+        context,
+        listen: false,
+      ).OrdersApi();
 
       return true;
-
     } catch (e) {
-
       _errorMessage = e.toString();
       debugPrint("Add new order Error: $e");
 
       return false;
-
     } finally {
-
       _loading = false;
       notifyListeners();
-
     }
   }
 }

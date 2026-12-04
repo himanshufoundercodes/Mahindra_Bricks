@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mahindra_bricks/Constant/Constant_Color.dart';
+import 'package:mahindra_bricks/Constant/Sizes.dart';
 
 class CustomAmountPaymentCard extends StatelessWidget {
   final IconData icon;
@@ -11,6 +13,7 @@ class CustomAmountPaymentCard extends StatelessWidget {
   final bool showFooter;
   final Color? iconColor;
   final Color? highlightColor;
+  final VoidCallback? onEdit;
 
   const CustomAmountPaymentCard({
     super.key,
@@ -22,6 +25,7 @@ class CustomAmountPaymentCard extends StatelessWidget {
     this.showFooter = false,
     this.iconColor,
     this.highlightColor,
+    this.onEdit,
   });
 
   @override
@@ -50,10 +54,10 @@ class CustomAmountPaymentCard extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  height: 38,
-                  width: 38,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFFCEAE5),
+                  height: Sizes.screenHeight * 0.049,
+                 width: Sizes.screenWidth * 0.049,
+                  decoration:  BoxDecoration(
+                    color: AppColor.bgbacklight,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -62,15 +66,41 @@ class CustomAmountPaymentCard extends StatelessWidget {
                     color: iconColor ?? brown,
                   ),
                 ),
-                const SizedBox(width: 10),
-                Text(
-                  title,
-                  style: GoogleFonts.poppins(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: brown,
+                 SizedBox(width: 10),
+
+                Expanded(
+                  child: Text(
+                    title,
+                    style: GoogleFonts.poppins(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: brown,
+                    ),
                   ),
                 ),
+
+                if (onEdit != null)
+                  InkWell(
+                    onTap: onEdit,
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.edit,
+                          size: 15,
+                          color: brown,
+                        ),
+                         SizedBox(width: 4),
+                        Text(
+                          'Edit',
+                          style: GoogleFonts.poppins(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: brown,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
 

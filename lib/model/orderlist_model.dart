@@ -142,7 +142,7 @@ class OrderPaymentItem {
 }
 
 class OrderdsDataModel {
-  final int id;
+  final dynamic id;
   final String order_number;
   final String invoice_no;
   final String client_id;
