@@ -96,7 +96,7 @@ class _LoginpagenewState extends State<Loginpagenew> {
               height: Sizes.screenHeight,
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage('assets/login.jpg'),
+                  image: AssetImage('assets/login.png'),
                   fit: BoxFit.cover,
                 ),
               ),
@@ -302,7 +302,7 @@ class _LoginpagenewState extends State<Loginpagenew> {
                                         ),
                                         alignment: Alignment.center,
                                         child: Image.asset(
-                                          'assets/login1.jpg',
+                                          'assets/hc1.png',
                                           height: Sizes.screenHeight * 0.030,
                                           width: Sizes.screenWidth * 0.065,
                                           fit: BoxFit.contain,
@@ -341,7 +341,7 @@ class _LoginpagenewState extends State<Loginpagenew> {
                                         ),
                                         alignment: Alignment.center,
                                         child: Image.asset(
-                                          'assets/login2.jpg',
+                                          'assets/login2.png',
                                           height: Sizes.screenHeight * 0.030,
                                           width: Sizes.screenWidth * 0.055,
                                           fit: BoxFit.contain,
@@ -378,7 +378,7 @@ class _LoginpagenewState extends State<Loginpagenew> {
                                         ),
                                         alignment: Alignment.center,
                                         child: Image.asset(
-                                          'assets/login3.jpg',
+                                          'assets/login3.png',
                                           height: Sizes.screenHeight * 0.030,
                                           width: Sizes.screenWidth * 0.065,
                                           fit: BoxFit.contain,

@@ -145,7 +145,7 @@ class _StockState extends State<Stock> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                      Image.asset(
-                       'assets/cleft.jpg',
+                       'assets/cleft.png',
                        fit: BoxFit.fill,
                        height: Sizes.screenHeight * 0.068,
                        width: Sizes.screenWidth * 0.187,
@@ -187,7 +187,7 @@ class _StockState extends State<Stock> {
                       color: AppColor.grey,
                     ),
                     Image.asset(
-                      'assets/cright.jpg',
+                      'assets/cright.png',
                       fit: BoxFit.fill,
                       height: Sizes.screenHeight * 0.085,
                       width: Sizes.screenWidth * 0.35,

@@ -23,6 +23,7 @@ import 'Constant/Constantpaymentcard.dart';
 import 'Constant/ConstnatTextfield.dart';
 import 'Constant/Constnat_Appbutton.dart';
 import 'Constant/Sizes.dart';
+import 'EditproductDetails.dart';
 import 'core/constant/api_constant.dart';
 import 'model/orderlist_model.dart';
 import 'model/clistlist_model.dart';
@@ -378,7 +379,7 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
         Expanded(
           flex: 3,
           child: SizedBox(
-            height: 38,
+            height: Sizes.screenHeight * 0.047,
             child: TextField(
               controller: controller,
               readOnly: readOnly,
@@ -390,8 +391,8 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
               onChanged: onChanged,
               decoration: InputDecoration(
                 contentPadding: EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 8,
+                  horizontal: Sizes.screenWidth * 0.025,
+                  vertical: Sizes.screenHeight * 0.01,
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -529,6 +530,34 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
           isUpdatingAmount = false;
         });
       }
+    }
+  }
+
+  Future<void> _refreshOrderDetails() async {
+    final targetOrder = currentOrder ?? widget.orderData;
+    if (targetOrder == null) return;
+    try {
+      final ordersVM = Provider.of<OrdersListViewModel>(context, listen: false);
+      await ordersVM.OrdersApi();
+      final ordersList = ordersVM.allOrders.isNotEmpty
+          ? ordersVM.allOrders
+          : (ordersVM.ordersListModel?.data ?? []);
+      final found = ordersList.firstWhere(
+        (o) => o.id.toString() == targetOrder.id.toString(),
+        orElse: () => targetOrder,
+      );
+      if (mounted) {
+        setState(() {
+          currentOrder = found;
+          subTotalController.text = found.sub_total.toString();
+          transportController.text = found.transport_charge.toString();
+          labourController.text = found.labour_charge.toString();
+          discountController.text = found.discount.toString();
+          totalController.text = found.total_amount.toString();
+        });
+      }
+    } catch (e) {
+      debugPrint("Error refreshing order: $e");
     }
   }
 
@@ -1436,78 +1465,118 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                           ],
                         ),
                         InkWell(
-                          onTap: () {
-                            if (isProductEditing) {
-                              if (order != null) {
-                                saveProductDetails(order);
-                              }
-                            } else {
-                              productNameControllers.clear();
-                              sizeControllers.clear();
-                              colourControllers.clear();
-                              quantityControllers.clear();
-                              rateControllers.clear();
+                          onTap: () async {
+                            final targetOrder = currentOrder ?? order;
 
-                              if (order != null && order.items.isNotEmpty) {
-                                for (var item in order.items) {
-                                  productNameControllers.add(
-                                    TextEditingController(text: item.product_name),
-                                  );
-                                  sizeControllers.add(
-                                    TextEditingController(text: item.dimensions),
-                                  );
-                                  colourControllers.add(
-                                    TextEditingController(text: item.colour),
-                                  );
-                                  quantityControllers.add(
-                                    TextEditingController(text: item.quantity),
-                                  );
-                                  rateControllers.add(
-                                    TextEditingController(text: item.rate),
-                                  );
+                            final result = await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => EditproductDetails(
+                                  orderData: targetOrder,
+                                ),
+                              ),
+                            );
+
+                            if (result != null && result != false && mounted) {
+                              if (result is Map<String, dynamic> && targetOrder != null) {
+                                List<OrderItemsModel> updatedOrderItems = [];
+                                if (result['items'] is List) {
+                                  int idx = 1;
+                                  for (var itemMap in (result['items'] as List)) {
+                                    if (itemMap is Map) {
+                                      updatedOrderItems.add(
+                                        OrderItemsModel(
+                                          id: idx++,
+                                          order_id: targetOrder.id.toString(),
+                                          product_id: itemMap['product_id']?.toString() ?? '1',
+                                          product_name: itemMap['product_name']?.toString() ?? 'Product',
+                                          product_sku: itemMap['product_sku']?.toString() ?? 'RB-001',
+                                          dimensions: itemMap['dimensions']?.toString() ?? '230 × 110 × 70 mm',
+                                          colour: itemMap['colour']?.toString() ?? 'Red',
+                                          quantity: itemMap['quantity']?.toString() ?? '0',
+                                          rate: itemMap['rate']?.toString() ?? '0',
+                                          amount: (itemMap['amount'] != null)
+                                              ? itemMap['amount'].toString()
+                                              : ((double.tryParse(itemMap['quantity']?.toString() ?? '0') ?? 0) *
+                                                      (double.tryParse(itemMap['rate']?.toString() ?? '0') ?? 0))
+                                                  .toStringAsFixed(2),
+                                          created_at: targetOrder.created_at,
+                                          updated_at: DateTime.now().toIso8601String(),
+                                          image_url: targetOrder.primary_item?.image_url ?? '',
+                                        ),
+                                      );
+                                    }
+                                  }
                                 }
-                              } else {
-                                productNameControllers.add(
-                                  TextEditingController(
-                                    text: order?.primary_item?.product_name ?? 'Red Bricks',
-                                  ),
-                                );
-                                sizeControllers.add(
-                                  TextEditingController(
-                                    text: order?.primary_item?.dimensions ?? '230 × 110 × 70 mm',
-                                  ),
-                                );
-                                colourControllers.add(
-                                  TextEditingController(
-                                    text: order?.primary_item?.colour ?? 'Red',
-                                  ),
-                                );
-                                quantityControllers.add(
-                                  TextEditingController(
-                                    text: order?.primary_item?.quantity ?? '3000',
-                                  ),
-                                );
-                                rateControllers.add(
-                                  TextEditingController(
-                                    text: order?.primary_item?.rate ?? '5.00',
-                                  ),
-                                );
+
+                                final newSubTotal = result['sub_total']?.toString() ?? targetOrder.sub_total;
+                                final newTransport = result['transport_charge']?.toString() ?? targetOrder.transport_charge;
+                                final newLabour = result['labour_charge']?.toString() ?? targetOrder.labour_charge;
+                                final newDiscount = result['discount']?.toString() ?? targetOrder.discount;
+                                final newTotal = result['total_amount']?.toString() ?? targetOrder.total_amount;
+                                final newAdvance = result['advance_amount']?.toString() ?? targetOrder.advance_amount;
+                                final newAddress = result['delivery_address']?.toString() ?? targetOrder.delivery_address;
+                                final newVehicle = result['vehicle_number']?.toString() ?? targetOrder.vehicle_number;
+                                final newDate = result['delivery_date']?.toString() ?? targetOrder.delivery_date;
+
+                                setState(() {
+                                  currentOrder = OrderdsDataModel(
+                                    id: targetOrder.id,
+                                    order_number: targetOrder.order_number,
+                                    invoice_no: targetOrder.invoice_no,
+                                    client_id: result['client_id']?.toString() ?? targetOrder.client_id,
+                                    client_name: targetOrder.client_name,
+                                    client_mobile: result['client_mobile']?.toString() ?? targetOrder.client_mobile,
+                                    client_address: targetOrder.client_address,
+                                    delivery_address: newAddress,
+                                    delivery_location: newAddress,
+                                    delivery_date: newDate,
+                                    vehicle_number: newVehicle,
+                                    order_type: targetOrder.order_type,
+                                    order_status: targetOrder.order_status,
+                                    dispatch_status: targetOrder.dispatch_status,
+                                    sub_total: newSubTotal,
+                                    transport_charge: newTransport,
+                                    labour_charge: newLabour,
+                                    discount: newDiscount,
+                                    total_amount: newTotal,
+                                    advance_amount: newAdvance,
+                                    amount_paid: targetOrder.amount_paid,
+                                    remaining_balance: ((double.tryParse(newTotal) ?? 0) - (double.tryParse(targetOrder.amount_paid) ?? 0)).toStringAsFixed(2),
+                                    payment_mode: targetOrder.payment_mode,
+                                    order_date: targetOrder.order_date,
+                                    notes: targetOrder.notes,
+                                    created_at: targetOrder.created_at,
+                                    updated_at: DateTime.now().toIso8601String(),
+                                    payment_status: targetOrder.payment_status,
+                                    total_pieces: targetOrder.total_pieces,
+                                    amount_in_words: targetOrder.amount_in_words,
+                                    invoice_url: targetOrder.invoice_url,
+                                    items: updatedOrderItems.isNotEmpty ? updatedOrderItems : targetOrder.items,
+                                    primary_item: updatedOrderItems.isNotEmpty ? updatedOrderItems.first : targetOrder.primary_item,
+                                    payments: targetOrder.payments,
+                                  );
+
+                                  subTotalController.text = newSubTotal;
+                                  transportController.text = newTransport;
+                                  labourController.text = newLabour;
+                                  discountController.text = newDiscount;
+                                  totalController.text = newTotal;
+                                });
                               }
-                              setState(() {
-                                isProductEditing = true;
-                              });
+                              await _refreshOrderDetails();
                             }
                           },
                           child: Row(
                             children: [
                               Icon(
-                                isProductEditing ? Icons.save : Icons.edit,
+                                Icons.edit,
                                 size: 15,
                                 color: AppColor.stockTitleColor,
                               ),
-                              SizedBox(width: 4),
+                              SizedBox(width: Sizes.screenWidth * 0.01),
                               Text(
-                                isProductEditing ? 'Save' : 'Edit',
+                                'Edit',
                                 style: GoogleFonts.poppins(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
@@ -1733,12 +1802,15 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
             SizedBox(height: Sizes.screenHeight * 0.01),
             isEditingAmount
                 ? Container(
-                    margin: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    padding: const EdgeInsets.all(12),
+              margin: EdgeInsets.symmetric(
+                horizontal: Sizes.screenWidth * 0.025,
+                vertical: Sizes.screenHeight * 0.006,
+              ),
+                    padding:  EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFFBF7),
+                      color:  Color(0xFFFFFBF7),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFF5EDE6)),
+                      border: Border.all(color:  Color(0xFFF5EDE6)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1749,8 +1821,8 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                             Row(
                               children: [
                                 Container(
-                                  height: 38,
-                                  width: 38,
+                                  height: Sizes.screenHeight * 0.047,
+                                  width: Sizes.screenWidth * 0.095,
                                   decoration: BoxDecoration(
                                     color: Color(0xFFFCEAE5),
                                     shape: BoxShape.circle,
@@ -1761,7 +1833,7 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                                     color: Color(0xFF702B1C),
                                   ),
                                 ),
-                                SizedBox(width: 10),
+                                SizedBox(width: Sizes.screenWidth * 0.025),
                                 Text(
                                   'Edit Amount Details',
                                   style: GoogleFonts.poppins(
@@ -1773,7 +1845,7 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                               ],
                             ),
                             IconButton(
-                              icon: const Icon(Icons.close, color: Colors.grey),
+                              icon:  Icon(Icons.close, color: Colors.grey),
                               onPressed: () {
                                 setState(() {
                                   isEditingAmount = false;
@@ -1782,37 +1854,37 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                             ),
                           ],
                         ),
-                        SizedBox(height: 10),
+                        SizedBox(height: Sizes.screenHeight * 0.012),
                         _buildEditAmountField(
                           'Sub Total',
                           subTotalController,
                           onChanged: _recalculateTotal,
                         ),
-                        SizedBox(height: 8),
+                        SizedBox(height: Sizes.screenHeight * 0.01),
                         _buildEditAmountField(
                           'Transport Charge',
                           transportController,
                           onChanged: _recalculateTotal,
                         ),
-                        SizedBox(height: 8),
+                        SizedBox(height: Sizes.screenHeight * 0.01),
                         _buildEditAmountField(
                           'Labour Charge',
                           labourController,
                           onChanged: _recalculateTotal,
                         ),
-                        SizedBox(height: 8),
+                        SizedBox(height: Sizes.screenHeight * 0.01),
                         _buildEditAmountField(
                           'Discount',
                           discountController,
                           onChanged: _recalculateTotal,
                         ),
-                        SizedBox(height: 8),
+                        SizedBox(height: Sizes.screenHeight * 0.01),
                         _buildEditAmountField(
                           'Total Amount',
                           totalController,
                           readOnly: true,
                         ),
-                        SizedBox(height: 12),
+                        SizedBox(height: Sizes.screenHeight * 0.015),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
@@ -1827,11 +1899,11 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                                 style: GoogleFonts.poppins(color: AppColor.gey),
                               ),
                             ),
-                            SizedBox(width: 8),
+                            SizedBox(width: Sizes.screenWidth * 0.02),
                             CustomButton(
                               text: 'Update Details',
-                              height: 38,
-                              width: 130,
+                              height: Sizes.screenHeight * 0.047,
+                              width: Sizes.screenWidth * 0.325,
                               fontSize: 13,
                               isLoading: isUpdatingAmount,
                               loadingText: 'Updating...',
@@ -1975,7 +2047,7 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                   ),
 
                   if (isPaymentExpanded) ...[
-                    SizedBox(height: 10),
+                    SizedBox(height: Sizes.screenHeight * 0.012),
 
                     LayoutBuilder(
                       builder: (context, constraints) {
@@ -1985,7 +2057,9 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                           children: [
                             Container(
                               color: Color(0xFFF7F7F7),
-                              padding: EdgeInsets.symmetric(vertical: 8),
+                              padding: EdgeInsets.symmetric(
+                                vertical: Sizes.screenHeight * 0.01,
+                              ),
                               child: Row(
                                 children: [
                                   SizedBox(
@@ -2038,8 +2112,8 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                             Divider(height: 1),
                             if (paymentHistoryList.isEmpty)
                               Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 14,
+                                padding: EdgeInsets.symmetric(
+                                  vertical: Sizes.screenHeight * 0.017,
                                 ),
                                 child: Center(
                                   child: Text(
@@ -2216,7 +2290,7 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                                   style: GoogleFonts.poppins(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w500,
-                                    color: Color(0xFF782A17),
+                                    color: AppColor.stockTitleColor,
                                   ),
                                 ),
                                 SizedBox(height: Sizes.screenHeight * 0.006),
@@ -2250,7 +2324,7 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
                                     horizontal: Sizes.screenWidth * 0.02,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: Colors.white,
+                                    color: AppColor.white,
                                     borderRadius: BorderRadius.circular(6),
                                     border: Border.all(color: AppColor.grey),
                                   ),
@@ -2658,7 +2732,7 @@ class _ViewproductdetailsState extends State<Viewproductdetails> {
           fontWeight: FontWeight.w500,
           color: AppColor.black,
         ),
-        decoration: const InputDecoration(
+        decoration:  InputDecoration(
           contentPadding: EdgeInsets.zero,
           isDense: true,
           border: InputBorder.none,

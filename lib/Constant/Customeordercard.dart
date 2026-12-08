@@ -114,62 +114,6 @@ class CustomOrderCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Container(
-              //   height: Sizes.screenWidth * 0.155,
-              //   width: Sizes.screenWidth * 0.203,
-              //   padding: EdgeInsets.all(3),
-              //   decoration: BoxDecoration(
-              //     color: AppColor.imgbg,
-              //     borderRadius: BorderRadius.circular(8),
-              //   ),
-              //   child: image.startsWith('http')
-              //       ? Image.network(
-              //     image,
-              //     fit: BoxFit.contain,
-              //     errorBuilder: (context, error, stackTrace) {
-              //       return Image.asset(
-              //         'assets/bricks.jpg',
-              //         fit: BoxFit.cover,
-              //       );
-              //     },
-              //   )
-              //       : Image.asset(
-              //     image,
-              //     fit: BoxFit.cover,
-              //   ),
-              // ),
-
-              // Container(
-              //     height: Sizes.screenWidth * 0.155,
-              //     width: Sizes.screenWidth * 0.203,
-              //     clipBehavior: Clip.antiAlias,
-              //     padding: EdgeInsets.zero,
-              //     decoration: BoxDecoration(
-              //       color: AppColor.imgbg,
-              //       borderRadius: BorderRadius.circular(8),
-              //     ),
-              //   child: image.startsWith('http')
-              //       ? Image.network(
-              //     image,
-              //     fit: BoxFit.cover,
-              //     width: double.infinity,
-              //     height: double.infinity,
-              //     errorBuilder: (context, error, stackTrace) {
-              //       return Image.asset(
-              //         'assets/bricks.jpg',
-              //         fit: BoxFit.cover,
-              //         width: double.infinity,
-              //         height: double.infinity,
-              //       );
-              //     },
-              //   )
-              //       : Image.asset(
-              //     image,
-              //     fit: BoxFit.cover,
-              //     width: double.infinity,
-              //     height: double.infinity,
-              //   ),
-              // ),
               Stack(
                 children: [
                   Container(
@@ -188,7 +132,7 @@ class CustomOrderCard extends StatelessWidget {
                       height: double.infinity,
                       errorBuilder: (context, error, stackTrace) {
                         return Image.asset(
-                          'assets/bricks.jpg',
+                          'assets/bricks.png',
                           fit: BoxFit.cover,
                         );
                       },
@@ -207,8 +151,8 @@ class CustomOrderCard extends StatelessWidget {
                       right: 3,
                       child: Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 5,
-                          vertical: 2,
+                          horizontal: Sizes.screenWidth * 0.0125,
+                          vertical: Sizes.screenHeight * 0.0025,
                         ),
                         decoration: BoxDecoration(
                           color: AppColor.red,
@@ -249,15 +193,6 @@ class CustomOrderCard extends StatelessWidget {
                         color: AppColor.black,
                       ),
                     ),
-                    // Text(
-                    //   'Product: $productName',
-                    //   maxLines: 1,
-                    //   overflow: TextOverflow.ellipsis,
-                    //   style: GoogleFonts.poppins(
-                    //     fontSize: 10,
-                    //     color: AppColor.gey,
-                    //   ),
-                    // ),
 
                     Row(
                       children: [
@@ -277,8 +212,8 @@ class CustomOrderCard extends StatelessWidget {
                           Container(
                             margin: EdgeInsets.only(left: 5),
                             padding: EdgeInsets.symmetric(
-                              horizontal: 5,
-                              vertical: 2,
+                              horizontal: Sizes.screenWidth * 0.0125,
+                              vertical: Sizes.screenHeight * 0.0025,
                             ),
                             decoration: BoxDecoration(
                               color: AppColor.red,
@@ -336,7 +271,7 @@ class CustomOrderCard extends StatelessWidget {
                       size: 14,
                       color: Color(0xFF98500A),
                     ),
-                    SizedBox(width: 3),
+                    SizedBox(width: Sizes.screenWidth * 0.0075),
                     Text(
                       orderStatus,
                       style: GoogleFonts.poppins(
@@ -350,7 +285,7 @@ class CustomOrderCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 7),
+          SizedBox(height: Sizes.screenHeight * 0.0085),
           Row(
             children: [
               Icon(
@@ -366,19 +301,19 @@ class CustomOrderCard extends StatelessWidget {
                   color: Colors.black,
                 ),
               ),
-              SizedBox(width: 10),
+              SizedBox(width: Sizes.screenWidth * 0.025),
               Container(
-                height: 24,
-                width: 1,
+                height: Sizes.screenHeight * 0.03,
+                width: Sizes.screenWidth * 0.0025,
                 color: Color(0xFFE4D6CE),
               ),
-              SizedBox(width: 8),
+              SizedBox(width: Sizes.screenWidth * 0.02),
               Icon(
                 Icons.local_shipping_outlined,
                 size: 17,
                 color: Color(0xFF963A20),
               ),
-              SizedBox(width: 5),
+              SizedBox(width: Sizes.screenWidth * 0.0125),
               Expanded(
                 child: Text(
                   dispatchStatus,

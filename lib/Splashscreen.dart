@@ -62,7 +62,7 @@ class _MahindraSplashScreenState
         width: Sizes.screenWidth,
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("assets/splash.jpg"),
+            image: AssetImage("assets/splash.png"),
             fit: BoxFit.cover,
           ),
         ),

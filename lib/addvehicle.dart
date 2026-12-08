@@ -211,7 +211,7 @@ class _AddvehicleState extends State<Addvehicle> {
                                 padding: EdgeInsets.all(7),
 
                                 child: Image.asset(
-                                  'assets/Tru.jpg',
+                                  'assets/Tru.png',
                                   fit: BoxFit.contain,
                                 ),
                               ),

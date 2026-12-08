@@ -505,24 +505,6 @@ class _ClientdetailsState extends State<Clientdetails> {
 
             SizedBox(width: Sizes.screenWidth * 0.02),
 
-            // CustomButton(
-            //   padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-            //   height: 35,
-            //   width: 100,
-            //   text: 'Add Client',
-            //   fontSize: 12,
-            //   fontWeight: .w500,
-            //   onPressed: () {
-            //     Navigator.push(
-            //       context,
-            //       MaterialPageRoute(builder: (context) => Addclient()),
-            //     );
-            //   },
-            //   iconOnLeft: true,
-            //   icon: Icons.add,
-            //   iconSize: 15,
-            //   iconSpacing: 2,
-            // ),
           ],
         ),
       ),

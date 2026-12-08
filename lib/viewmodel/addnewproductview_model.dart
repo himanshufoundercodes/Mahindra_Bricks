@@ -114,13 +114,17 @@ class AddNewProductViewModel with ChangeNotifier {
           listen: false,
         ).stockListApi();
 
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const CustomBottomNavBar(initialIndex: 1),
-          ),
-          (route) => false,
-        );
+        if (productId != null && productId.isNotEmpty) {
+          Navigator.pop(context, true);
+        } else {
+          Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const CustomBottomNavBar(initialIndex: 1),
+            ),
+            (route) => false,
+          );
+        }
 
         return true;
       } else {

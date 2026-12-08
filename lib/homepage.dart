@@ -397,7 +397,7 @@ class _HomePageState extends State<HomePage> {
                       value: '8,500',
                       unit: 'Pieces',
                       subtitle: '4 Products',
-                      leftImage: 'assets/c2.jpg',
+                      leftImage: 'assets/c2.png',
                       color: AppColor.productionAmountColor,
                       background: AppColor.productbackgroundColor,
                       titleColor:AppColor.productionTitleColor,

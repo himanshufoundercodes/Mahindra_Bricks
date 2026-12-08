@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'Constant_Color.dart';
+import 'Sizes.dart';
 
 class ConstantAppBar extends StatelessWidget
     implements PreferredSizeWidget {
@@ -102,7 +103,7 @@ class ConstantAppBar extends StatelessWidget
         mainAxisSize: MainAxisSize.min,
         children: [
           _buildLogo(),
-          const SizedBox(width: 7),
+          SizedBox(width: Sizes.screenWidth * 0.0175),
           Flexible(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -120,7 +121,7 @@ class ConstantAppBar extends StatelessWidget
                   brandSubtitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
+                  style: GoogleFonts.poppins(
                     fontSize: 9,
                     letterSpacing: 2,
                     fontWeight: FontWeight.w600,
@@ -135,7 +136,7 @@ class ConstantAppBar extends StatelessWidget
           : titleWidget ??
           Text(
             title,
-            style: TextStyle(
+            style: GoogleFonts.poppins(
               color: titleColor ?? Colors.black,
               fontSize: 18,
               fontWeight: FontWeight.w600,
@@ -153,17 +154,19 @@ class ConstantAppBar extends StatelessWidget
                     ? '99+'
                     : '$notificationCount',
               ),
-              child: const Icon(Icons.notifications_none_rounded),
+              child:  Icon(Icons.notifications_none_rounded),
             ),
           ),
 
         if (showProfile)
           Padding(
-            padding: const EdgeInsets.only(right: 8),
+            padding: EdgeInsets.only(
+              right: Sizes.screenWidth * 0.02,
+            ),
             child: IconButton(
               tooltip: 'Profile',
               onPressed: onProfilePressed,
-              icon: const CircleAvatar(
+              icon:  CircleAvatar(
                 radius: 15,
                 backgroundColor: Colors.brown,
                 child: Icon(
@@ -200,8 +203,8 @@ class ConstantAppBar extends StatelessWidget
       //   ),
       // );
         Container(
-          height: 42,
-          width: 42,
+          height: Sizes.screenHeight * 0.052,
+          width: Sizes.screenWidth * 0.105,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: Colors.white,

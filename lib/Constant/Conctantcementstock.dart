@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mahindra_bricks/Constant/Constant_Color.dart';
+
+import 'Sizes.dart';
 
 class CementStockCard extends StatelessWidget {
   final String title;
@@ -54,7 +57,7 @@ class CementStockCard extends StatelessWidget {
                     size: 16,
                   ),
                 ),
-                SizedBox(height: 6),
+                SizedBox(height: Sizes.screenHeight * 0.0075),
                 Text(
                   title,
                   maxLines: 1,
@@ -62,11 +65,11 @@ class CementStockCard extends StatelessWidget {
                   style: GoogleFonts.poppins(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF4A5568),
+                    color: AppColor.gey,
                     height: 1.1,
                   ),
                 ),
-                SizedBox(height: 2),
+                SizedBox(height: Sizes.screenHeight * 0.0025),
                 Text(
                   value,
                   maxLines: 1,
@@ -74,19 +77,19 @@ class CementStockCard extends StatelessWidget {
                   style: GoogleFonts.poppins(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: valueColor,
+                    color: AppColor.stockTitleColor,
                     height: 1.1,
                   ),
                 ),
                 if (subtitle != null) ...[
-                  SizedBox(height: 2),
+                  SizedBox(height: Sizes.screenHeight * 0.0025),
                   Text(
                     subtitle!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.poppins(
                       fontSize: 8,
-                      color: Color(0xFF718096),
+                      color: AppColor.black87,
                       height: 1.1,
                     ),
                   ),
@@ -95,19 +98,19 @@ class CementStockCard extends StatelessWidget {
             ),
           ),
           if (imagePath != null) ...[
-            SizedBox(width: 4),
+            SizedBox(width: Sizes.screenWidth * 0.01),
             ClipRRect(
               borderRadius: BorderRadius.circular(6),
               child: Image.asset(
                 imagePath!,
-                width: 44,
-                height: 44,
+                width: Sizes.screenWidth * 0.11,
+                height: Sizes.screenHeight * 0.054,
                 fit: BoxFit.contain,
                 errorBuilder: (context, error, stackTrace) {
                   return Image.asset(
                     'assets/cright.jpg',
-                    width: 44,
-                    height: 44,
+                    width: Sizes.screenWidth * 0.11,
+                    height: Sizes.screenHeight * 0.054,
                     fit: BoxFit.contain,
                     errorBuilder: (context, error, stackTrace) => SizedBox(),
                   );

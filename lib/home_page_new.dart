@@ -77,12 +77,12 @@ class _HomePageNewState extends State<HomePageNew> {
                       width: Sizes.screenWidth,
                       decoration: BoxDecoration(
                         image: DecorationImage(
-                          image: AssetImage("assets/homebg.jpg"),
+                          image: AssetImage("assets/homebg.png"),
                           fit: BoxFit.cover,
                         ),
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.only(top: 40, right: 12),
+                        padding:  EdgeInsets.only(top: 40, right: 12),
                         child: Align(
                           alignment: Alignment.topRight,
                           child: Column(
@@ -134,13 +134,13 @@ class _HomePageNewState extends State<HomePageNew> {
                             unit: 'Pieces',
                             subtitle: cards?.totalStock?.subLabel ??
                                 '${cards?.totalStock?.productsCount ?? 0} Products',
-                            leftImage: 'assets/hc1.jpg',
+                            leftImage: 'assets/hc1.png',
                             titleColor: AppColor.stockTitleColor,
                             subtitleColor: AppColor.stockUnitColor,
                             color: AppColor.stockAmountColor,
                             unitColor: AppColor.stockUnitColor,
                             background: AppColor.backgroundColor,
-                            rightImage: 'assets/bricks.jpg',
+                            rightImage: 'assets/bricks.png',
                             showArrow: true,
                           ),
 
@@ -158,14 +158,14 @@ class _HomePageNewState extends State<HomePageNew> {
                             unit: 'Pieces',
                             subtitle: cards?.todayProduction?.subLabel ??
                                 '${cards?.todayProduction?.productsCount ?? 0} Products',
-                            leftImage: 'assets/c2.jpg',
+                            leftImage: 'assets/c2.png',
                             color: AppColor.productionAmountColor,
                             background: AppColor.productbackgroundColor,
                             titleColor: AppColor.productionTitleColor,
                             valueColor: AppColor.productionAmountColor,
                             unitColor: AppColor.productionUnitColor,
                             subtitleColor: AppColor.productionProductsColor,
-                            rightImage: 'assets/bricks2.jpg',
+                            rightImage: 'assets/bricks2.png',
                           ),
 
                           DashboardCardWidget(
@@ -181,12 +181,12 @@ class _HomePageNewState extends State<HomePageNew> {
                             value: cards?.totalClients?.clientsCount?.toString() ?? '0',
                             subtitle: cards?.totalClients?.subLabel ??
                                 '${cards?.totalClients?.pendingPaymentsCount ?? 0} Pending Payments',
-                            leftImage: 'assets/c3.jpg',
+                            leftImage: 'assets/c3.png',
                             color: AppColor.clientsAmountColor,
                             background: AppColor.clientsBackgroundColor,
                             titleColor: AppColor.clientsTitleColor,
                             subtitleColor: AppColor.pendingPaymentsColor,
-                            rightImage: 'assets/homec1.jpg',
+                            rightImage: 'assets/homec1.png',
                             showArrow: true,
                           ),
 
@@ -204,14 +204,14 @@ class _HomePageNewState extends State<HomePageNew> {
                             unit: 'Pieces',
                             subtitle: cards?.todayDispatch?.subLabel ??
                                 '${cards?.todayDispatch?.tripsCount ?? 0} Trips',
-                            leftImage: 'assets/c4.jpg',
+                            leftImage: 'assets/c4.png',
                             color: AppColor.dispatchTripsColor,
                             background: AppColor.dispatchBackgroundColor,
                             titleColor: AppColor.dispatchTitleColor,
                             valueColor: AppColor.dispatchAmountColor,
                             unitColor: AppColor.dispatchUnitColor,
                             subtitleColor: AppColor.dispatchTripsColor,
-                            rightImage: 'assets/truck.jpg',
+                            rightImage: 'assets/truck.png',
                           ),
 
                           DashboardCardWidget(
@@ -228,13 +228,13 @@ class _HomePageNewState extends State<HomePageNew> {
                                 '${cards?.labourPresent?.present ?? 0} / ${cards?.labourPresent?.total ?? 0}',
                             subtitle: cards?.labourPresent?.subLabel ??
                                 '${cards?.labourPresent?.absent ?? 0} Absent | ${cards?.labourPresent?.halfDay ?? 0} Half Day',
-                            leftImage: 'assets/c5.jpg',
+                            leftImage: 'assets/c5.png',
                             color: AppColor.labourTitleColor,
                             background: AppColor.labourBackgroundColor,
                             titleColor: AppColor.labourTitleColor,
                             valueColor: AppColor.labourAmountColor,
                             subtitleColor: AppColor.labourSubtitleColor,
-                            rightImage: 'assets/homec2.jpg',
+                            rightImage: 'assets/homec2.png',
                             showArrow: true,
                           ),
 
@@ -253,13 +253,13 @@ class _HomePageNewState extends State<HomePageNew> {
                                   '₹ ${cards?.pendingLabourPayout?.amount?.toString() ?? '0'}',
                               subtitle: cards?.pendingLabourPayout?.subLabel ??
                                   '${cards?.pendingLabourPayout?.labourersCount ?? 0} Labourers',
-                              leftImage: 'assets/c4.jpg',
+                              leftImage: 'assets/c4.png',
                               color: AppColor.payoutTitleColor,
                               background: AppColor.payoutBackgroundColor,
                               titleColor: AppColor.payoutTitleColor,
                               valueColor: AppColor.payoutAmountColor,
                               subtitleColor: AppColor.payoutSubtitleColor,
-                              rightImage: 'assets/homec3.jpg',
+                              rightImage: 'assets/homec3.png',
                               showArrow: true,
                             ),
                           ),

@@ -8,6 +8,7 @@ import 'package:mahindra_bricks/utils/utils.dart';
 import 'package:provider/provider.dart';
 
 import 'Constant/Conctantcementstock.dart';
+import 'Constant/Constant_Appbar.dart';
 import 'Constant/Constant_Color.dart';
 import 'Constant/Constantaddstockdailog.dart';
 import 'Constant/Constantcustomecalender.dart';
@@ -49,6 +50,14 @@ class _AddcementstockState extends State<Addcementstock> {
   Widget build(BuildContext context) {
     final cementStock = Provider.of<CementStockViewModel>(context);
     return Scaffold(
+      backgroundColor: AppColor.bodybackgroundColor,
+
+      appBar: const ConstantAppBar(
+        title: 'Dashboard',
+        showBranding: true,
+        showBackButton: true,
+        logoAsset: 'assets/logo.jpg',
+      ),
       body: RefreshIndicator(
         color: AppColor.stockAmountColor,
         backgroundColor: Colors.white,
@@ -67,16 +76,15 @@ class _AddcementstockState extends State<Addcementstock> {
           ),
         ):
         SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
+          physics:  AlwaysScrollableScrollPhysics(),
           child: Column(
             children: [
-              SizedBox(height: 36),
-              CustomHeader(),
-              SizedBox(height: 10),
-
+              SizedBox(height: Sizes.screenHeight * 0.012),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12),
-                child: Row(
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.03,
+                  vertical: Sizes.screenHeight * 0.012,
+                ),                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Expanded(
@@ -89,19 +97,19 @@ class _AddcementstockState extends State<Addcementstock> {
                             style: GoogleFonts.poppins(
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF9E1B12),
+                              color: AppColor.stockUnitColor,
                               letterSpacing: -0.3,
                               height: 1.2,
                             ),
                           ),
-                          SizedBox(height: 2),
+                          SizedBox(height: Sizes.screenHeight * 0.0025),
                           Text(
                             'Manage your cement stock and usage',
                             maxLines: 1,
                             style: GoogleFonts.poppins(
                               fontSize: 11,
                               fontWeight: FontWeight.w400,
-                              color: Color(0xFF7B838B),
+                              color:AppColor.gey,
                               height: 1.3,
                             ),
                           ),
@@ -109,7 +117,7 @@ class _AddcementstockState extends State<Addcementstock> {
                       ),
                     ),
 
-                    SizedBox(width: 8),
+                    SizedBox(width: Sizes.screenWidth * 0.02),
 
                     InkWell(
                       onTap: () {
@@ -149,12 +157,14 @@ class _AddcementstockState extends State<Addcementstock> {
                       },
                       child: Container(
                         height: Sizes.screenHeight * 0.036,
-                        padding: EdgeInsets.symmetric(horizontal: 6),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: Sizes.screenWidth * 0.015,
+                        ),
                         decoration: BoxDecoration(
-                          color: Color(0xFFFFFCFA),
+                          color: AppColor.bgback,
                           borderRadius: BorderRadius.circular(6),
                           border: Border.all(
-                            color: Color(0xFFF0E5DE),
+                            color: AppColor.grey,
                           ),
                         ),
                         child: Row(
@@ -163,22 +173,22 @@ class _AddcementstockState extends State<Addcementstock> {
                             Icon(
                               Icons.calendar_month,
                               size: 12,
-                              color: Color(0xFF9E1B12),
+                              color: AppColor.stockUnitColor,
                             ),
-                            SizedBox(width: 3),
+                            SizedBox(width: Sizes.screenWidth * 0.0075),
                             Text(
                               formatDate(selectedDate),
                               style: GoogleFonts.poppins(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF9E1B12),
+                                color: AppColor.stockUnitColor,
                               ),
                             ),
-                            SizedBox(width: 2),
+                            SizedBox(width: Sizes.screenWidth * 0.005),
                             Icon(
                               Icons.keyboard_arrow_down,
                               size: 15,
-                              color: Color(0xFF9E1B12),
+                              color: AppColor.stockUnitColor,
                             ),
                           ],
                         ),
@@ -199,37 +209,37 @@ class _AddcementstockState extends State<Addcementstock> {
                     title: 'Current Stock',
                     value: '${cementStock.cementStockModel?.summary?.current_stock.toString()} bags',
                     icon: Icons.inventory_2_outlined,
-                    backgroundColor: Color(0xFFFFF0EB),
-                    iconColor: Color(0xFF9E3020),
-                    valueColor: Color(0xFFAD1E18),
-                    imagePath: 'assets/r1.jpg',
+                    backgroundColor: AppColor.bgback,
+                    iconColor: AppColor.stockUnitColor,
+                    valueColor: AppColor.stockUnitColor,
+                    imagePath: 'assets/r1.png',
                   ),
 
                   CementStockCard(
                     title: "Today's Stock In",
                     value: '${cementStock.cementStockModel?.summary?.today_stock_in.toString()} bags',
                     icon: Icons.download,
-                    backgroundColor: Color(0xFFFFF7E6),
-                    iconColor: Color(0xFFB96B00),
-                    valueColor: Color(0xFFB45D00),
+                    backgroundColor: AppColor.lightyellow,
+                    iconColor: AppColor.yellow,
+                    valueColor: AppColor.stockUnitColor,
                   ),
 
                   CementStockCard(
                     title: "Today's Used",
                     value: '${cementStock.cementStockModel?.summary?.today_used.toString()} bags',
                     icon: Icons.trending_up,
-                    backgroundColor: Color(0xFFEEF8EC),
-                    iconColor: Color(0xFF087443),
-                    valueColor: Color(0xFF087443),
+                    backgroundColor:AppColor.lightgreen,
+                    iconColor: AppColor.green,
+                    valueColor: AppColor.green,
                   ),
 
                   CementStockCard(
                     title: 'Closing Stock (Today)',
                     value: '${cementStock.cementStockModel?.summary?.closing_stock.toString()} bags',
                     icon: Icons.calendar_month,
-                    backgroundColor: Color(0xFFEBF4FF),
-                    iconColor: Color(0xFF0968C5),
-                    valueColor: Color(0xFF0968C5),
+                    backgroundColor: AppColor.blueverylight,
+                    iconColor: AppColor.blue,
+                    valueColor: AppColor.blue,
                     subtitle: '(Current Stock + Stock In - Used)',
                   ),
                 ],
@@ -244,10 +254,14 @@ class _AddcementstockState extends State<Addcementstock> {
                         child: GestureDetector(
                           onTap: () {},
                           child: Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: Sizes.screenWidth * 0.025,
+                            ),
                             child: Container(
                               height: Sizes.screenHeight * 0.055,
-                              padding: EdgeInsets.symmetric(horizontal: 8),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: Sizes.screenWidth * 0.02,
+                              ),
                               decoration: BoxDecoration(
                                 color: Color(0xFFC9251B),
                                 borderRadius: BorderRadius.circular(8),
@@ -256,10 +270,10 @@ class _AddcementstockState extends State<Addcementstock> {
                                 children: [
                                   Icon(
                                     Icons.add_circle,
-                                    color: Colors.white,
+                                    color: AppColor.white,
                                     size: 28,
                                   ),
-                                  SizedBox(width: 6),
+                                  SizedBox(width: Sizes.screenWidth * 0.015),
                                   Expanded(
                                     child: GestureDetector(
                                       onTap: () {
@@ -281,7 +295,7 @@ class _AddcementstockState extends State<Addcementstock> {
                                             style: GoogleFonts.poppins(
                                               fontSize: 10,
                                               fontWeight: FontWeight.w600,
-                                              color: Colors.white,
+                                              color: AppColor.white,
                                             ),
                                           ),
                                           Text(
@@ -289,7 +303,7 @@ class _AddcementstockState extends State<Addcementstock> {
                                             maxLines: 1,
                                             style: GoogleFonts.poppins(
                                               fontSize: 8,
-                                              color: Colors.white,
+                                              color: AppColor.white,
                                             ),
                                           ),
                                         ],
@@ -303,16 +317,20 @@ class _AddcementstockState extends State<Addcementstock> {
                         ),
                       ),
 
-                      SizedBox(width: 8),
+                      SizedBox(width: Sizes.screenWidth * 0.02),
 
                       Expanded(
                         child: GestureDetector(
                           onTap: () {},
                           child: Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: Sizes.screenWidth * 0.025,
+                            ),
                             child: Container(
                               height: Sizes.screenHeight * 0.060,
-                              padding: EdgeInsets.symmetric(horizontal: 8),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: Sizes.screenWidth * 0.02,
+                              ),
                               decoration: BoxDecoration(
                                 color: Color(0xFFFFEDE8),
                                 borderRadius: BorderRadius.circular(8),
@@ -321,10 +339,10 @@ class _AddcementstockState extends State<Addcementstock> {
                                 children: [
                                   Icon(
                                     Icons.description,
-                                    color: Color(0xFF9E2118),
+                                    color: AppColor.stockUnitColor,
                                     size: 23,
                                   ),
-                                  SizedBox(width: 6),
+                                  SizedBox(width: Sizes.screenWidth * 0.015),
                                   Expanded(
                                     child: GestureDetector(
                                       onTap: () {
@@ -370,10 +388,12 @@ class _AddcementstockState extends State<Addcementstock> {
                     ],
                   ),
 
-                  SizedBox(height: 14),
+                  SizedBox(height: Sizes.screenHeight * 0.017),
 
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Sizes.screenWidth * 0.025,
+                    ),
                     child: Container(
                       width: double.infinity,
                       padding: EdgeInsets.all(10),
@@ -392,11 +412,11 @@ class _AddcementstockState extends State<Addcementstock> {
                             style: GoogleFonts.poppins(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF9E1B12),
+                              color: AppColor.stockTitleColor,
                             ),
                           ),
 
-                          SizedBox(height: 8),
+                          SizedBox(height: Sizes.screenHeight * 0.01),
 
                           Container(
                             padding: EdgeInsets.symmetric(
@@ -426,7 +446,7 @@ class _AddcementstockState extends State<Addcementstock> {
                                   ),
                                 ),
 
-                                SizedBox(width: 9),
+                                SizedBox(width: Sizes.screenWidth * 0.0225),
 
                                 Expanded(
                                   child: Column(
@@ -438,7 +458,7 @@ class _AddcementstockState extends State<Addcementstock> {
                                         style: GoogleFonts.poppins(
                                           fontSize: 12,
                                           fontWeight: FontWeight.w600,
-                                          color: Color(0xFF263238),
+                                          color:AppColor.black87,
                                         ),
                                       ),
                                       // Text(
@@ -454,21 +474,21 @@ class _AddcementstockState extends State<Addcementstock> {
                                   ),
                                 ),
 
-                                SizedBox(width: 4),
+                                SizedBox(width: Sizes.screenWidth * 0.01),
 
                                 Text(
                                   '+${cementStock.cementStockModel?.summary?.today_stock_in.toString()} bags',
                                   style: GoogleFonts.poppins(
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF087443),
+                                    color: AppColor.green,
                                   ),
                                 ),
                               ],
                             ),
                           ),
 
-                          SizedBox(height: 5),
+                          SizedBox(height: Sizes.screenHeight * 0.006),
 
                           Container(
                             padding: EdgeInsets.symmetric(
@@ -498,7 +518,7 @@ class _AddcementstockState extends State<Addcementstock> {
                                   ),
                                 ),
 
-                                SizedBox(width: 9),
+                                SizedBox(width: Sizes.screenWidth * 0.0225),
 
                                 Expanded(
                                   child: Column(
@@ -510,20 +530,20 @@ class _AddcementstockState extends State<Addcementstock> {
                                         style: GoogleFonts.poppins(
                                           fontSize: 10,
                                           fontWeight: FontWeight.w600,
-                                          color: Color(0xFF263238),
+                                          color:AppColor.black87,
                                         ),
                                       ),
                                     ],
                                   ),
                                 ),
-                                SizedBox(width: 4),
+                                SizedBox(width: Sizes.screenWidth * 0.01),
 
                                 Text(
                                   '-${cementStock.cementStockModel?.summary?.today_used?.toString() ?? '0'} bags',
                                   style: GoogleFonts.poppins(
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFFD32F2F),
+                                    color: AppColor.red,
                                   ),
                                 ),
                               ],

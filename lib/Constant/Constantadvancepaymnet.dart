@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mahindra_bricks/Constant/Constant_Color.dart';
 import 'package:mahindra_bricks/dailypayout.dart';
 import 'package:mahindra_bricks/utils/utils.dart';
 import 'package:mahindra_bricks/viewmodel/labour_viewmodel.dart';
@@ -7,6 +8,7 @@ import 'package:mahindra_bricks/viewmodel/savepaymentview_model.dart';
 import 'package:provider/provider.dart';
 
 import 'Constantcustomecalender.dart';
+import 'ConstnatTextfield.dart';
 import 'Sizes.dart';
 
 class GiveAdvancePopup extends StatefulWidget {
@@ -138,11 +140,11 @@ class _GiveAdvancePopupState extends State<GiveAdvancePopup> {
 
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 15),
+      insetPadding:  EdgeInsets.symmetric(horizontal: 15),
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding:  EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFFCF8),
+          color:  Color(0xFFFFFCF8),
           borderRadius: BorderRadius.circular(15),
         ),
         child: SingleChildScrollView(
@@ -157,7 +159,7 @@ class _GiveAdvancePopupState extends State<GiveAdvancePopup> {
                     color: redColor,
                     size: 29,
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: Sizes.screenWidth * 0.025),
                   Expanded(
                     child: Text(
                       'Give Advance',
@@ -178,19 +180,21 @@ class _GiveAdvancePopupState extends State<GiveAdvancePopup> {
                 ],
               ),
 
-              const SizedBox(height: 14),
+              SizedBox(height: Sizes.screenHeight * 0.017),
 
               Text(
                 'Labourer *',
                 style: GoogleFonts.poppins(fontSize: 12),
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: Sizes.screenHeight * 0.005),
 
               widget.labourName != null && widget.labourName!.isNotEmpty
                   ? Container(
                       height: Sizes.screenHeight * 0.046,
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.025,
+                ),
                       alignment: Alignment.centerLeft,
                       decoration: BoxDecoration(
                         color: const Color(0xFFF7F3EF),
@@ -202,22 +206,24 @@ class _GiveAdvancePopupState extends State<GiveAdvancePopup> {
                         style: GoogleFonts.poppins(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: const Color(0xFF263747),
+                          color:  AppColor.black87,
                         ),
                       ),
                     )
                   : Container(
                       height: Sizes.screenHeight * 0.046,
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Sizes.screenWidth * 0.025,
+                ),
                       decoration: BoxDecoration(
-                        border: Border.all(color: const Color(0xFFEAE4DD)),
+                        border: Border.all(color:  Color(0xFFEAE4DD)),
                         borderRadius: BorderRadius.circular(7),
                       ),
                       child: DropdownButtonHideUnderline(
                         child: DropdownButton<String>(
                           isExpanded: true,
                           value: selectedLabourId,
-                          icon: const Icon(Icons.keyboard_arrow_down),
+                          icon:  Icon(Icons.keyboard_arrow_down),
                           hint: Text(
                             'Select Labourer',
                             style: GoogleFonts.poppins(fontSize: 11),
@@ -249,7 +255,7 @@ class _GiveAdvancePopupState extends State<GiveAdvancePopup> {
                       ),
                     ),
 
-              const SizedBox(height: 10),
+              SizedBox(height: Sizes.screenHeight * 0.012),
 
               Row(
                 children: [
@@ -257,31 +263,31 @@ class _GiveAdvancePopupState extends State<GiveAdvancePopup> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                         Text(
                           'Advance Amount *',
-                          style: TextStyle(fontSize: 12),
+                          style: GoogleFonts.poppins(fontSize: 12),
                         ),
-                        const SizedBox(height: 4),
+                        SizedBox(height: Sizes.screenHeight * 0.005),
                         SizedBox(
                           height: Sizes.screenHeight * 0.046,
                           child: TextField(
                             controller: amountController,
                             keyboardType: TextInputType.number,
-                            style: const TextStyle(fontSize: 12),
+                            style:  TextStyle(fontSize: 12),
                             decoration: InputDecoration(
                               prefixText: '₹  ',
                               hintText: 'Enter amount',
                               contentPadding:
-                                  const EdgeInsets.symmetric(horizontal: 9),
+                                   EdgeInsets.symmetric(horizontal: 9),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(7),
-                                borderSide: const BorderSide(
+                                borderSide:  BorderSide(
                                   color: Color(0xFFEAE4DD),
                                 ),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(7),
-                                borderSide: const BorderSide(
+                                borderSide:  BorderSide(
                                   color: Color(0xFFEAE4DD),
                                 ),
                               ),
@@ -291,16 +297,16 @@ class _GiveAdvancePopupState extends State<GiveAdvancePopup> {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: Sizes.screenWidth * 0.025),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                         Text(
                           'Payment Date *',
-                          style: TextStyle(fontSize: 12),
+                          style: GoogleFonts.poppins(fontSize: 12),
                         ),
-                        const SizedBox(height: 4),
+                        SizedBox(height: Sizes.screenHeight * 0.005),
                         InkWell(
                           onTap: () {
                             showDialog(
@@ -324,24 +330,26 @@ class _GiveAdvancePopupState extends State<GiveAdvancePopup> {
                           },
                           child: Container(
                             height: Sizes.screenHeight * 0.046,
-                            padding: const EdgeInsets.symmetric(horizontal: 7),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: Sizes.screenWidth * 0.0175,
+                            ),
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color: const Color(0xFFEAE4DD),
+                                color:  AppColor.grey,
                               ),
                               borderRadius: BorderRadius.circular(7),
                             ),
                             child: Row(
                               children: [
-                                const Icon(
+                                 Icon(
                                   Icons.calendar_month,
                                   size: 17,
                                 ),
-                                const SizedBox(width: 6),
+                                SizedBox(width: Sizes.screenWidth * 0.015),
                                 Expanded(
                                   child: Text(
                                     formatDate(selectedDate),
-                                    style: const TextStyle(fontSize: 10),
+                                    style:  GoogleFonts.poppins(fontSize: 10),
                                   ),
                                 ),
                               ],
@@ -354,59 +362,43 @@ class _GiveAdvancePopupState extends State<GiveAdvancePopup> {
                 ],
               ),
 
-              const SizedBox(height: 10),
+              SizedBox(height: Sizes.screenHeight * 0.012),
 
-              const Text(
+               Text(
                 'Payment Mode *',
-                style: TextStyle(fontSize: 11),
+                style: GoogleFonts.poppins(fontSize: 11),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: Sizes.screenHeight * 0.01),
 
               Row(
                 children: [
                   paymentButton('Cash', Icons.money, 'Cash'),
-                   SizedBox(width: 5),
+                  SizedBox(width: Sizes.screenWidth * 0.0125),
                   paymentButton('UPI', Icons.payments, 'UPI'),
-                   SizedBox(width: 5),
+                  SizedBox(width: Sizes.screenWidth * 0.0125),
                 ],
               ),
 
-              const SizedBox(height: 10),
+              SizedBox(height: Sizes.screenHeight * 0.012),
 
-              const Text(
+               Text(
                 'Notes (Optional)',
-                style: TextStyle(fontSize: 12),
+                style: GoogleFonts.poppins(fontSize: 12),
               ),
-              const SizedBox(height: 5),
+              SizedBox(height: Sizes.screenHeight * 0.006),
 
               SizedBox(
                 height: Sizes.screenHeight * 0.046,
-                child: TextField(
+                child: AppTextField(
                   controller: notesController,
-                  style: GoogleFonts.poppins(fontSize: 12),
-                  decoration: InputDecoration(
-                    hintText: 'e.g. Festival advance, personal reason...',
-                    hintStyle: const TextStyle(fontSize: 10),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 9,
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(7),
-                      borderSide: const BorderSide(
-                        color: Color(0xFFEAE4DD),
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(7),
-                      borderSide: const BorderSide(
-                        color: Color(0xFFEAE4DD),
-                      ),
-                    ),
-                  ),
+                  keyboardType: TextInputType.text,
+                  hintText: 'e.g. Festival advance, personal reason...',
+                  height: Sizes.screenHeight * 0.045,
+                  hintTextHeight: Sizes.screenHeight * 0.010,
                 ),
               ),
 
-              const SizedBox(height: 12),
+              SizedBox(height: Sizes.screenHeight * 0.015),
 
               Row(
                 children: [
@@ -429,7 +421,7 @@ class _GiveAdvancePopupState extends State<GiveAdvancePopup> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 9),
+                  SizedBox(width: Sizes.screenWidth * 0.0225),
                   Expanded(
                     child: SizedBox(
                       height: Sizes.screenHeight * 0.046,
@@ -446,9 +438,9 @@ class _GiveAdvancePopupState extends State<GiveAdvancePopup> {
                           ),
                         ),
                         child: Provider.of<SavePaymentViewModel>(context).loading
-                            ? const SizedBox(
-                                height: 18,
-                                width: 18,
+                            ?  SizedBox(
+                          height: Sizes.screenHeight * 0.022,
+                          width: Sizes.screenWidth * 0.045,
                                 child: CircularProgressIndicator(
                                   color: Colors.white,
                                   strokeWidth: 2,
@@ -486,7 +478,7 @@ class _GiveAdvancePopupState extends State<GiveAdvancePopup> {
         child: Container(
           height: Sizes.screenHeight * 0.046,
           decoration: BoxDecoration(
-            color: isSelected ? const Color(0xFFFFF0EC) : Colors.white,
+            color: isSelected ?  Color(0xFFFFF0EC) : Colors.white,
             border: Border.all(
               color: isSelected ? redColor : const Color(0xFFEAE4DD),
             ),
@@ -500,7 +492,7 @@ class _GiveAdvancePopupState extends State<GiveAdvancePopup> {
                 size: 18,
                 color: isSelected ? redColor : Colors.blueGrey,
               ),
-              const SizedBox(width: 4),
+              SizedBox(width: Sizes.screenWidth * 0.01),
               Flexible(
                 child: Text(
                   title,

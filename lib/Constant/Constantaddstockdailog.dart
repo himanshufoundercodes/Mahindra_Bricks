@@ -141,12 +141,12 @@ class _CustomAddStockDialogState
                     ),
 
                     child: Image.asset(
-                      'assets/bag.jpg',
+                      'assets/bag.png',
                       fit: BoxFit.contain,
                     ),
                   ),
 
-                  const SizedBox(width: 10),
+                  SizedBox(width: Sizes.screenWidth * 0.025),
 
                   Expanded(
                     child: Text(
@@ -154,7 +154,7 @@ class _CustomAddStockDialogState
                       style: GoogleFonts.poppins(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFFB51F16),
+                        color:  Color(0xFFB51F16),
                       ),
                     ),
                   ),

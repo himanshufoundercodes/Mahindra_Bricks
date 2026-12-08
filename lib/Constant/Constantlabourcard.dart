@@ -38,14 +38,14 @@ class CustomLabourCard extends StatelessWidget {
         bottom: 4,
       ),
       padding: EdgeInsets.symmetric(
-        horizontal: 8,
-        vertical: 8,
+        horizontal: Sizes.screenWidth * 0.02,
+        vertical: Sizes.screenHeight * 0.01,
       ),
       decoration: BoxDecoration(
-        color: Color(0xFFFFFCFA),
+        color: AppColor.white38,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: Color(0xFFF4EAE5),
+          color: AppColor.grey,
           width: 0.8,
         ),
       ),
@@ -55,17 +55,17 @@ class CustomLabourCard extends StatelessWidget {
             height: Sizes.screenHeight * 0.049,
             width: Sizes.screenWidth * 0.107,
             decoration: BoxDecoration(
-              color: Color(0xFFFFEAE1),
+              color: AppColor.bgback,
               shape: BoxShape.circle,
             ),
             child: Icon(
               icon,
-              color: Color(0xFFAC160F),
+              color: AppColor.stockUnitColor,
               size: 20,
             ),
           ),
 
-          SizedBox(width: 8),
+          SizedBox(width: Sizes.screenWidth * 0.02),
 
           // Labour Details
           Expanded(
@@ -80,17 +80,17 @@ class CustomLabourCard extends StatelessWidget {
                   style: GoogleFonts.poppins(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF252525),
+                    color: AppColor.gey,
                   ),
                 ),
 
-                SizedBox(height: 2),
+                SizedBox(height: Sizes.screenHeight * 0.0025),
 
                 Text(
                   "₹ $dailyRate / day",
                   style: GoogleFonts.poppins(
                     fontSize: 10,
-                    color: Color(0xFF626262),
+                    color: AppColor.gey,
                   ),
                 ),
 
@@ -100,14 +100,14 @@ class CustomLabourCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.poppins(
                     fontSize: 10,
-                    color: Color(0xFF626262),
+                    color: AppColor.gey,
                   ),
                 ),
               ],
             ),
           ),
 
-          SizedBox(width: 4),
+          SizedBox(width: Sizes.screenWidth * 0.01),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -123,21 +123,21 @@ class CustomLabourCard extends StatelessWidget {
                   color: Color(0xFFB51212),
                 ),
               ),
-              SizedBox(height: 2),
+              SizedBox(height: Sizes.screenHeight * 0.0025),
               Text(
                 "Payable",
                 style: GoogleFonts.poppins(
                   fontSize: 9,
-                  color: Color(0xFF777777),
+                  color: AppColor.gey,
                 ),
               ),
 
-              SizedBox(height: 5),
+              SizedBox(height: Sizes.screenHeight * 0.006),
 
               Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 4,
+                  horizontal: Sizes.screenWidth * 0.02,
+                  vertical: Sizes.screenHeight * 0.005,
                 ),
                 decoration: BoxDecoration(
                   color: isNoAdvance
@@ -153,7 +153,7 @@ class CustomLabourCard extends StatelessWidget {
                       size: 11,
                       color: isNoAdvance ? Color(0xFF25864A) : Color(0xFF8E4318),
                     ),
-                    SizedBox(width: 3),
+                    SizedBox(width: Sizes.screenWidth * 0.0075),
                     Text(
                       isNoAdvance
                           ? "No Advance"

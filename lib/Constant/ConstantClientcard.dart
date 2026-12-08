@@ -34,7 +34,10 @@ class ClientCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      margin: EdgeInsets.symmetric(
+        horizontal: Sizes.screenWidth * 0.02,
+        vertical: Sizes.screenHeight * 0.005,
+      ),
       padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: AppColor.white,
@@ -82,24 +85,7 @@ class ClientCard extends StatelessWidget {
                           ),
                         ),
                         SizedBox(width: Sizes.screenWidth * 0.0075),
-                        // Container(
-                        //   padding: EdgeInsets.symmetric(
-                        //     horizontal: Sizes.screenWidth * 0.0125,
-                        //     vertical: Sizes.screenHeight * 0.0025,
-                        //   ),
-                        //   decoration: BoxDecoration(
-                        //     color: statusBgColor,
-                        //     borderRadius: BorderRadius.circular(5),
-                        //   ),
-                        //   child: Text(
-                        //     statusText,
-                        //     style: GoogleFonts.poppins(
-                        //       fontSize: 10,
-                        //       fontWeight: FontWeight.w600,
-                        //       color: statusTextColor,
-                        //     ),
-                        //   ),
-                        // ),
+
                         SizedBox(width: Sizes.screenWidth * 0.01),
                         GestureDetector(
                           onTap: onCall,
@@ -169,7 +155,7 @@ class ClientCard extends StatelessWidget {
 
           SizedBox(height: Sizes.screenHeight * 0.01),
           Divider(height: 1, color: Color(0xFFEFE7E2)),
-          SizedBox(height: 8),
+          SizedBox(height: Sizes.screenHeight * 0.01),
 
           Row(
             children: [
@@ -243,7 +229,9 @@ class ClientCard extends StatelessWidget {
     required Color valueColor,
   }) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 2),
+      padding: EdgeInsets.symmetric(
+        horizontal: Sizes.screenWidth * 0.005,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [

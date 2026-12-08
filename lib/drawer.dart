@@ -5,10 +5,8 @@ import 'package:mahindra_bricks/Constant/Sizes.dart';
 import 'package:mahindra_bricks/core/storage/login_sharedpreferences.dart';
 import 'package:mahindra_bricks/viewmodel/profile_viewmodel.dart';
 import 'package:provider/provider.dart';
-
 import 'Loginpagenew.dart';
 import 'addcementstock.dart';
-import 'addproduct.dart';
 import 'addproductdetails.dart';
 import 'addvehicle.dart';
 import 'brickscategory.dart';
@@ -261,7 +259,7 @@ class _MahindraDrawerState extends State<MahindraDrawer> {
                                 color: isSelected ? AppColor.stockUnitColor : AppColor.gey,
                               ),
 
-                              SizedBox(width: 14),
+                              SizedBox(width: Sizes.screenWidth * 0.035),
 
                               Expanded(
                                 child: Text(

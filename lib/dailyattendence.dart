@@ -14,8 +14,7 @@ import 'Constant/Constantcustomecalender.dart';
 import 'Constant/Constnat_Appbutton.dart';
 import 'Constant/Sizes.dart';
 import 'circularprogressindicator.dart';
-import 'dailyattendencesummary.dart';
-import 'model/dailyattendence.dart';
+ import 'model/dailyattendence.dart';
 
 class Dailyattendence extends StatefulWidget {
   const Dailyattendence({super.key});

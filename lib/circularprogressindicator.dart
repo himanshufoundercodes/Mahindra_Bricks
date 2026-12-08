@@ -29,7 +29,7 @@ class Circularprogressindicator extends StatelessWidget {
                 ),
               ),
               Image.asset(
-                'assets/bgremovelogo.jpg',
+                'assets/bgremovelogo.png',
                 height: Sizes.screenHeight * 0.09,
                 width: Sizes.screenHeight * 0.09,
                 fit: BoxFit.contain,

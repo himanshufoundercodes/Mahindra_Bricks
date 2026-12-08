@@ -139,7 +139,7 @@ class _CustomerecordcementusageState extends State<Customerecordcementusage> {
                     ),
 
                     child: Image.asset(
-                      "assets/bag.jpg",
+                      "assets/bag.png",
                       height: 10,
                       width: 10,
                       fit: BoxFit.contain,
